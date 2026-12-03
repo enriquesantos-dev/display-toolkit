@@ -82,6 +82,12 @@
       <ItemsControl ItemsSource="{Binding InputShortcuts}" ItemTemplate="{StaticResource ShortcutRow}" Focusable="False" />
     </controls:SettingsExpander>
 
+    <controls:SettingsCard Header="Brightness step" HeaderIcon="&#xE706;"
+                           Description="How far the brightness shortcuts and the mouse wheel over the tray icon change brightness.">
+      <ComboBox MinWidth="200" ItemsSource="{Binding BrightnessSteps}" ItemStringFormat="{}{0} %"
+                SelectedItem="{Binding BrightnessStep, Mode=TwoWay}" AutomationProperties.Name="Brightness step" />
+    </controls:SettingsCard>
+
     <controls:SettingsCard Header="Scroll over the tray icon" HeaderIcon="&#xE962;" Description="Changes brightness with the mouse wheel.">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ScrollOverTrayIcon, Mode=TwoWay}"
                 AutomationProperties.Name="Scroll over the tray icon" />

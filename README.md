@@ -19,7 +19,7 @@ brightness and warmth that follow the sun.
 
 - **Quick settings** from the tray icon or **Ctrl+Alt+D**: brightness, profiles and a tile grid you arrange yourself
   (picture mode, HDR, blue light filter, shadow boost, crosshair, OLED anti-flicker and more). Scroll over the tray
-  icon to change brightness.
+  icon to change brightness, in steps you pick in Settings.
 - **Shortcuts** for brightness, the next picture mode, HDR, Target mode and each input, all changeable in Settings,
   with a small on-screen confirmation.
 - **Target mode** dims every screen except the window you're using.
