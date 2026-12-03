@@ -27,8 +27,9 @@ internal sealed class ShortcutService : IDisposable
     /// <summary>Hotkey ids 10–99 belong to this service (the profiles use 100 and up).</summary>
     private const int FirstHotkeyId = 10;
 
-    /// <summary>One shortcut press or wheel notch moves brightness this far, landing on multiples of it.</summary>
-    private const int BrightnessStep = 5;
+    /// <summary>The range the brightness step from Settings is kept in, so a hand-edited file can't break stepping.</summary>
+    private const int MinBrightnessStep = 1;
+    private const int MaxBrightnessStep = 50;
 
     private const string BrightnessGlyph = "";
 
@@ -96,8 +97,8 @@ internal sealed class ShortcutService : IDisposable
     public bool IsTaken(string actionId) => _taken.Contains(actionId);
 
     /// <summary>
-    /// Moves brightness by <paramref name="steps"/> steps (negative to dim), landing on multiples of the step, and
-    /// confirms it on screen. Used by the shortcuts and the mouse wheel over the tray icon.
+    /// Moves brightness by <paramref name="steps"/> steps of the size chosen in Settings (negative to dim), landing on
+    /// multiples of the step, and confirms it on screen. Used by the shortcuts and the mouse wheel over the tray icon.
     /// </summary>
     public void StepBrightness(int steps)
     {
@@ -111,10 +112,11 @@ internal sealed class ShortcutService : IDisposable
             return;
         }
 
+        var step = Math.Clamp(_settings.Current.BrightnessStep, MinBrightnessStep, MaxBrightnessStep);
         var value = (int)brightness.Value;
         var stepped = steps > 0
-            ? ((value / BrightnessStep) + steps) * BrightnessStep
-            : (((value + BrightnessStep - 1) / BrightnessStep) + steps) * BrightnessStep;
+            ? ((value / step) + steps) * step
+            : (((value + step - 1) / step) + steps) * step;
         var target = (uint)Math.Clamp(stepped, 0, (int)brightness.Maximum);
         brightness.Write(target);
         Used?.Invoke(this, new ShortcutFeedback(

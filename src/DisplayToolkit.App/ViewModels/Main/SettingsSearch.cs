@@ -93,6 +93,7 @@ public static class SettingsSearch
         new("App theme", Settings, "dark light mode"),
         new("Shortcuts", Settings, "hotkeys keyboard keys"),
         new("Open quick settings", Settings, "shortcut hotkey flyout"),
+        new("Brightness step", Settings, "increment percent hotkey shortcut mouse wheel"),
         new("Scroll over the tray icon", Settings, "mouse wheel brightness notification area"),
         new("Show changes from shortcuts", Settings, "overlay hud"),
         new("Back up settings", Settings, "export import backup restore move"),

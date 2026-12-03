@@ -106,6 +106,20 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
 
     public bool HasInputShortcuts => InputShortcuts.Count > 0;
 
+    /// <summary>The sizes offered for <see cref="BrightnessStep"/>.</summary>
+    public IReadOnlyList<int> BrightnessSteps { get; } = [1, 2, 5, 10, 20];
+
+    /// <summary>How far one brightness shortcut press or wheel notch over the tray icon moves brightness.</summary>
+    public int BrightnessStep
+    {
+        get => _settings.Current.BrightnessStep;
+        set
+        {
+            _settings.Update(current => current with { BrightnessStep = value });
+            OnPropertyChanged();
+        }
+    }
+
     public bool ScrollOverTrayIcon
     {
         get => _settings.Current.ScrollOverTrayIcon;

@@ -40,6 +40,9 @@ public sealed record AppSettingsData
     /// <summary>The mouse wheel over the tray icon changes brightness.</summary>
     public bool ScrollOverTrayIcon { get; set; } = true;
 
+    /// <summary>How far one brightness shortcut press or wheel notch over the tray icon moves brightness.</summary>
+    public int BrightnessStep { get; set; } = 5;
+
     /// <summary>How dark Target mode makes everything but the window in use, from 0 to 1.</summary>
     public double TargetModeDim { get; set; } = 0.6;
 
