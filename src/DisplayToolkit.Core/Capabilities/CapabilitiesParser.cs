@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace DisplayToolkit.Core.Capabilities;
 
@@ -39,6 +40,7 @@ public static class CapabilitiesParser
         }
 
         var sections = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var vcpOverflow = new StringBuilder();
         var position = 0;
         while (position < text.Length)
         {
@@ -48,18 +50,39 @@ public static class CapabilitiesParser
                 position++;
             }
 
-            if (position == nameStart || position >= text.Length || text[position] != '(')
+            var name = text[nameStart..position];
+            var hasBody = position < text.Length && text[position] == '(';
+
+            // An extra ')' inside vcp(…) closes it early, and the remaining codes end up out here: "D6(01 04 05))E0
+            // E1(00 01) DC(01 02)…" (ASUS VG34VQL3A). Names that are only hex byte pairs after vcp are those codes.
+            if (sections.ContainsKey("vcp") && IsHexBytes(name))
+            {
+                vcpOverflow.Append(' ').Append(name);
+                if (hasBody)
+                {
+                    vcpOverflow.Append('(').Append(ReadBalanced(text, ref position)).Append(')');
+                }
+                continue;
+            }
+
+            if (name.Length == 0 || !hasBody)
             {
                 position = Math.Max(position, nameStart + 1);
                 continue;
             }
 
-            var name = text[nameStart..position];
             var body = ReadBalanced(text, ref position);
             sections.TryAdd(name, body);
         }
+
+        if (vcpOverflow.Length > 0)
+        {
+            sections["vcp"] += vcpOverflow.ToString();
+        }
         return sections;
     }
+
+    private static bool IsHexBytes(string name) => name.Length >= 2 && name.Length % 2 == 0 && name.All(char.IsAsciiHexDigit);
 
     /// <summary>Reads from an opening parenthesis to its match (or the end of the text) and returns the inside.</summary>
     private static string ReadBalanced(string text, ref int position)

@@ -8,4 +8,10 @@ public sealed record FeatureOption(uint Value, string Name)
     /// "Tailored", which then calibrates). The register keeps its old value until then.
     /// </summary>
     public bool NeedsConfirmation { get; init; }
+
+    /// <summary>
+    /// Offered even when the monitor's capabilities don't list it. Some monitors advertise only the "on" choices and
+    /// leave out "Off" (crosshair on the VG34VQL3A), although they read and accept it.
+    /// </summary>
+    public bool IsImplied { get; init; }
 }

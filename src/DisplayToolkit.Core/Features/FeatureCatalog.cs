@@ -80,6 +80,8 @@ public static class FeatureCatalog
     public static readonly RangeFeature GreenGain = new("green-gain", "Green", Vcp.GreenGain);
     public static readonly RangeFeature BlueGain = new("blue-gain", "Blue", Vcp.BlueGain);
 
+    // ROG models put the gamma in the high byte (7800 = 2.2); the VG34VQL3A lists and reads it in the low byte
+    // (72(50 78 8C), reads 0x64). Each monitor is offered only the encoding it advertises.
     public static readonly EnumFeature Gamma = new("gamma", "Gamma", Vcp.Gamma,
     [
         new(0x5000, "1.8"),
@@ -87,6 +89,11 @@ public static class FeatureCatalog
         new(0x7800, "2.2"),
         new(0x8C00, "2.4"),
         new(0xA000, "2.6"),
+        new(0x50, "1.8"),
+        new(0x64, "2.0"),
+        new(0x78, "2.2"),
+        new(0x8C, "2.4"),
+        new(0xA0, "2.6"),
     ]);
 
     public static readonly RangeFeature SaturationRed = new("saturation-red", "Red saturation", Vcp.SaturationRed);
@@ -118,7 +125,8 @@ public static class FeatureCatalog
     // GamePlus (overlays drawn by the monitor)
     public static readonly EnumFeature Crosshair = new("crosshair", "Crosshair", Vcp.AsusCrosshair,
     [
-        new(0, "Off"),
+        // The VG34VQL3A lists only 07–0C, but reads 0 with the crosshair off and accepts it.
+        new(0, "Off") { IsImplied = true },
         new(7, "Blue dot"),
         new(8, "Green dot"),
         new(9, "Blue mini duplex"),

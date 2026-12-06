@@ -57,6 +57,25 @@ public sealed class CapabilitiesParserTests
     }
 
     [Fact]
+    public void Keeps_codes_after_an_extra_closing_parenthesis_in_vcp()
+    {
+        var capabilities = CapabilitiesParser.Parse(SimulatedMonitor.Vg34vql3aCapabilities);
+
+        Assert.Equal("VG34VQL3A", capabilities.Model);
+        Assert.Equal("2.1", capabilities.MccsVersion);
+        Assert.Equal([0x01u, 0x04, 0x05], capabilities.ValuesOf(0xD6));
+        Assert.True(capabilities.Supports(0xE0));
+        Assert.True(capabilities.Supports(0xEF));
+        Assert.True(capabilities.Supports(0xFF));
+        Assert.Equal([0x01u, 0x02, 0x03, 0x05, 0x06, 0x07, 0x08], capabilities.ValuesOf(0xDC));
+        Assert.Equal([0x07u, 0x08, 0x09, 0x0A, 0x0B, 0x0C], capabilities.ValuesOf(0xE3));
+        Assert.Equal([0x11u, 0x12, 0x0F, 0x10], capabilities.ValuesOf(0xF5));
+        Assert.Equal([0x009Fu], capabilities.ValuesOf(0xFC));
+        Assert.Equal([0x0003u], capabilities.ValuesOf(0xFD));
+        Assert.False(capabilities.Supports(0x21)); // "mccs_ver(2.1)" must not leak in.
+    }
+
+    [Fact]
     public void Splits_long_value_runs_into_bytes()
     {
         // Four digits can't be split (ASUS uses real 4-digit values such as 0500), but longer runs can.

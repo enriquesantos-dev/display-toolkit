@@ -20,6 +20,13 @@ public sealed class HdrModeFeature(string id, string name, byte code, IReadOnlyL
 
     public static uint GroupOf(uint value) => (value >> 8) & 0xFF;
 
+    /// <summary>
+    /// Only with at least one known preset: the VG34VQL3A lists <c>E2(00 01 02)</c> without groups, and doesn't answer
+    /// reads of the register.
+    /// </summary>
+    public override bool IsSupportedBy(MonitorCapabilities capabilities) =>
+        base.IsSupportedBy(capabilities) && (capabilities.ValuesOf(Code).Count == 0 || SupportedOptions(capabilities).Count > 0);
+
     public override IReadOnlyList<FeatureOption> SupportedOptions(MonitorCapabilities capabilities)
     {
         var advertised = capabilities.ValuesOf(Code);

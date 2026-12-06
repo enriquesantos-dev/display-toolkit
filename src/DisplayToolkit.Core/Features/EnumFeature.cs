@@ -11,12 +11,13 @@ public class EnumFeature(string id, string name, byte code, IReadOnlyList<Featur
     public override bool IsSupportedBy(MonitorCapabilities capabilities) => capabilities.Supports(Code);
 
     /// <summary>
-    /// The choices this monitor advertises. If the monitor lists no values for the code, all known choices are offered.
+    /// The choices this monitor advertises, plus implied ones (<see cref="FeatureOption.IsImplied"/>). If the monitor
+    /// lists no values for the code, all known choices are offered.
     /// </summary>
     public virtual IReadOnlyList<FeatureOption> SupportedOptions(MonitorCapabilities capabilities)
     {
         var advertised = capabilities.ValuesOf(Code);
-        return advertised.Count == 0 ? Options : [.. Options.Where(option => advertised.Contains(option.Value))];
+        return advertised.Count == 0 ? Options : [.. Options.Where(option => option.IsImplied || advertised.Contains(option.Value))];
     }
 
     public override bool NeedsConfirmation(uint value) => FindOption(value)?.NeedsConfirmation == true;

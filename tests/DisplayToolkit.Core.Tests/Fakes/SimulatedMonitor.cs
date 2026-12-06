@@ -9,6 +9,15 @@ namespace DisplayToolkit.Core.Tests.Fakes;
 /// </summary>
 internal sealed class SimulatedMonitor
 {
+    /// <summary>The ASUS VG34VQL3A's real string: an extra ')' after D6 closes vcp(…) early.</summary>
+    public const string Vg34vql3aCapabilities =
+        "(prot(monitor)type(lcd)model(VG34VQL3A)cmds(01 02 03 07 0C E3 F3)vcp(02 04 05 06 08 0B 0C(23 2D 3C) 0E 10 12 14(04 05 08 0B) " +
+        "16 18 1A 1E 20 30 3E 52 60( 11 12 0F 10) 72( 50 78 8C) 8A AA(01 02) AC AE B2 B6 C6 C8 C9 D6(01 04 05))E0 E1(00 01) " +
+        "E2(00 01 02) E3(07 08 09 0A 0B 0C) E4(00 01 02 03 04 05) E5(00 01 02 03) E6(00 01 02 03 04) E8(01 02 03 04 05 06 07 08) " +
+        "EA(00 01 02) EB(00 01 02 03 04 05 06 07) EF CC(01 02 03 04 05 06 07 08 09 0A 0C 0D 11 12 14 1A 1E 1F 23 24 25 26 27) " +
+        "DC(01 02 03 05 06 07 08) DF F4(00 01 02 03 04 05 06 07 )F5( 11 12 0F 10) F6(01 02 03 05 06 07 08)F7(00 01 02 03 04)" +
+        "FC(009F)FD(0003)FF(0xB0) )mccs_ver(2.1)mswhql(1))";
+
     public const string Pg32ucwmCapabilities =
         "(prot(monitor)type(LCD)model(PG32UCWM)cmds(01 02 03 07 0C E3 F3)vcp(02 04 05 08 10 12 14(03 04 05 06 07 08 09 0B) " +
         "16 18 1A 47 52 59 5A 5B 5C 5D 5E 5F(0001) 60(0F 11 12 1A) 61(01 02 03) 62 72(5000 6400 7800 8C00 A000) 87 8A 8D(01 02) " +
