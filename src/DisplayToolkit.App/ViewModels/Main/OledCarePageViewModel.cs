@@ -71,6 +71,9 @@ public sealed partial class OledCarePageViewModel : MainPageViewModel
     public bool HasPanelCare => new[] { PixelCleaning, ScreenDimming, LogoDetection, TaskbarDetection, BoundaryDetection, ScreenMove }
         .Any(feature => feature is not null);
 
+    public string NoPanelCareText =>
+        $"{Monitor.Name} doesn't report OLED care settings (it's probably not an OLED monitor), so they're greyed out.";
+
     [RelayCommand]
     private void OpenTargetMode() => _host.ShowSetting(SettingsSearch.TargetMode);
 

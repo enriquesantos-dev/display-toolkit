@@ -18,6 +18,12 @@ public sealed class SettingsCard : ButtonBase
     /// <summary>Drawn as a row inside a <see cref="SettingsExpander"/> rather than a standalone card.</summary>
     public static readonly DependencyProperty IsNestedProperty = Register(nameof(IsNested), false);
 
+    /// <summary>
+    /// False when the monitor doesn't have this setting: the card stays in place, greyed out and disabled, and says
+    /// so instead of its description. Bind it to the feature with the <c>IsNotNull</c> converter.
+    /// </summary>
+    public static readonly DependencyProperty IsSupportedProperty = Register(nameof(IsSupported), true);
+
     static SettingsCard()
     {
         DefaultStyleKeyProperty.OverrideMetadata(typeof(SettingsCard), new FrameworkPropertyMetadata(typeof(SettingsCard)));
@@ -53,6 +59,12 @@ public sealed class SettingsCard : ButtonBase
     {
         get => (bool)GetValue(IsNestedProperty);
         set => SetValue(IsNestedProperty, value);
+    }
+
+    public bool IsSupported
+    {
+        get => (bool)GetValue(IsSupportedProperty);
+        set => SetValue(IsSupportedProperty, value);
     }
 
     /// <summary>Only navigation cards behave as buttons; other cards just host their control.</summary>

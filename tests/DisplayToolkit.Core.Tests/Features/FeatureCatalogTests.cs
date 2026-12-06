@@ -9,6 +9,40 @@ public sealed class FeatureCatalogTests
 {
     private static readonly MonitorCapabilities Pg32ucwm = CapabilitiesParser.Parse(SimulatedMonitor.Pg32ucwmCapabilities);
 
+    private static readonly MonitorCapabilities Vg34vql3a = CapabilitiesParser.Parse(SimulatedMonitor.Vg34vql3aCapabilities);
+
+    [Fact]
+    public void Vg34vql3a_has_game_visual_but_no_color_gamut_or_hdr_presets()
+    {
+        Assert.True(FeatureCatalog.PictureMode.IsSupportedBy(Vg34vql3a));
+        Assert.Equal(["Cinema", "Scenery", "sRGB", "Racing", "RTS/RPG", "FPS", "MOBA"],
+            FeatureCatalog.PictureMode.SupportedOptions(Vg34vql3a).Select(option => option.Name));
+        Assert.False(FeatureCatalog.ColorGamut.IsSupportedBy(Vg34vql3a));
+        Assert.False(FeatureCatalog.HdrMode.IsSupportedBy(Vg34vql3a));
+    }
+
+    [Fact]
+    public void Crosshair_offers_off_even_when_only_the_crosshairs_are_listed()
+    {
+        var options = FeatureCatalog.Crosshair.SupportedOptions(Vg34vql3a);
+
+        Assert.Equal([0u, 7, 8, 9, 10, 11, 12], options.Select(option => option.Value));
+    }
+
+    [Fact]
+    public void Gamma_uses_the_encoding_each_monitor_advertises()
+    {
+        Assert.Equal([0x50u, 0x78, 0x8C], FeatureCatalog.Gamma.SupportedOptions(Vg34vql3a).Select(option => option.Value));
+        Assert.Equal([0x5000u, 0x6400, 0x7800, 0x8C00, 0xA000], FeatureCatalog.Gamma.SupportedOptions(Pg32ucwm).Select(option => option.Value));
+    }
+
+    [Fact]
+    public void Pg32ucwm_keeps_color_gamut_and_hdr_presets()
+    {
+        Assert.True(FeatureCatalog.ColorGamut.IsSupportedBy(Pg32ucwm));
+        Assert.True(FeatureCatalog.HdrMode.IsSupportedBy(Pg32ucwm));
+    }
+
     [Fact]
     public void Feature_ids_are_unique()
     {

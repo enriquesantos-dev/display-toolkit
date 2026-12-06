@@ -9,7 +9,16 @@
              d:DataContext="{d:DesignInstance main:OledCarePageViewModel}">
   <StackPanel>
 
+    <!-- A monitor without any panel care (not OLED): say why everything below is greyed out. -->
+    <Border Margin="0,0,0,12" Style="{StaticResource InfoInfoBar}" Visibility="{Binding HasPanelCare, Converter={StaticResource VisibleWhenFalse}}">
+      <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                 Text="{Binding NoPanelCareText}" />
+    </Border>
+
     <!-- ======================================================== Pixel cleaning -->
+    <!-- Not an OLED monitor (or no pixel cleaning): a greyed-out card in its place. -->
+    <controls:SettingsCard Header="Pixel cleaning" HeaderIcon="&#xF4A5;" IsSupported="False"
+                           Visibility="{Binding PixelCleaning, Converter={StaticResource VisibleWhenNull}}" />
     <Border Padding="20" CornerRadius="8" BorderThickness="1"
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             Visibility="{Binding PixelCleaning, Converter={StaticResource VisibleWhenNotNull}}">
@@ -49,45 +58,48 @@
     <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Panel protection" />
 
     <controls:SettingsCard Header="Screen dimming" Description="Dims the screen when the picture hasn't changed for a while."
-                           Visibility="{Binding ScreenDimming, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding ScreenDimming, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ScreenDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="Screen dimming" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Logo detection" Description="Lowers the brightness of logos that stay in one place."
-                           Visibility="{Binding LogoDetection, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding LogoDetection, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding LogoDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Logo detection" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Taskbar detection" Description="Lowers the brightness around the taskbar."
-                           Visibility="{Binding TaskbarDetection, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding TaskbarDetection, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding TaskbarDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Taskbar detection" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Boundary detection" Description="Lowers the brightness of static window edges."
-                           Visibility="{Binding BoundaryDetection, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding BoundaryDetection, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding BoundaryDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Boundary detection" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Outer dimming" Description="Dims the area around a bright spot."
-                           Visibility="{Binding OuterDimming, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding OuterDimming, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding OuterDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="Outer dimming" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Global dimming" Description="Adjusts overall brightness to protect the panel."
-                           Visibility="{Binding GlobalDimming, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding GlobalDimming, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding GlobalDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="Global dimming" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Uniform brightness" Description="Keeps brightness steady as the picture changes."
-                           Visibility="{Binding UniformBrightness, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding UniformBrightness, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding UniformBrightness.Toggled, Mode=TwoWay}" AutomationProperties.Name="Uniform brightness" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Anti-flicker" Description="Reduces flicker in dark scenes. Some monitors limit other settings while it's on."
-                           Visibility="{Binding AntiFlicker.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding AntiFlicker.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding AntiFlicker, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding AntiFlicker.Toggled, Mode=TwoWay}" AutomationProperties.Name="Anti-flicker" />
     </controls:SettingsCard>
     <controls:SettingsCard Header="Screen move" Description="Shifts the picture slightly over time to prevent image retention."
-                           Visibility="{Binding ScreenMove, Converter={StaticResource VisibleWhenNotNull}}">
+                           IsSupported="{Binding ScreenMove, Converter={StaticResource IsNotNull}}">
       <ItemsControl Width="320" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding ScreenMove.Choices}" />
     </controls:SettingsCard>
 
     <!-- ======================================================== Proximity sensor -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Proximity sensor"
-               Visibility="{Binding ProximityDistance, Converter={StaticResource VisibleWhenNotNull}}" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Proximity sensor" />
+
+    <controls:SettingsCard Header="Turn the screen off when I leave" HeaderIcon="&#xE95A;" IsSupported="False"
+                           Visibility="{Binding ProximityDistance, Converter={StaticResource VisibleWhenNull}}" />
 
     <controls:SettingsExpander Header="Turn the screen off when I leave" HeaderIcon="&#xE95A;"
                                Description="Uses the monitor's sensor to notice when nobody is in front of it."
@@ -97,12 +109,12 @@
                   SelectedItem="{Binding ProximityDistance.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Detection distance" />
       </controls:SettingsExpander.HeaderContent>
       <StackPanel IsEnabled="{Binding IsProximityOn}">
-        <controls:SettingsCard IsNested="True" Header="Turn off after" Visibility="{Binding ProximityScreenOff, Converter={StaticResource VisibleWhenNotNull}}">
+        <controls:SettingsCard IsNested="True" Header="Turn off after" IsSupported="{Binding ProximityScreenOff, Converter={StaticResource IsNotNull}}">
           <ComboBox MinWidth="160" ItemsSource="{Binding ProximityScreenOff.Options}" DisplayMemberPath="Name"
                     SelectedItem="{Binding ProximityScreenOff.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Turn off after" />
         </controls:SettingsCard>
         <controls:SettingsCard IsNested="True" Header="Sensitivity" Description="Change this in the monitor's menu."
-                               Visibility="{Binding ProximitySensitivity, Converter={StaticResource VisibleWhenNotNull}}">
+                               IsSupported="{Binding ProximitySensitivity, Converter={StaticResource IsNotNull}}">
           <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SensitivityText}" />
         </controls:SettingsCard>
       </StackPanel>

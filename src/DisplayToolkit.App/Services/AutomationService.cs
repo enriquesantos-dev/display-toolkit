@@ -1,7 +1,5 @@
-using System.Windows.Input;
 using System.Windows.Threading;
 using DisplayToolkit.App.ViewModels;
-using DisplayToolkit.Automation.Conditions;
 using DisplayToolkit.Automation.Engine;
 using DisplayToolkit.Automation.Profiles;
 using DisplayToolkit.Automation.Rules;
@@ -14,138 +12,127 @@ using Microsoft.Extensions.Logging;
 namespace DisplayToolkit.App.Services;
 
 /// <summary>
-/// Runs automation for the monitor in <see cref="MonitorContext"/>: keeps its profiles and rules, feeds the
-/// <see cref="AutomationEngine"/> the time and this PC's state, applies the profile it chooses, and owns the profile
-/// shortcuts. Lives on the UI thread; all events are raised there.
+/// Runs automation for every connected monitor at once: one <see cref="MonitorAutomationRunner"/> per monitor, each
+/// with its own profiles, rules, sun cycle and shortcuts. The members below (profiles, rules, state, applying) are
+/// those of the monitor the UI shows, <see cref="MonitorContext.Current"/>, so pages and quick settings edit that
+/// monitor's automation while the others keep running. Pausing pauses every monitor. Lives on the UI thread; all
+/// events are raised there.
 /// </summary>
 internal sealed class AutomationService : IDisposable
 {
-    /// <summary>How often running apps, full-screen games, power and HDR are checked while condition rules exist.</summary>
-    private static readonly TimeSpan ConditionPollInterval = TimeSpan.FromSeconds(2);
-
-    /// <summary>The clock is checked at least this often, so sleep, resume and clock changes are noticed.</summary>
-    private static readonly TimeSpan MaximumWakeInterval = TimeSpan.FromMinutes(1);
-
     /// <summary>The location is asked for again after this long, for laptops that travel.</summary>
     private static readonly TimeSpan LocationRefreshInterval = TimeSpan.FromHours(6);
 
+    /// <summary>Profile shortcuts use hotkey ids from here up; the app's own shortcuts use lower ones.</summary>
     private const int FirstProfileHotkeyId = 100;
 
     /// <summary>The <see cref="FeatureCatalog.ColorTemperature"/> value that lets the RGB gains set the white point.</summary>
     private const uint CustomColorTemperature = 11;
-
-    /// <summary>Settings a time or sun rule's profile leaves alone while the sun cycle controls them.</summary>
-    private static readonly string[] SunBrightnessSettings = [FeatureCatalog.Brightness.Id];
-
-    private static readonly string[] SunWarmthSettings =
-        [FeatureCatalog.ColorTemperature.Id, FeatureCatalog.RedGain.Id, FeatureCatalog.GreenGain.Id, FeatureCatalog.BlueGain.Id];
 
     private readonly MonitorContext _context;
     private readonly AutomationStore _store;
     private readonly LocationService _location;
     private readonly GlobalHotkeys _hotkeys;
     private readonly Dispatcher _dispatcher;
+    private readonly ILoggerFactory _loggerFactory;
     private readonly ILogger<AutomationService> _logger;
-    private readonly AutomationEngine _engine = new(TimeProvider.System);
-    private readonly DispatcherTimer _wakeTimer = new();
-    private readonly DispatcherTimer _conditionTimer = new() { Interval = ConditionPollInterval };
     private readonly DispatcherTimer _locationTimer = new() { Interval = LocationRefreshInterval };
-    private readonly SemaphoreSlim _applyGate = new(1, 1);
-    private readonly Dictionary<int, Guid> _hotkeyProfiles = [];
-    private readonly HashSet<Guid> _shortcutConflicts = [];
+    private readonly Dictionary<MonitorSession, MonitorAutomationRunner> _runners = [];
 
-    private MonitorViewModel? _monitor;
-    private bool _isApplying;
-    private bool _isSampling;
+    /// <summary>Stands in while no monitor is connected, so the UI always has an engine to describe.</summary>
+    private readonly AutomationEngine _idleEngine = new(TimeProvider.System);
+
+    private MonitorAutomationRunner? _current;
+    private bool _isDryRun;
     private bool _locationAsked;
 
-    /// <summary>The profile written last, by automation or by the user. Automation doesn't write it again.</summary>
-    private Guid? _appliedProfileId;
-
-    /// <summary>
-    /// The values automation replaced, captured before it first applied a profile. Put back when no rule applies any
-    /// more (the app closed and there's no schedule), so a rule like "while VLC is open" undoes itself.
-    /// </summary>
-    private Dictionary<string, uint>? _restorePoint;
-
-    /// <summary>
-    /// The values from before the user's manual choice, for <see cref="ResumeAutomaticAsync"/> when no rule applies.
-    /// Dropped when the manual choice ends by itself.
-    /// </summary>
-    private Dictionary<string, uint>? _manualRestorePoint;
-
-    /// <summary>What the sun cycle last wrote; null while it isn't driving the monitor (so it writes in full next time).</summary>
-    private SunCycleTarget? _sunWritten;
-
     public AutomationService(MonitorContext context, AutomationStore store, LocationService location, GlobalHotkeys hotkeys, Dispatcher dispatcher,
-        ILogger<AutomationService> logger)
+        ILoggerFactory loggerFactory)
     {
-        _dispatcher = dispatcher;
         _context = context;
         _store = store;
         _location = location;
         _hotkeys = hotkeys;
-        _logger = logger;
-        _engine.StateChanged += (_, _) => OnStateChanged();
-        _wakeTimer.Tick += (_, _) => Tick();
-        _conditionTimer.Tick += async (_, _) => await SampleConditionsAsync();
+        _dispatcher = dispatcher;
+        _loggerFactory = loggerFactory;
+        _logger = loggerFactory.CreateLogger<AutomationService>();
         _locationTimer.Tick += (_, _) => RefreshLocationIfNeeded(again: true);
-        _hotkeys.Pressed += (_, id) => OnHotkey(id);
-        _location.Changed += (_, _) => Configure();
     }
 
-    /// <summary>Profiles, rules, the state or the applying status changed.</summary>
+    /// <summary>The shown monitor's profiles, rules, state or applying status changed, or another monitor was shown.</summary>
     public event EventHandler? Changed;
 
-    /// <summary>A profile was switched with its shortcut (for the on-screen overlay).</summary>
+    /// <summary>A profile was switched with its shortcut, on any monitor (for the on-screen overlay).</summary>
     public event EventHandler<ShortcutFeedback>? ShortcutUsed;
 
-    public MonitorAutomation Automation { get; private set; } = MonitorAutomation.Empty;
+    /// <summary>The shown monitor's profiles, rules and sun cycle.</summary>
+    public MonitorAutomation Automation => _current?.Automation ?? MonitorAutomation.Empty;
 
     public IReadOnlyList<Profile> Profiles => Automation.Profiles;
 
     public IReadOnlyList<Rule> Rules => Automation.Rules;
 
-    public AutomationEngine Engine => _engine;
+    public AutomationEngine Engine => _current?.Engine ?? _idleEngine;
 
-    public AutomationState State => _engine.State;
+    public AutomationState State => Engine.State;
 
-    /// <summary>The profile in use: chosen by a rule, or picked by the user.</summary>
-    public Profile? ActiveProfile => State.ProfileId is { } id ? Automation.FindProfile(id) : null;
+    /// <summary>The profile in use on the shown monitor: chosen by a rule, or picked by the user.</summary>
+    public Profile? ActiveProfile => _current?.ActiveProfile;
 
-    public MonitorViewModel? Monitor => _monitor;
+    public MonitorViewModel? Monitor => _current?.Monitor;
+
+    /// <summary>Every monitor's automation, in the order Windows lists the monitors.</summary>
+    public IReadOnlyList<MonitorAutomationRunner> Runners =>
+        [.. _context.Monitors.Select(session => _runners.GetValueOrDefault(session)).OfType<MonitorAutomationRunner>()];
+
+    /// <summary>Some monitor has rules, so pausing means something.</summary>
+    public bool HasRulesOnAnyMonitor => _runners.Values.Any(runner => runner.Automation.Rules.Count > 0);
 
     /// <summary>
-    /// Decide everything but write nothing to the monitor: for sample data (screenshots, tests), whose rules must not
-    /// touch the real monitor.
+    /// Decide everything but write nothing to the monitors: for sample data (screenshots, tests), whose rules must not
+    /// touch the real monitors.
     /// </summary>
-    public bool IsDryRun { get; set; }
+    public bool IsDryRun
+    {
+        get => _isDryRun;
+        set
+        {
+            _isDryRun = value;
+            foreach (var runner in _runners.Values)
+            {
+                runner.IsDryRun = value;
+            }
+        }
+    }
 
-    /// <summary>A profile is being written to the monitor.</summary>
-    public bool IsApplying { get; private set; }
+    /// <summary>A profile is being written to the shown monitor.</summary>
+    public bool IsApplying => _current?.IsApplying == true;
 
-    /// <summary>The last application that didn't fully work, until the next one or until dismissed.</summary>
-    public ProfileApplyResult? LastFailure { get; private set; }
+    /// <summary>The shown monitor's last application that didn't fully work, until the next one or until dismissed.</summary>
+    public ProfileApplyResult? LastFailure => _current?.LastFailure;
 
-    /// <summary>Where the sun cycle is now, when it's on and the location is known (even while something else wins).</summary>
-    public SunCycleTarget? SunTarget { get; private set; }
+    /// <summary>Where the shown monitor's sun cycle is now, when it's on and the location is known.</summary>
+    public SunCycleTarget? SunTarget => _current?.SunTarget;
 
-    /// <summary>The sun cycle is setting brightness and warmth right now.</summary>
-    public bool IsSunCycleDriving => _sunWritten is not null;
+    /// <summary>The sun cycle is setting the shown monitor's brightness and warmth right now.</summary>
+    public bool IsSunCycleDriving => _current?.IsSunCycleDriving == true;
 
-    /// <summary>Profiles whose shortcut is taken by Windows or another app.</summary>
-    public IReadOnlySet<Guid> ShortcutConflicts => _shortcutConflicts;
+    /// <summary>The shown monitor's profiles whose shortcut is taken by Windows, another app or another monitor.</summary>
+    public IReadOnlySet<Guid> ShortcutConflicts => _current?.ShortcutConflicts ?? new HashSet<Guid>();
+
+    /// <summary>A manual choice is in effect on the shown monitor, which <see cref="ResumeAutomaticAsync"/> can end.</summary>
+    public bool IsManual => _current?.IsManual == true;
 
     public void Start()
     {
-        _context.Changed += (_, _) => OnMonitorChanged();
-        OnMonitorChanged();
+        _context.Changed += (_, _) => SyncRunners();
+        SyncRunners();
         _locationTimer.Start();
         RefreshLocationIfNeeded();
     }
 
-    /// <summary>Follow the sun or a sunrise or sunset rule needs to know where the user is.</summary>
-    public bool NeedsLocation => Automation.SunCycle.IsEnabled || Automation.Rules.Any(rule => rule.IsEnabled && rule.Trigger is SunTrigger);
+    /// <summary>Follow the sun or a sunrise or sunset rule, on any monitor, needs to know where the user is.</summary>
+    public bool NeedsLocation => _runners.Values.Any(runner => runner.NeedsLocation);
 
     /// <summary>
     /// Asks Windows for the location only once something needs it (and the user chose Windows location in Settings),
@@ -172,486 +159,162 @@ internal sealed class AutomationService : IDisposable
     public static IEnumerable<ProfileSetting> SettingsFor(MonitorViewModel monitor) =>
         ProfileSettings.All.Where(setting => setting.Feature is null ? monitor.WindowsHdr is not null : monitor.Session.Supports(setting.Feature));
 
-    // ------------------------------------------------------------------ Editing
+    // ------------------------------------------------------------------ Editing (the shown monitor)
 
-    /// <summary>Adds the profile, or replaces the one with the same id.</summary>
-    public void SaveProfile(Profile profile) => Update(automation => automation with
-    {
-        Profiles = automation.FindProfile(profile.Id) is null
-            ? [.. automation.Profiles, profile]
-            : [.. automation.Profiles.Select(existing => existing.Id == profile.Id ? profile : existing)],
-    });
+    public void SaveProfile(Profile profile) => _current?.SaveProfile(profile);
 
-    /// <summary>Deletes a profile and the rules that use it.</summary>
-    public void DeleteProfile(Guid id) => Update(automation => automation with
-    {
-        Profiles = [.. automation.Profiles.Where(profile => profile.Id != id)],
-        Rules = [.. automation.Rules.Where(rule => rule.ProfileId != id)],
-    });
+    public void DeleteProfile(Guid id) => _current?.DeleteProfile(id);
 
-    /// <summary>Adds the rule at the end (lowest priority), or replaces the one with the same id.</summary>
-    public void SaveRule(Rule rule) => Update(automation => automation with
-    {
-        Rules = automation.Rules.Any(existing => existing.Id == rule.Id)
-            ? [.. automation.Rules.Select(existing => existing.Id == rule.Id ? rule : existing)]
-            : [.. automation.Rules, rule],
-    });
+    public void SaveRule(Rule rule) => _current?.SaveRule(rule);
 
-    public void SaveSunCycle(SunCycle cycle)
-    {
-        _sunWritten = null; // New values: write everything again.
-        Update(automation => automation with { SunCycle = cycle });
-    }
+    public void SaveSunCycle(SunCycle cycle) => _current?.SaveSunCycle(cycle);
 
-    public void DeleteRule(Guid id) => Update(automation => automation with
-    {
-        Rules = [.. automation.Rules.Where(rule => rule.Id != id)],
-    });
+    public void DeleteRule(Guid id) => _current?.DeleteRule(id);
 
-    /// <summary>Moves a rule to <paramref name="index"/> in the priority order.</summary>
-    public void MoveRule(Guid id, int index) => Update(automation =>
-    {
-        var rules = automation.Rules.ToList();
-        var rule = rules.Find(rule => rule.Id == id);
-        if (rule is null)
-        {
-            return automation;
-        }
-        rules.Remove(rule);
-        rules.Insert(Math.Clamp(index, 0, rules.Count), rule);
-        return automation with { Rules = rules };
-    });
+    public void MoveRule(Guid id, int index) => _current?.MoveRule(id, index);
 
-    /// <summary>Reads the profiles and rules again after they were replaced (an import).</summary>
+    /// <summary>Reads every monitor's profiles and rules again after they were replaced (an import).</summary>
     public void Reload()
     {
-        if (_monitor is { } monitor)
+        foreach (var runner in _runners.Values)
         {
-            Automation = _store.Get(monitor.Session.Id.Model);
-            _sunWritten = null;
-            RegisterShortcuts();
-            Configure();
-            OnStateChanged();
-            RefreshLocationIfNeeded();
+            runner.Reload();
         }
+        RefreshLocationIfNeeded();
     }
 
-    /// <summary>The current values of the given settings on the monitor.</summary>
-    public Dictionary<string, uint> CaptureCurrent(IEnumerable<string> settingIds) =>
-        _monitor is { } monitor ? MonitorProfileTarget.Capture(monitor, settingIds) : [];
+    /// <summary>The current values of the given settings on the shown monitor.</summary>
+    public Dictionary<string, uint> CaptureCurrent(IEnumerable<string> settingIds) => _current?.CaptureCurrent(settingIds) ?? [];
 
     // ------------------------------------------------------------------ Using
 
-    /// <summary>The user picked a profile: apply it, and let automation wait for the next rule event.</summary>
-    public async Task ApplyAsync(Profile profile)
-    {
-        // Remember what the first manual choice replaces (and what later ones add), to undo it.
-        if (State.Reason != AutomationReason.Manual)
-        {
-            _manualRestorePoint = [];
-        }
-        if (_monitor is { } monitor && _manualRestorePoint is not null)
-        {
-            foreach (var (id, value) in MonitorProfileTarget.Capture(monitor, profile.Settings.Keys.Where(id => !_manualRestorePoint.ContainsKey(id))))
-            {
-                _manualRestorePoint[id] = value;
-            }
-        }
+    /// <summary>The user picked a profile of the shown monitor: apply it, and let its automation wait for the next rule event.</summary>
+    public Task ApplyAsync(Profile profile) => _current?.ApplyAsync(profile) ?? Task.CompletedTask;
 
-        _restorePoint = null;
-        _engine.SetManual(profile.Id);
-        await ApplyProfileAsync(profile, byAutomation: false);
-    }
+    /// <summary>Ends the shown monitor's manual choice now instead of at the next rule event.</summary>
+    public Task ResumeAutomaticAsync() => _current?.ResumeAutomaticAsync() ?? Task.CompletedTask;
 
-    /// <summary>A manual choice is in effect, which <see cref="ResumeAutomaticAsync"/> can end.</summary>
-    public bool IsManual => State.Reason == AutomationReason.Manual;
+    /// <summary>Pauses automation on every monitor for <paramref name="duration"/>, or until <see cref="Resume"/> when null.</summary>
+    public void Pause(TimeSpan? duration) => PauseAll(duration is { } value ? DateTimeOffset.Now + value : null);
 
-    /// <summary>
-    /// Ends a manual choice now instead of at the next rule event: the profile the rules want is applied, or, when no
-    /// rule applies, the settings from before the manual choice come back.
-    /// </summary>
-    public async Task ResumeAutomaticAsync()
-    {
-        if (!IsManual)
-        {
-            return;
-        }
-        var previous = _manualRestorePoint;
-        _manualRestorePoint = null;
-        _appliedProfileId = null; // Apply the rules' profile even if it's the one picked by hand.
-        _engine.Resume();
-        if (State.Reason == AutomationReason.None && previous is { Count: > 0 })
-        {
-            await ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = "Previous settings", Settings = previous }, byAutomation: false);
-        }
-    }
-
-    /// <summary>Pauses automation for <paramref name="duration"/>, or until <see cref="Resume"/> when null.</summary>
-    public void Pause(TimeSpan? duration)
-    {
-        _engine.Pause(duration is { } value ? DateTimeOffset.Now + value : null);
-        ScheduleWake();
-    }
-
-    /// <summary>Pauses until 06:00 tomorrow (or today, if it isn't 06:00 yet).</summary>
+    /// <summary>Pauses every monitor until 06:00 tomorrow (or today, if it isn't 06:00 yet).</summary>
     public void PauseUntilMorning()
     {
         var now = DateTimeOffset.Now;
         var morning = new DateTimeOffset(now.Date.AddHours(6), now.Offset);
-        _engine.Pause(morning > now ? morning : morning.AddDays(1));
-        ScheduleWake();
+        PauseAll(morning > now ? morning : morning.AddDays(1));
     }
 
-    public void Resume() => _engine.Resume();
-
-    /// <summary>Applies the profile from <see cref="LastFailure"/> again.</summary>
-    public Task RetryAsync() =>
-        LastFailure is { } failure ? ApplyProfileAsync(failure.Profile, byAutomation: false) : Task.CompletedTask;
-
-    public void DismissFailure()
+    /// <summary>Resumes automation on every monitor.</summary>
+    public void Resume()
     {
-        LastFailure = null;
-        Changed?.Invoke(this, EventArgs.Empty);
+        foreach (var runner in _runners.Values)
+        {
+            runner.Resume();
+        }
     }
+
+    /// <summary>Applies the shown monitor's failed profile again.</summary>
+    public Task RetryAsync() => _current?.RetryAsync() ?? Task.CompletedTask;
+
+    public void DismissFailure() => _current?.DismissFailure();
 
     public void Dispose()
     {
-        _wakeTimer.Stop();
-        _conditionTimer.Stop();
         _locationTimer.Stop();
-        DetachMonitor();
-        _applyGate.Dispose();
+        foreach (var runner in _runners.Values)
+        {
+            runner.Dispose();
+        }
+        _runners.Clear();
     }
 
     // ------------------------------------------------------------------ Internals
 
-    private void Update(Func<MonitorAutomation, MonitorAutomation> change)
+    private void PauseAll(DateTimeOffset? until)
     {
-        if (_monitor is not { } monitor)
+        foreach (var runner in _runners.Values)
         {
-            return;
+            runner.Pause(until);
         }
-        Automation = change(Automation);
-        _store.Set(monitor.Session.Id.Model, Automation);
-        RegisterShortcuts();
-        Configure();
-        UpdateSunCycle();
+    }
+
+    /// <summary>
+    /// Starts automation for monitors that connected, stops it for those that left, and follows the monitor the UI
+    /// shows.
+    /// </summary>
+    private void SyncRunners()
+    {
+        var monitors = _context.All;
+        foreach (var (session, runner) in _runners.Where(pair => monitors.All(monitor => monitor.Session != pair.Key)).ToList())
+        {
+            _logger.LogInformation("Stopping automation for {Monitor}", runner.Monitor.Name);
+            runner.Changed -= OnRunnerChanged;
+            runner.ShortcutUsed -= OnRunnerShortcutUsed;
+            runner.Dispose();
+            _runners.Remove(session);
+        }
+
+        var started = new List<MonitorAutomationRunner>();
+        foreach (var monitor in monitors.Where(monitor => !_runners.ContainsKey(monitor.Session)))
+        {
+            var runner = new MonitorAutomationRunner(monitor, _store, _location, _hotkeys, NextFreeHotkeyBlock(), _dispatcher,
+                _loggerFactory.CreateLogger<MonitorAutomationRunner>()) { IsDryRun = _isDryRun };
+            runner.Changed += OnRunnerChanged;
+            runner.ShortcutUsed += OnRunnerShortcutUsed;
+            _runners[monitor.Session] = runner;
+            started.Add(runner);
+            _logger.LogInformation("Starting automation for {Monitor}", monitor.Name);
+        }
+
+        var current = _context.Current is { } shown ? _runners.GetValueOrDefault(shown.Session) : null;
+        var switched = current != _current;
+        _current = current;
+
+        // Start after _current is set, so the first state change of the shown monitor reaches the UI.
+        foreach (var runner in started)
+        {
+            runner.Start();
+        }
+        if (started.Count > 0)
+        {
+            RefreshLocationIfNeeded();
+        }
+        if (switched)
+        {
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary>The lowest block of hotkey ids no running monitor uses, so reconnecting monitors don't use up ids.</summary>
+    private int NextFreeHotkeyBlock()
+    {
+        var used = _runners.Values.Select(runner => runner.FirstHotkeyId).ToHashSet();
+        var first = FirstProfileHotkeyId;
+        while (used.Contains(first))
+        {
+            first += MonitorAutomationRunner.HotkeyIdsPerMonitor;
+        }
+        return first;
+    }
+
+    private void OnRunnerChanged(object? sender, EventArgs e)
+    {
         RefreshLocationIfNeeded();
-        Changed?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnMonitorChanged()
-    {
-        if (_monitor == _context.Current)
+        if (sender == _current)
         {
-            return;
-        }
-
-        DetachMonitor();
-        _monitor = _context.Current;
-        _appliedProfileId = null;
-        _restorePoint = null;
-        _sunWritten = null;
-        Automation = _monitor is { } monitor ? _store.Get(monitor.Session.Id.Model) : MonitorAutomation.Empty;
-        if (_monitor is not null)
-        {
-            _monitor.Session.ValueChanged += OnSessionValueChanged;
-        }
-
-        RegisterShortcuts();
-        Configure();
-        // Configure only reports a change of state; a new monitor needs the current choice applied either way.
-        OnStateChanged();
-    }
-
-    private void DetachMonitor()
-    {
-        if (_monitor is not null)
-        {
-            _monitor.Session.ValueChanged -= OnSessionValueChanged;
-        }
-    }
-
-    private void Configure()
-    {
-        _engine.Configure(Automation.Rules, Automation.Profiles.Select(profile => profile.Id), _location.Current);
-        var hasConditions = Automation.Rules.Any(rule => rule.IsEnabled && rule.Trigger is not ScheduleTrigger);
-        if (hasConditions)
-        {
-            _conditionTimer.Start();
-        }
-        else
-        {
-            _conditionTimer.Stop();
-            _engine.SetActiveConditions([]);
-        }
-        ScheduleWake();
-    }
-
-    private void Tick()
-    {
-        _engine.Tick();
-        UpdateSunCycle();
-        ScheduleWake();
-        Changed?.Invoke(this, EventArgs.Empty); // Relative times in the status ("since 18:21") stay current.
-    }
-
-    private void ScheduleWake()
-    {
-        _wakeTimer.Stop();
-        var delay = MaximumWakeInterval;
-        if (_engine.NextWakeUp is { } next && next - DateTimeOffset.Now < delay)
-        {
-            delay = next - DateTimeOffset.Now;
-        }
-        _wakeTimer.Interval = delay > TimeSpan.Zero ? delay + TimeSpan.FromMilliseconds(50) : TimeSpan.FromMilliseconds(50);
-        _wakeTimer.Start();
-    }
-
-    private async Task SampleConditionsAsync()
-    {
-        if (_isSampling || _monitor is not { } monitor)
-        {
-            return;
-        }
-
-        _isSampling = true;
-        try
-        {
-            var id = monitor.Session.Id;
-            var snapshot = await Task.Run(() => SystemSampler.Capture(WindowsHdr.GetState(id)?.IsEnabled == true));
-            _engine.SetActiveConditions(ConditionEvaluator.ActiveRules(Automation.Rules, snapshot));
-        }
-        finally
-        {
-            _isSampling = false;
-        }
-    }
-
-    private void OnStateChanged()
-    {
-        var state = _engine.State;
-        if (state.Reason != AutomationReason.Manual)
-        {
-            _manualRestorePoint = null;
-        }
-        if (state.Reason is AutomationReason.Schedule or AutomationReason.Condition
-            && state.ProfileId != _appliedProfileId
-            && Automation.FindProfile(state.ProfileId!.Value) is { } profile)
-        {
-            _ = ApplyProfileAsync(profile, byAutomation: true);
-        }
-        else if (state.Reason == AutomationReason.None && _restorePoint is { } restore)
-        {
-            _restorePoint = null;
-            _appliedProfileId = null;
-            _ = ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = "Previous settings", Settings = restore }, byAutomation: false);
-        }
-        UpdateSunCycle();
-        Changed?.Invoke(this, EventArgs.Empty);
-    }
-
-    /// <summary>
-    /// Moves brightness and warmth along the sun cycle. It runs underneath everything: while a condition rule, a
-    /// manual choice or a pause is in charge, or HDR is on (the monitor ignores both there), it steps aside and
-    /// writes in full when it takes over again. Otherwise it writes only what changed, so a tweak made in the
-    /// middle of the day lasts until the next fade.
-    /// </summary>
-    private void UpdateSunCycle()
-    {
-        var cycle = Automation.SunCycle;
-        if (!cycle.IsEnabled || _location.Current is not { } location)
-        {
-            SunTarget = null;
-            _sunWritten = null;
-            return;
-        }
-
-        var night = SunCycleCalculator.NightAmount(cycle, DateTimeOffset.Now, location, TimeZoneInfo.Local);
-        var target = SunCycleCalculator.Target(cycle, night);
-        SunTarget = target;
-
-        if (_monitor is not { } monitor || monitor.IsHdrActive
-            || State.Reason is AutomationReason.Condition or AutomationReason.Manual or AutomationReason.Paused)
-        {
-            _sunWritten = null;
-            return;
-        }
-
-        var previous = _sunWritten;
-        if (previous is { } written && written.Brightness == target.Brightness && written.Kelvin == target.Kelvin)
-        {
-            return;
-        }
-        _sunWritten = target;
-        _ = WriteSunTargetAsync(monitor, target, previous);
-    }
-
-    private async Task WriteSunTargetAsync(MonitorViewModel monitor, SunCycleTarget target, SunCycleTarget? previous)
-    {
-        if (IsDryRun)
-        {
-            return;
-        }
-        await _applyGate.WaitAsync();
-        _isApplying = true;
-        try
-        {
-            var session = monitor.Session;
-            if (target.Brightness is { } brightness && brightness != previous?.Brightness && session.Supports(FeatureCatalog.Brightness))
-            {
-                await session.WriteAsync(FeatureCatalog.Brightness, Math.Min(brightness, monitor[FeatureCatalog.Brightness]!.Maximum));
-            }
-
-            if (target.Kelvin is { } kelvin && kelvin != previous?.Kelvin && SupportsSunWarmth(monitor))
-            {
-                if (monitor[FeatureCatalog.ColorTemperature] is { } temperature && temperature.Value != CustomColorTemperature)
-                {
-                    await session.WriteAsync(FeatureCatalog.ColorTemperature, CustomColorTemperature);
-                }
-                var (red, green, blue) = ColorTemperature.Gains(kelvin);
-                await Task.WhenAll(
-                    WriteGainAsync(monitor, FeatureCatalog.RedGain, red),
-                    WriteGainAsync(monitor, FeatureCatalog.GreenGain, green),
-                    WriteGainAsync(monitor, FeatureCatalog.BlueGain, blue));
-            }
-        }
-        finally
-        {
-            _isApplying = false;
-            _applyGate.Release();
-        }
-    }
-
-    private static Task<FeatureValue> WriteGainAsync(MonitorViewModel monitor, RangeFeature gain, double fraction) =>
-        monitor.Session.WriteAsync(gain, (uint)Math.Round(fraction * (monitor[gain]?.Maximum ?? 100)));
-
-    private async Task ApplyProfileAsync(Profile profile, bool byAutomation)
-    {
-        if (_monitor is not { } monitor)
-        {
-            return;
-        }
-
-        _appliedProfileId = profile.Id == Guid.Empty ? null : profile.Id;
-        if (IsDryRun)
-        {
-            return;
-        }
-
-        // A time or sun rule's profile leaves brightness and warmth to the sun cycle.
-        if (byAutomation && State.Reason == AutomationReason.Schedule && Automation.SunCycle is { IsEnabled: true } cycle)
-        {
-            var skipped = (cycle.ControlsBrightness ? SunBrightnessSettings : []).Concat(cycle.ControlsWarmth ? SunWarmthSettings : []).ToHashSet();
-            profile = profile with { Settings = profile.Settings.Where(setting => !skipped.Contains(setting.Key)).ToDictionary() };
-        }
-
-        await _applyGate.WaitAsync();
-        try
-        {
-            if (byAutomation)
-            {
-                // Remember what automation is about to change, the first time it changes each setting.
-                _restorePoint ??= [];
-                foreach (var (id, value) in MonitorProfileTarget.Capture(monitor, profile.Settings.Keys.Where(id => !_restorePoint.ContainsKey(id))))
-                {
-                    _restorePoint[id] = value;
-                }
-            }
-
-            _isApplying = true;
-            IsApplying = true;
-            Changed?.Invoke(this, EventArgs.Empty);
-            _logger.LogInformation("Applying {Profile} ({Reason})", profile.Name, byAutomation ? State.Reason : "picked");
-            var result = await ProfileApplier.ApplyAsync(profile, new MonitorProfileTarget(monitor));
-            LastFailure = result.Succeeded ? null : result;
-            if (!result.Succeeded)
-            {
-                _logger.LogWarning("{Profile} applied, except {Settings}", profile.Name, string.Join(", ", result.Failed.Select(setting => setting.Name)));
-            }
-        }
-        finally
-        {
-            _isApplying = false;
-            IsApplying = false;
-            _applyGate.Release();
             Changed?.Invoke(this, EventArgs.Empty);
         }
     }
 
-    /// <summary>
-    /// The user changed a setting that the active profile includes: that's a manual choice, so automation stops
-    /// enforcing the profile until the next rule event. Raised on the DDC thread for our own writes too; those are
-    /// recognized by <see cref="_isApplying"/>, which is read before switching threads.
-    /// </summary>
-    private void OnSessionValueChanged(object? sender, FeatureValueChangedEventArgs e)
+    /// <summary>With several monitors, the overlay says which one the shortcut changed.</summary>
+    private void OnRunnerShortcutUsed(object? sender, ShortcutFeedback feedback)
     {
-        if (e.Value.Status != FeatureStatus.Pending || _isApplying)
+        if (sender is MonitorAutomationRunner runner && _runners.Count > 1)
         {
-            return;
+            feedback = feedback with { Text = $"{_context.NameOf(runner.Monitor.Session)}: {feedback.Text}" };
         }
-        var featureId = e.Value.Feature.Id;
-        _dispatcher.BeginInvoke(() =>
-        {
-            if (State.Reason is AutomationReason.Schedule or AutomationReason.Condition
-                && ActiveProfile is { } profile && profile.Settings.ContainsKey(featureId))
-            {
-                _restorePoint = null;
-                _engine.SetManual(profile.Id);
-            }
-        });
-    }
-
-    private void RegisterShortcuts()
-    {
-        foreach (var id in _hotkeyProfiles.Keys)
-        {
-            _hotkeys.Unregister(id);
-        }
-        _hotkeyProfiles.Clear();
-        _shortcutConflicts.Clear();
-
-        var nextId = FirstProfileHotkeyId;
-        foreach (var profile in Automation.Profiles.Where(profile => profile.Shortcut is not null))
-        {
-            var shortcut = profile.Shortcut!;
-            var id = nextId++;
-            if (_hotkeys.Register(id, (ModifierKeys)shortcut.Modifiers, KeyInterop.KeyFromVirtualKey(shortcut.VirtualKey)))
-            {
-                _hotkeyProfiles[id] = profile.Id;
-            }
-            else
-            {
-                _shortcutConflicts.Add(profile.Id);
-                _logger.LogWarning("The shortcut for {Profile} is taken", profile.Name);
-            }
-        }
-    }
-
-    /// <summary>
-    /// A profile's shortcut applies it; pressed again while that profile is the manual choice, it goes back to
-    /// automatic.
-    /// </summary>
-    private async void OnHotkey(int id)
-    {
-        if (!_hotkeyProfiles.TryGetValue(id, out var profileId) || Automation.FindProfile(profileId) is not { } profile)
-        {
-            return;
-        }
-
-        if (IsManual && State.ProfileId == profile.Id)
-        {
-            // The state changes at once; writing to the monitor takes longer, so confirm before waiting for it.
-            var resuming = ResumeAutomaticAsync();
-            ShortcutUsed?.Invoke(this, ActiveProfile is { } automatic
-                ? new ShortcutFeedback("\uE945", $"Automatic: {automatic.Name}")
-                : new ShortcutFeedback("\uE7A7", "Previous settings"));
-            await resuming;
-            return;
-        }
-
-        ShortcutUsed?.Invoke(this, new ShortcutFeedback(profile.Glyph, profile.Name));
-        await ApplyAsync(profile);
+        ShortcutUsed?.Invoke(this, feedback);
     }
 }
 

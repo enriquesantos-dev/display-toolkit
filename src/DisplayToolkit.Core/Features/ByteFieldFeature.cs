@@ -18,6 +18,20 @@ public sealed class ByteFieldFeature(string id, string name, byte code, bool hig
 
     public override bool IsPartialRegister => true;
 
+    /// <summary>
+    /// A high-byte field needs the monitor to list high-byte choices (4-digit values) when it lists any values at all:
+    /// the VG34VQL3A advertises GameVisual presets only (<c>DC(01 02 03 …)</c>) and has no color gamut there.
+    /// </summary>
+    public override bool IsSupportedBy(MonitorCapabilities capabilities)
+    {
+        if (!base.IsSupportedBy(capabilities))
+        {
+            return false;
+        }
+        var advertised = capabilities.ValuesOf(Code);
+        return !highByte || advertised.Count == 0 || advertised.Any(value => value > 0xFF);
+    }
+
     public override IReadOnlyList<FeatureOption> SupportedOptions(MonitorCapabilities capabilities)
     {
         var advertised = capabilities.ValuesOf(Code)

@@ -15,7 +15,7 @@ public sealed record ThemeChoice(AppTheme Theme, string Name);
 /// <summary>App settings, plus the monitor's own system options (key lock, power LED).</summary>
 public sealed partial class SettingsPageViewModel : MainPageViewModel
 {
-    private const string RepositoryUrl = "https://github.com/feffelicious/display-toolkit";
+    private const string RepositoryUrl = "https://github.com/enriquesantos-dev/display-toolkit";
 
     private readonly AppSettings _settings;
     private readonly LocationService _location;

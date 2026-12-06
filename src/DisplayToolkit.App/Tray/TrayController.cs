@@ -135,27 +135,43 @@ internal sealed class TrayController(
             menu.Items.Add(monitorsItem);
         }
 
-        if (automation.Profiles.Count > 0)
+        // Every monitor runs its own automation: with several, each gets its own profiles and "back to automatic".
+        var runners = automation.Runners.Where(runner => runner.Automation.Profiles.Count > 0).ToList();
+        if (runners.Count > 0)
         {
             menu.Items.Add(new Separator());
             var profiles = new MenuItem { Header = "Profiles" };
-            foreach (var profile in automation.Profiles)
+            foreach (var runner in runners)
             {
-                var item = Item(profile.Name, () => _ = automation.ApplyAsync(profile));
-                item.IsChecked = automation.State.ProfileId == profile.Id;
-                profiles.Items.Add(item);
+                var parent = profiles;
+                if (automation.Runners.Count > 1)
+                {
+                    parent = new MenuItem { Header = context.NameOf(runner.Monitor.Session) };
+                    profiles.Items.Add(parent);
+                }
+                foreach (var profile in runner.Automation.Profiles)
+                {
+                    var item = Item(profile.Name, () => _ = runner.ApplyAsync(profile));
+                    item.IsChecked = runner.State.ProfileId == profile.Id;
+                    parent.Items.Add(item);
+                }
+                if (runner.IsManual && automation.Runners.Count > 1)
+                {
+                    parent.Items.Add(new Separator());
+                    parent.Items.Add(Item("Back to automatic", () => _ = runner.ResumeAutomaticAsync()));
+                }
             }
             menu.Items.Add(profiles);
         }
 
-        if (automation.IsManual)
+        if (automation.Runners.Count <= 1 && automation.IsManual)
         {
             menu.Items.Add(Item("Back to automatic", () => _ = automation.ResumeAutomaticAsync()));
         }
 
-        if (automation.Rules.Count > 0)
+        if (automation.HasRulesOnAnyMonitor)
         {
-            if (automation.Engine.IsPaused)
+            if (automation.Runners.Any(runner => runner.Engine.IsPaused))
             {
                 menu.Items.Add(Item("Resume automation", automation.Resume));
             }

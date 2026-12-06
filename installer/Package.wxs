@@ -20,7 +20,7 @@
     <!-- Installed apps: icon and link. (The minimal UI already hides "Modify": there's nothing to choose.) -->
     <Icon Id="DisplayToolkit.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="DisplayToolkit.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/feffelicious/display-toolkit" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/enriquesantos-dev/display-toolkit" />
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsFolder" Name="Programs">

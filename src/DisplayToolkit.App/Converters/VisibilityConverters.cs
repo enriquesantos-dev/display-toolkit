@@ -18,6 +18,17 @@ public sealed class NullToVisibilityConverter : IValueConverter
         throw new NotSupportedException();
 }
 
+/// <summary>True when the value is not null (or, with <see cref="Invert"/>, when it is null).</summary>
+public sealed class NullToBoolConverter : IValueConverter
+{
+    public bool Invert { get; set; }
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => (value is not null) ^ Invert;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
 /// <summary>Visible when true (or, with <see cref="Invert"/>, when false).</summary>
 public sealed class BoolToVisibilityConverter : IValueConverter
 {

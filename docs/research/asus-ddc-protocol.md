@@ -76,7 +76,7 @@ the single value is the **supported-bits mask**.
 | `0xC5` | OLED anti-flicker | 0/1 |
 | `0xD1` | Smart Pixel (upscaling sharpness) | 0 off, 1–3 levels. Verified by watching DWC; ASUS describes it as sharpening for upscaled lower-resolution input |
 | `0xDC` | **GameVisual mode** + color gamut | low byte = mode: 1 Cinema, 2 Scenery, 3 sRGB, 4 User ✅, 5 Racing, 6 RTS/RPG, 7 FPS, 8 MOBA, 9 Night Vision, 10 sRGB Cal. High byte = DWC's "Color Richness" (verified by watching DWC): 0 Wide Gamut, 1 Natural / sRGB, 2 Vivid / DCI-P3. Write only the low byte to change the mode. |
-| `0xE0` | Overdrive | |
+| `0xE0` | Overdrive | 0–5 on the VG34VQL3A: read 2 of 5 while its menu showed OD level 2 |
 | `0xE1` | Power saving (v2) | 0/1 |
 | `0xE2` | **HDR mode** (v2) | high byte = group (0x00 off, 0x01 HDR10, 0x02 Dolby Vision), low byte = preset: 1 Cinema HDR, 2 Gaming HDR, 3 Console HDR, 4 HDR400 / True Black, 5 DV Bright, 6 DV Dark, 7 DV Gaming |
 | `0xE3` | Crosshair | 0 off, 7–15 styles. 13–15 aren't in the menu but work (verified): 13 dot, 14 small and 15 large crosshair, all adapting their color to the background |
@@ -311,6 +311,24 @@ Every switch into or out of the 24.5" and Square modes changed the same 12 codes
 
 The probe reads only the codes the monitor advertises, so an unadvertised code isn't ruled out, but ASUS's CLI has no
 aspect setting either. The only way left to change it would be pressing the menu keys through `0xEB`.
+
+## VG34VQL3A (TUF Gaming)
+
+Checked on 2026-12-06 against the monitor's own menu, over HDMI at 100 Hz, firmware VCP `0xEF` (string `FF(0xB0)`).
+
+**Its capabilities string has an extra `)` after `D6(01 04 05)`**, which closes `vcp(` early: every code after it
+(`E0`–`FF`, `CC`, `DC`, `DF`) sits outside the list. The parser puts hex-only "sections" after `vcp` back into it.
+
+- `0xDC` GameVisual: only low-byte presets (`DC(01 02 03 05 06 07 08)`), so no color gamut. Same numbers as the ROG
+  models: it read 2 in Scenery, and writing 5 switched the menu to Racing.
+- `0xE3` crosshair: lists only `07`–`0C`, but reads 0 while off and accepts 0. Writing 7 showed a blue dot, as on ROG.
+- `0xE0` overdrive: 2 of 5, matching the menu's OD level.
+- `0x72` gamma: listed in the low byte (`50 78 8C`), not the high byte like ROG models (`7800`); it read `0x64` (2.0).
+- `0xE2` lists `00 01 02` without HDR groups and doesn't answer reads.
+- `0xE4` timer, `0xEA` FPS counter, `0xE5` shadow boost (0–3), `0xE6` blue light (0–4) and `0xE8` overlay position use
+  the ROG values. `0xFD` advertises bits 0–1 (bit 0 reads on: VRR); `0xFC` advertises `0x9F`.
+- Not mapped yet: `0xDF` (reads `0x0201`), `0xF4` (0 of 7), `0xF5` (`0x1212`, values look like inputs), `0xF6`
+  (`0x0502`), `0xF7` (0 of 4).
 
 ## Open questions
 

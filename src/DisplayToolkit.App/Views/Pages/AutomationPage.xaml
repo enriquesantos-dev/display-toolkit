@@ -98,6 +98,12 @@
 
   <StackPanel>
 
+    <!-- With several monitors: whose profiles these are, and that every monitor's rules run at once. -->
+    <Border Margin="0,0,0,8" Style="{StaticResource InfoInfoBar}" Visibility="{Binding IsMultiMonitor, Converter={StaticResource VisibleWhenTrue}}">
+      <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                 Text="{Binding MultiMonitorText}" />
+    </Border>
+
     <!-- ======================================================== Profiles -->
     <TextBlock Style="{StaticResource SettingsGroupHeader}" Margin="0,0,0,8" Text="Profiles" />
 
@@ -249,7 +255,8 @@
       <StackPanel>
         <DockPanel>
           <Button x:Name="PauseButton" DockPanel.Dock="Right" VerticalAlignment="Top" Padding="12,5" Click="OnMoreButtonClick"
-                  Visibility="{Binding IsPaused, Converter={StaticResource VisibleWhenFalse}}" IsEnabled="{Binding HasRules}">
+                  Visibility="{Binding IsPaused, Converter={StaticResource VisibleWhenFalse}}" IsEnabled="{Binding HasRules}"
+                  ToolTip="Pauses automation on every monitor">
             <StackPanel Orientation="Horizontal">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE769;" />
               <TextBlock Margin="8,0,0,0" Text="Pause automation" />

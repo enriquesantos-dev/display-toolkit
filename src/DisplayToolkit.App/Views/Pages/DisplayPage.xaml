@@ -8,8 +8,9 @@
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance main:DisplayPageViewModel}">
   <!--
-    Cards bind to nullable FeatureStates: FallbackValue=Collapsed hides a card when the monitor doesn't support the
-    feature (null), and IsAvailable hides it while the monitor can't use it (for example in HDR).
+    Cards bind to nullable FeatureStates. When the monitor doesn't support a feature (null), IsSupported greys the card
+    out and says so (FallbackValue=Visible keeps it shown); IsAvailable hides it while the monitor can't use it for now
+    (for example in HDR).
   -->
   <StackPanel>
 
@@ -72,7 +73,8 @@
     <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Picture" />
 
     <controls:SettingsCard Header="Brightness" HeaderIcon="&#xE706;"
-                           Visibility="{Binding Brightness.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding Brightness.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding Brightness, Converter={StaticResource IsNotNull}}">
       <StackPanel Orientation="Horizontal">
         <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding Brightness.Maximum}" IsMoveToPointEnabled="True"
                 IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Brightness.SliderValue, Mode=TwoWay}"
@@ -86,7 +88,8 @@
                            Visibility="{Binding Brightness.IsLocked, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}" />
 
     <controls:SettingsCard Header="Contrast" HeaderIcon="&#xE7A1;"
-                           Visibility="{Binding Contrast.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding Contrast.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding Contrast, Converter={StaticResource IsNotNull}}">
       <StackPanel Orientation="Horizontal">
         <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding Contrast.Maximum}" IsMoveToPointEnabled="True"
                 IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Contrast.SliderValue, Mode=TwoWay}"
@@ -97,7 +100,8 @@
     </controls:SettingsCard>
 
     <controls:SettingsCard Header="Picture mode" HeaderIcon="&#xE790;" Description="Each mode keeps its own brightness and color settings."
-                           Visibility="{Binding PictureMode.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding PictureMode.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding PictureMode, Converter={StaticResource IsNotNull}}">
       <StackPanel Orientation="Horizontal">
         <!-- Reset sits with the mode it resets. -->
         <Button Margin="0,0,8,0" VerticalAlignment="Center" Style="{StaticResource IconButton}" Content="&#xE7A7;"
@@ -125,32 +129,32 @@
                                  Visibility="{Binding HasColorSettings, Converter={StaticResource VisibleWhenTrue}}">
         <StackPanel>
           <controls:SettingsCard IsNested="True" Header="Color gamut" Description="sRGB matches most content; native shows the panel's full range."
-                                 Visibility="{Binding ColorGamut, Converter={StaticResource VisibleWhenNotNull}}">
+                                 IsSupported="{Binding ColorGamut, Converter={StaticResource IsNotNull}}">
             <ComboBox MinWidth="200" ItemsSource="{Binding ColorGamut.Options}" DisplayMemberPath="Name"
                       SelectedItem="{Binding ColorGamut.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Color gamut" />
           </controls:SettingsCard>
 
-          <controls:SettingsCard IsNested="True" Header="Color temperature" Visibility="{Binding ColorTemperature, Converter={StaticResource VisibleWhenNotNull}}">
+          <controls:SettingsCard IsNested="True" Header="Color temperature" IsSupported="{Binding ColorTemperature, Converter={StaticResource IsNotNull}}">
             <ComboBox MinWidth="200" ItemsSource="{Binding ColorTemperature.Options}" DisplayMemberPath="Name"
                       SelectedItem="{Binding ColorTemperature.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Color temperature" />
           </controls:SettingsCard>
 
           <StackPanel Visibility="{Binding ShowRgbGains, Converter={StaticResource VisibleWhenTrue}}">
-            <controls:SettingsCard IsNested="True" Header="Red" Visibility="{Binding RedGain, Converter={StaticResource VisibleWhenNotNull}}">
+            <controls:SettingsCard IsNested="True" Header="Red" IsSupported="{Binding RedGain, Converter={StaticResource IsNotNull}}">
               <StackPanel Orientation="Horizontal">
                 <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding RedGain.Maximum}" IsMoveToPointEnabled="True"
                         IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding RedGain.SliderValue, Mode=TwoWay}" AutomationProperties.Name="Red" />
                 <TextBlock Width="36" VerticalAlignment="Center" TextAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding RedGain.Value}" />
               </StackPanel>
             </controls:SettingsCard>
-            <controls:SettingsCard IsNested="True" Header="Green" Visibility="{Binding GreenGain, Converter={StaticResource VisibleWhenNotNull}}">
+            <controls:SettingsCard IsNested="True" Header="Green" IsSupported="{Binding GreenGain, Converter={StaticResource IsNotNull}}">
               <StackPanel Orientation="Horizontal">
                 <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding GreenGain.Maximum}" IsMoveToPointEnabled="True"
                         IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding GreenGain.SliderValue, Mode=TwoWay}" AutomationProperties.Name="Green" />
                 <TextBlock Width="36" VerticalAlignment="Center" TextAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding GreenGain.Value}" />
               </StackPanel>
             </controls:SettingsCard>
-            <controls:SettingsCard IsNested="True" Header="Blue" Visibility="{Binding BlueGain, Converter={StaticResource VisibleWhenNotNull}}">
+            <controls:SettingsCard IsNested="True" Header="Blue" IsSupported="{Binding BlueGain, Converter={StaticResource IsNotNull}}">
               <StackPanel Orientation="Horizontal">
                 <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding BlueGain.Maximum}" IsMoveToPointEnabled="True"
                         IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding BlueGain.SliderValue, Mode=TwoWay}" AutomationProperties.Name="Blue" />
@@ -159,11 +163,11 @@
             </controls:SettingsCard>
           </StackPanel>
 
-          <controls:SettingsCard IsNested="True" Header="Gamma" Visibility="{Binding Gamma, Converter={StaticResource VisibleWhenNotNull}}">
+          <controls:SettingsCard IsNested="True" Header="Gamma" IsSupported="{Binding Gamma, Converter={StaticResource IsNotNull}}">
             <ItemsControl Width="300" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding Gamma.Choices}" />
           </controls:SettingsCard>
 
-          <controls:SettingsCard IsNested="True" Header="Saturation" Visibility="{Binding Saturation, Converter={StaticResource VisibleWhenNotNull}}">
+          <controls:SettingsCard IsNested="True" Header="Saturation" IsSupported="{Binding Saturation, Converter={StaticResource IsNotNull}}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding Saturation.Maximum}" IsMoveToPointEnabled="True"
                       IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Saturation.SliderValue, Mode=TwoWay}" AutomationProperties.Name="Saturation" />
@@ -171,7 +175,7 @@
             </StackPanel>
           </controls:SettingsCard>
 
-          <controls:SettingsCard IsNested="True" Header="{Binding SharpnessTitle}" Visibility="{Binding Sharpness, Converter={StaticResource VisibleWhenNotNull}}">
+          <controls:SettingsCard IsNested="True" Header="{Binding SharpnessTitle}" IsSupported="{Binding Sharpness, Converter={StaticResource IsNotNull}}">
             <StackPanel Orientation="Horizontal">
               <Slider Width="240" VerticalAlignment="Center" Minimum="0" Maximum="{Binding Sharpness.Maximum}" IsMoveToPointEnabled="True"
                       IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Sharpness.SliderValue, Mode=TwoWay}" AutomationProperties.Name="Sharpness" />
@@ -195,37 +199,48 @@
     <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Gaming and comfort" />
 
     <controls:SettingsCard Header="Blue light filter" HeaderIcon="&#xE708;" Description="Higher levels filter out more blue light."
-                           Visibility="{Binding BlueLight.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding BlueLight.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding BlueLight, Converter={StaticResource IsNotNull}}">
       <ItemsControl Width="300" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding BlueLight.Choices}" />
     </controls:SettingsCard>
 
     <controls:SettingsCard Header="Shadow boost" HeaderIcon="&#xE793;" Description="Brightens dark areas without washing out bright ones."
-                           Visibility="{Binding ShadowBoost.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding ShadowBoost.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding ShadowBoost, Converter={StaticResource IsNotNull}}">
       <ItemsControl Width="300" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding ShadowBoost.Choices}" />
     </controls:SettingsCard>
 
+    <controls:SettingsCard Header="Overdrive" HeaderIcon="&#xE81C;" Description="Faster pixel response for less motion blur. Too high a level shows bright trails."
+                           Visibility="{Binding Overdrive.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding Overdrive, Converter={StaticResource IsNotNull}}">
+      <ItemsControl Width="300" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding Overdrive.Choices}" />
+    </controls:SettingsCard>
+
     <controls:SettingsCard Header="Variable refresh rate" HeaderIcon="&#xEC4A;" Description="Adaptive-Sync / G-SYNC Compatible. The screen may blink while it switches."
-                           Visibility="{Binding VariableRefreshRate.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding VariableRefreshRate.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding VariableRefreshRate, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding VariableRefreshRate.Toggled, Mode=TwoWay}" AutomationProperties.Name="Variable refresh rate" />
     </controls:SettingsCard>
 
     <controls:SettingsCard Header="Frame-rate boost" HeaderIcon="&#xE945;" Description="Dual mode: lower resolution for a higher refresh rate."
-                           Visibility="{Binding FrameRateBoost.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding FrameRateBoost.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding FrameRateBoost, Converter={StaticResource IsNotNull}}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding FrameRateBoost.Toggled, Mode=TwoWay}" AutomationProperties.Name="Frame-rate boost" />
     </controls:SettingsCard>
 
     <controls:SettingsCard Header="Upscaling sharpness (Smart Pixel)" HeaderIcon="&#xE8B9;"
                            Description="Sharpens the picture when the input is below the panel's resolution, for example with frame-rate boost."
-                           Visibility="{Binding UpscalingSharpness.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding UpscalingSharpness.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding UpscalingSharpness, Converter={StaticResource IsNotNull}}">
       <ItemsControl Width="240" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding UpscalingSharpness.Choices}" />
     </controls:SettingsCard>
 
     <!-- ======================================================== Lighting -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Lighting"
-               Visibility="{Binding AuraEffect, Converter={StaticResource VisibleWhenNotNull}}" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Lighting" />
 
     <controls:SettingsCard Header="Aura lighting" HeaderIcon="&#xEA80;" Description="{Binding AuraDescription}"
-                           Visibility="{Binding AuraEffect.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding AuraEffect.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding AuraEffect, Converter={StaticResource IsNotNull}}">
       <ComboBox MinWidth="200" ItemsSource="{Binding AuraEffect.Options}" DisplayMemberPath="Name"
                 SelectedItem="{Binding AuraEffect.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Aura lighting" />
     </controls:SettingsCard>
@@ -266,11 +281,11 @@
     </controls:SettingsCard>
 
     <!-- ======================================================== Sound -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Sound"
-               Visibility="{Binding Volume, Converter={StaticResource VisibleWhenNotNull}}" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Sound" />
 
     <controls:SettingsCard Header="Volume" HeaderIcon="&#xE767;" Description="Headphone or speaker output of the monitor."
-                           Visibility="{Binding Volume.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
+                           Visibility="{Binding Volume.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding Volume, Converter={StaticResource IsNotNull}}">
       <StackPanel Orientation="Horizontal">
         <CheckBox Margin="0,0,16,0" VerticalAlignment="Center" Content="Mute" IsChecked="{Binding Mute.Toggled, Mode=TwoWay}"
                   Visibility="{Binding Mute, Converter={StaticResource VisibleWhenNotNull}}" />

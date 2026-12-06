@@ -5,8 +5,10 @@ using DisplayToolkit.Core.Monitors;
 namespace DisplayToolkit.App.Services;
 
 /// <summary>
-/// The monitor the app controls, shared by quick settings, the main window, automation and shortcuts so they all work
-/// on the same live state. With several monitors the user picks one; the choice is remembered. Lives on the UI thread.
+/// The monitors the app controls, shared by quick settings, the main window, automation and shortcuts so they all work
+/// on the same live state. Keeps a <see cref="MonitorViewModel"/> for every connected monitor (automation runs on all
+/// of them at once); <see cref="Current"/> is the one the UI shows. With several monitors the user picks it; the choice
+/// is remembered. Lives on the UI thread.
 /// </summary>
 internal sealed class MonitorContext : IDisposable
 {
@@ -16,6 +18,7 @@ internal sealed class MonitorContext : IDisposable
     private readonly MonitorService _monitors;
     private readonly AppSettings _settings;
     private readonly Dispatcher _dispatcher;
+    private readonly Dictionary<MonitorSession, MonitorViewModel> _viewModels = [];
 
     public MonitorContext(MonitorService monitors, AppSettings settings, Dispatcher dispatcher)
     {
@@ -29,11 +32,14 @@ internal sealed class MonitorContext : IDisposable
     /// <summary>Raised when <see cref="Current"/> is replaced, or the monitors or discovery state change.</summary>
     public event EventHandler? Changed;
 
-    /// <summary>The monitor being controlled, or null while none is available.</summary>
+    /// <summary>The monitor the UI shows and controls, or null while none is available.</summary>
     public MonitorViewModel? Current { get; private set; }
 
     /// <summary>Every monitor that answered, in the order Windows lists them.</summary>
     public IReadOnlyList<MonitorSession> Monitors => _monitors.Sessions;
+
+    /// <summary>A view model for every connected monitor, in the order Windows lists them.</summary>
+    public IReadOnlyList<MonitorViewModel> All => [.. Monitors.Select(session => _viewModels[session])];
 
     public MonitorDiscoveryState State => _monitors.State;
 
@@ -53,20 +59,39 @@ internal sealed class MonitorContext : IDisposable
         Update();
     }
 
-    public void Dispose() => Current?.Dispose();
+    public void Dispose()
+    {
+        foreach (var viewModel in _viewModels.Values)
+        {
+            viewModel.Dispose();
+        }
+        _viewModels.Clear();
+    }
 
-    /// <summary>The picked monitor if it's connected; otherwise the first ASUS monitor, otherwise the first one.</summary>
+    /// <summary>
+    /// Keeps a view model per connected monitor, then picks <see cref="Current"/>: the picked monitor if it's
+    /// connected; otherwise the first ASUS monitor, otherwise the first one.
+    /// </summary>
     private void Update()
     {
         var sessions = _monitors.Sessions;
-        var session = sessions.FirstOrDefault(session => session.Id.Instance == _settings.Current.SelectedMonitor)
+        foreach (var gone in _viewModels.Keys.Where(session => !sessions.Contains(session)).ToList())
+        {
+            _viewModels[gone].Dispose();
+            _viewModels.Remove(gone);
+        }
+        foreach (var session in sessions)
+        {
+            if (!_viewModels.ContainsKey(session))
+            {
+                _viewModels[session] = new MonitorViewModel(session, _dispatcher);
+            }
+        }
+
+        var current = sessions.FirstOrDefault(session => session.Id.Instance == _settings.Current.SelectedMonitor)
             ?? sessions.FirstOrDefault(session => session.Id.Model.StartsWith(AsusManufacturer, StringComparison.OrdinalIgnoreCase))
             ?? (sessions.Count > 0 ? sessions[0] : null);
-        if (Current?.Session != session)
-        {
-            Current?.Dispose();
-            Current = session is null ? null : new MonitorViewModel(session, _dispatcher);
-        }
+        Current = current is null ? null : _viewModels[current];
         Changed?.Invoke(this, EventArgs.Empty);
     }
 }

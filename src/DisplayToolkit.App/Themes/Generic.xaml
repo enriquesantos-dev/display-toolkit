@@ -304,7 +304,7 @@
                     Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" />
             <Rectangle x:Name="Divider" Height="1" VerticalAlignment="Top" Visibility="Collapsed"
                        Fill="{DynamicResource DividerStrokeColorDefaultBrush}" />
-            <Grid Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+            <Grid x:Name="Body" Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="IconColumn" Width="36" />
                 <ColumnDefinition Width="*" />
@@ -321,6 +321,8 @@
                 <TextBlock FontSize="14" TextWrapping="Wrap" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding Header}" />
                 <TextBlock x:Name="DescriptionText" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Text="{TemplateBinding Description}" />
+                <TextBlock x:Name="UnsupportedText" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Not supported by this monitor" />
               </StackPanel>
               <ContentPresenter Grid.Column="2" VerticalAlignment="Center" />
               <TextBlock Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource IconFont}"
@@ -368,6 +370,13 @@
             </Trigger>
             <Trigger Property="controls:FocusRing.IsVisible" Value="True">
               <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <!-- The monitor doesn't have this setting: greyed out, disabled, and saying why. -->
+            <Trigger Property="IsSupported" Value="False">
+              <Setter Property="IsEnabled" Value="False" />
+              <Setter TargetName="Body" Property="Opacity" Value="0.45" />
+              <Setter TargetName="DescriptionText" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="UnsupportedText" Property="Visibility" Value="Visible" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
