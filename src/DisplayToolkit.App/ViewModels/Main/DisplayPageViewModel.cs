@@ -143,6 +143,8 @@ public sealed partial class DisplayPageViewModel : MainPageViewModel
 
     public FeatureState? ShadowBoost => Monitor[FeatureCatalog.ShadowBoost];
 
+    public FeatureState? Overdrive => Monitor[FeatureCatalog.Overdrive];
+
     public FeatureState? VariableRefreshRate => Monitor[FeatureCatalog.VariableRefreshRate];
 
     public FeatureState? FrameRateBoost => Monitor[FeatureCatalog.FrameRateBoost];

@@ -210,6 +210,12 @@
       <ItemsControl Width="300" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding ShadowBoost.Choices}" />
     </controls:SettingsCard>
 
+    <controls:SettingsCard Header="Overdrive" HeaderIcon="&#xE81C;" Description="Faster pixel response for less motion blur. Too high a level shows bright trails."
+                           Visibility="{Binding Overdrive.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
+                           IsSupported="{Binding Overdrive, Converter={StaticResource IsNotNull}}">
+      <ItemsControl Width="300" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding Overdrive.Choices}" />
+    </controls:SettingsCard>
+
     <controls:SettingsCard Header="Variable refresh rate" HeaderIcon="&#xEC4A;" Description="Adaptive-Sync / G-SYNC Compatible. The screen may blink while it switches."
                            Visibility="{Binding VariableRefreshRate.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
                            IsSupported="{Binding VariableRefreshRate, Converter={StaticResource IsNotNull}}">

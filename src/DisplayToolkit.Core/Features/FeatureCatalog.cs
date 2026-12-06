@@ -106,6 +106,9 @@ public static class FeatureCatalog
     // Gaming and comfort
     public static readonly RangeFeature BlueLightFilter = new("blue-light", "Blue light filter", Vcp.AsusBlueLightFilter) { AvailableInHdr = false };
     public static readonly RangeFeature ShadowBoost = new("shadow-boost", "Shadow boost", Vcp.AsusShadowBoost) { AvailableInHdr = false };
+
+    /// <summary>Pixel response time boost, 0 (off) to the monitor's maximum (5 on the VG34VQL3A, verified against its menu).</summary>
+    public static readonly RangeFeature Overdrive = new("overdrive", "Overdrive", Vcp.AsusOverdrive);
     // Both change the signal timing, so Windows drops and re-detects the monitor (VRR verified on a PG32UCWM).
     public static readonly FlagFeature VariableRefreshRate = new("vrr", "Variable refresh rate", Vcp.AsusToggles2, bit: 0)
     {
@@ -272,7 +275,7 @@ public static class FeatureCatalog
         Brightness, Contrast, Sharpness, Saturation, PictureMode, ColorGamut, HdrMode,
         ColorTemperature, RedGain, GreenGain, BlueGain, Gamma,
         SaturationRed, SaturationYellow, SaturationGreen, SaturationCyan, SaturationBlue, SaturationMagenta,
-        BlueLightFilter, ShadowBoost, VariableRefreshRate, FrameRateBoost, UpscalingSharpness, Elmb,
+        BlueLightFilter, ShadowBoost, Overdrive, VariableRefreshRate, FrameRateBoost, UpscalingSharpness, Elmb,
         Crosshair, FpsCounter, Timer, DisplayAlignment,
         ScreenDimming, LogoDetection, UniformBrightness, TaskbarDetection, BoundaryDetection, OuterDimming, GlobalDimming,
         PixelCleaning, OledAntiFlicker, ScreenMove, PixelCleaningReminder,

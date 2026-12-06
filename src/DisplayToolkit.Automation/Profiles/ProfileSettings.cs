@@ -23,6 +23,7 @@ public static class ProfileSettings
         Of(FeatureCatalog.Contrast, common: true),
         WindowsHdr,
         Of(FeatureCatalog.ShadowBoost, common: true),
+        Of(FeatureCatalog.Overdrive),
         Of(FeatureCatalog.HdrMode, common: false, ApplyStage.Mode),
         Of(FeatureCatalog.RedGain),
         Of(FeatureCatalog.GreenGain),

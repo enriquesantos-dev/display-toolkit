@@ -58,6 +58,7 @@ public static class SettingsSearch
         new("Reset picture mode", Display, "factory defaults restore", FeatureCatalog.PictureMode, Card: "Picture mode"),
         new("Blue light filter", Display, "night eye care tüv low blue light", FeatureCatalog.BlueLightFilter),
         new("Shadow boost", Display, "dark black detail dynamic", FeatureCatalog.ShadowBoost),
+        new("Overdrive", Display, "od response time ghosting trace free blur", FeatureCatalog.Overdrive),
         new("Variable refresh rate", Display, "vrr g-sync freesync adaptive-sync", FeatureCatalog.VariableRefreshRate),
         new("Upscaling sharpness (Smart Pixel)", Display, "smart pixel upscale resolution 1080p detail", FeatureCatalog.UpscalingSharpness),
         new("Frame-rate boost", Display, "dual mode resolution refresh", FeatureCatalog.FrameRateBoost),
