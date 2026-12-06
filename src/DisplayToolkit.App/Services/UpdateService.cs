@@ -17,7 +17,7 @@ public sealed record UpdateInfo(Version Version, string Name, Uri Page);
 /// </summary>
 internal sealed class UpdateService : IDisposable
 {
-    private const string LatestReleaseUrl = "https://api.github.com/repos/feffelicious/display-toolkit/releases/latest";
+    private const string LatestReleaseUrl = "https://api.github.com/repos/enriquesantos-dev/display-toolkit/releases/latest";
 
     /// <summary>For development, <c>DISPLAYTOOLKIT_UPDATE_URL</c> points the check at another release (any public repository).</summary>
     private static readonly string ReleaseUrl = Environment.GetEnvironmentVariable("DISPLAYTOOLKIT_UPDATE_URL") is { Length: > 0 } custom

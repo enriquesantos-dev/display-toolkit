@@ -104,10 +104,11 @@ MonitorSession          per monitor: capabilities, current values, verified writ
 
 - **Startup** (`App.xaml.cs`): single instance (a named mutex, and an event that asks the running instance to open quick
   settings), generic host, then the tray, the monitor scan, automation and the update check.
-- **Services**: `MonitorService` (sessions, rescans after display changes), `MonitorContext` (the monitor the app
-  controls; with several, the user's pick, remembered),
-  `AutomationService` (runs the engine against the monitor: applies profiles, samples conditions, the sun cycle, profile
-  shortcuts), `ShortcutService` (the app's own shortcuts), `TargetMode` (a click-through Win32 overlay with a hole
+- **Services**: `MonitorService` (sessions, rescans after display changes), `MonitorContext` (a view model for every
+  connected monitor, and the one the UI shows; with several, the user's pick, remembered),
+  `AutomationService` (one `MonitorAutomationRunner` per connected monitor, all running at once; each has its own engine,
+  profiles, rules, sun cycle and profile shortcuts, and the service exposes the shown monitor's to the UI. Pausing
+  pauses every monitor), `ShortcutService` (the app's own shortcuts), `TargetMode` (a click-through Win32 overlay with a hole
   that follows the foreground window), `LocationService`, `UpdateService` (GitHub releases), `SettingsTransfer` (export and import), and small stores
   for settings, layouts and the capabilities cache.
 - **Tray** (`TrayIcon`, `TrayController`): `Shell_NotifyIconW` with its own message window; left click opens quick

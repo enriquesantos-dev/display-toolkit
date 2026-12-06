@@ -87,6 +87,12 @@ internal sealed partial class AutomationPageViewModel : MainPageViewModel
 
     public bool HasRules => Rules.Count > 0;
 
+    /// <summary>Several monitors are connected, each with its own profiles and rules.</summary>
+    public bool IsMultiMonitor => _automation.Runners.Count > 1;
+
+    public string MultiMonitorText =>
+        $"These profiles and rules belong to {Monitor.Name}. Every connected monitor has its own, and all of their rules run at the same time. Switch monitors at the top of the navigation pane to edit another one.";
+
     public override void Close()
     {
         _automation.Changed -= OnAutomationChanged;
@@ -190,6 +196,7 @@ internal sealed partial class AutomationPageViewModel : MainPageViewModel
             Rules.Add(new RuleItemViewModel(_automation.Rules[i], i, _automation, _location.Current, OpenRuleDialog));
         }
         OnPropertyChanged(nameof(HasRules));
+        OnPropertyChanged(nameof(IsMultiMonitor));
 
         Day = new DayStripViewModel(_automation.Engine, _automation.Automation, DateTimeOffset.Now);
         IsPaused = _automation.Engine.IsPaused;

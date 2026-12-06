@@ -20,6 +20,7 @@
   <converters:NullToVisibilityConverter x:Key="VisibleWhenNotNull" />
   <converters:NullToVisibilityConverter x:Key="VisibleWhenNull" Invert="True" />
   <converters:BoolToVisibilityConverter x:Key="VisibleWhenTrue" />
+  <converters:NullToBoolConverter x:Key="IsNotNull" />
   <converters:BoolToVisibilityConverter x:Key="VisibleWhenFalse" Invert="True" />
 
   <!-- ============================================================ Text -->

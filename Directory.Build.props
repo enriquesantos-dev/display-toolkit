@@ -22,7 +22,7 @@
     <Authors>Feffelicious</Authors>
     <Copyright>Copyright © 2026 Feffelicious and contributors</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/feffelicious/display-toolkit</RepositoryUrl>
+    <RepositoryUrl>https://github.com/enriquesantos-dev/display-toolkit</RepositoryUrl>
     <Version>1.6.0</Version>
   </PropertyGroup>
 

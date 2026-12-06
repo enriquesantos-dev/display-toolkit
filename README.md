@@ -1,5 +1,8 @@
 # Display Toolkit
 
+> A fork of [feffelicious/display-toolkit](https://github.com/feffelicious/display-toolkit) that adds automation for
+> several monitors at once and greys out settings a monitor doesn't have, for setups with more than one ASUS monitor.
+
 A small, fast, open-source tray app for controlling ASUS monitors on Windows 11. Think
 [Lenovo Legion Toolkit](https://github.com/BartoszCichecki/LenovoLegionToolkit), but for displays.
 
@@ -34,7 +37,12 @@ brightness and warmth that follow the sun.
 - **Rules** switch profiles for you: at a time, at sunrise or sunset, while an app or a full-screen game runs, on
   battery, or while HDR is on. A day strip shows what today will look like.
 - **Follow the sun**: brightness and warmth fade between day and night values around sunrise and sunset.
-- **Find a setting** (Ctrl+F) in the main window, and a monitor switch when several monitors are connected.
+- **Several monitors at once**: every connected monitor has its own profiles, rules and Follow the sun, and all of
+  their automation runs at the same time (a game rule can change only the OLED, sunset can change both). Pick which
+  monitor the window and quick settings show; the tray menu lists each monitor's profiles.
+- **Settings a monitor doesn't have stay visible but greyed out**, marked "Not supported by this monitor" (for
+  example OLED care on an LCD monitor).
+- **Find a setting** (Ctrl+F) in the main window.
 - **Export and import** everything to move to a new PC.
 - **Update reminders** when a new version is out (once a day, from GitHub; can be turned off).
 
