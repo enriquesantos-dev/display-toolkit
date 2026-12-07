@@ -11,7 +11,7 @@ public sealed class OptionsPageViewModel : PageViewModel
         : base(title)
     {
         _state = state;
-        Options = [.. options.Select(option => new OptionItemViewModel(option.Name, option.Value, state.Write))];
+        Options = [.. options.Select(option => new OptionItemViewModel(option.DisplayName, option.Value, state.Write))];
         Observe(state, UpdateSelection);
         UpdateSelection();
     }

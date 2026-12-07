@@ -45,6 +45,7 @@ brightness and warmth that follow the sun.
 - **Find a setting** (Ctrl+F) in the main window.
 - **Export and import** everything to move to a new PC.
 - **Update reminders** when a new version is out (once a day, from GitHub; can be turned off).
+- **English and Brazilian Portuguese**: the app follows the Windows display language, or the one picked in Settings.
 
 Settings only appear when the monitor reports them, so every model shows what it actually has.
 

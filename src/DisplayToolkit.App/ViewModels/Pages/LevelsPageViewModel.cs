@@ -7,7 +7,7 @@ public sealed class LevelsPageViewModel : PageViewModel
     private uint _lastLevel;
 
     public LevelsPageViewModel(FeatureState state, string? note = null)
-        : base(state.Feature.Name)
+        : base(state.Feature.DisplayName)
     {
         _state = state;
         Note = note;

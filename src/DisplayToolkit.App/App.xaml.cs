@@ -23,6 +23,9 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // The Windows display language until the settings are read: the storage choice comes before them.
+        Loc.Apply(null);
+
 #if DEBUG
         if (IconExport.RequestedPath(e.Args) is { } iconPath)
         {
@@ -48,6 +51,7 @@ public partial class App : Application
         }
 
         _host = CreateHost(Dispatcher);
+        Loc.Apply(_host.Services.GetRequiredService<AppSettings>().Current.Language);
         var logger = _host.Services.GetRequiredService<ILogger<App>>();
         DispatcherUnhandledException += (_, args) => logger.LogError(args.Exception, "Unhandled exception");
         logger.LogInformation("Display Toolkit starting");
@@ -119,7 +123,7 @@ public partial class App : Application
             DebugSnapshot.Save(window.PageHost, folder, $"main-{item.Title.Replace(' ', '-').ToLowerInvariant()}");
             DebugSnapshot.Save((FrameworkElement)window.Content, folder, $"window-{item.Title.Replace(' ', '-').ToLowerInvariant()}");
         }
-        if (mainViewModel.NavItems.FirstOrDefault(item => item.Title.StartsWith("Profiles", StringComparison.Ordinal)) is { } profilesItem)
+        if (mainViewModel.NavItems.FirstOrDefault(item => item.Title == Strings.Page_ProfilesAutomation) is { } profilesItem)
         {
             mainViewModel.SelectedNavItem = profilesItem;
             await Task.Delay(1000);
@@ -175,6 +179,19 @@ public partial class App : Application
         Shutdown();
     }
 #endif
+
+    /// <summary>Starts a new instance and closes this one, such as for a new UI language.</summary>
+    public void Restart()
+    {
+        // The new instance must not find this one still running.
+        _singleInstance?.Dispose();
+        _singleInstance = null;
+        if (Environment.ProcessPath is { } path)
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = false });
+        }
+        Shutdown();
+    }
 
     protected override void OnExit(ExitEventArgs e)
     {

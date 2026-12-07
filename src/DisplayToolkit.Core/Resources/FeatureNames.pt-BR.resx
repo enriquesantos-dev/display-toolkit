@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Keyed by the English name in FeatureCatalog. A name missing here stays in English. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Brightness" xml:space="preserve">
+    <value>Brilho</value>
+  </data>
+  <data name="Contrast" xml:space="preserve">
+    <value>Contraste</value>
+  </data>
+  <data name="Sharpness" xml:space="preserve">
+    <value>Nitidez</value>
+  </data>
+  <data name="Saturation" xml:space="preserve">
+    <value>Saturação</value>
+  </data>
+  <data name="Picture mode" xml:space="preserve">
+    <value>Modo de imagem</value>
+  </data>
+  <data name="Color gamut" xml:space="preserve">
+    <value>Gama de cores</value>
+  </data>
+  <data name="HDR mode" xml:space="preserve">
+    <value>Modo HDR</value>
+  </data>
+  <data name="Color temperature" xml:space="preserve">
+    <value>Temperatura de cor</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Vermelho</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="Gamma" xml:space="preserve">
+    <value>Gama</value>
+  </data>
+  <data name="Red saturation" xml:space="preserve">
+    <value>Saturação do vermelho</value>
+  </data>
+  <data name="Yellow saturation" xml:space="preserve">
+    <value>Saturação do amarelo</value>
+  </data>
+  <data name="Green saturation" xml:space="preserve">
+    <value>Saturação do verde</value>
+  </data>
+  <data name="Cyan saturation" xml:space="preserve">
+    <value>Saturação do ciano</value>
+  </data>
+  <data name="Blue saturation" xml:space="preserve">
+    <value>Saturação do azul</value>
+  </data>
+  <data name="Magenta saturation" xml:space="preserve">
+    <value>Saturação do magenta</value>
+  </data>
+  <data name="Blue light filter" xml:space="preserve">
+    <value>Filtro de luz azul</value>
+  </data>
+  <data name="Variable refresh rate" xml:space="preserve">
+    <value>Taxa de atualização variável</value>
+  </data>
+  <data name="Frame-rate boost" xml:space="preserve">
+    <value>Aumento da taxa de quadros</value>
+  </data>
+  <data name="Upscaling sharpness (Smart Pixel)" xml:space="preserve">
+    <value>Nitidez de ampliação (Smart Pixel)</value>
+  </data>
+  <data name="Crosshair" xml:space="preserve">
+    <value>Mira</value>
+  </data>
+  <data name="FPS counter" xml:space="preserve">
+    <value>Contador de FPS</value>
+  </data>
+  <data name="Timer" xml:space="preserve">
+    <value>Cronômetro</value>
+  </data>
+  <data name="Display alignment" xml:space="preserve">
+    <value>Alinhamento de tela</value>
+  </data>
+  <data name="Screen dimming control" xml:space="preserve">
+    <value>Controle de escurecimento da tela</value>
+  </data>
+  <data name="Logo detection" xml:space="preserve">
+    <value>Detecção de logotipos</value>
+  </data>
+  <data name="Uniform brightness" xml:space="preserve">
+    <value>Brilho uniforme</value>
+  </data>
+  <data name="Taskbar detection" xml:space="preserve">
+    <value>Detecção da barra de tarefas</value>
+  </data>
+  <data name="Boundary detection" xml:space="preserve">
+    <value>Detecção de bordas</value>
+  </data>
+  <data name="Outer dimming control" xml:space="preserve">
+    <value>Controle de escurecimento externo</value>
+  </data>
+  <data name="Global dimming control" xml:space="preserve">
+    <value>Controle de escurecimento global</value>
+  </data>
+  <data name="Pixel cleaning" xml:space="preserve">
+    <value>Limpeza de pixels</value>
+  </data>
+  <data name="OLED anti-flicker" xml:space="preserve">
+    <value>Anticintilação OLED</value>
+  </data>
+  <data name="Screen move" xml:space="preserve">
+    <value>Movimento da tela</value>
+  </data>
+  <data name="Pixel cleaning reminder" xml:space="preserve">
+    <value>Lembrete de limpeza de pixels</value>
+  </data>
+  <data name="Aura lighting" xml:space="preserve">
+    <value>Iluminação Aura</value>
+  </data>
+  <data name="Aura color" xml:space="preserve">
+    <value>Cor da Aura</value>
+  </data>
+  <data name="Proximity sensor" xml:space="preserve">
+    <value>Sensor de proximidade</value>
+  </data>
+  <data name="Turn screen off after" xml:space="preserve">
+    <value>Desligar a tela após</value>
+  </data>
+  <data name="Proximity sensitivity" xml:space="preserve">
+    <value>Sensibilidade de proximidade</value>
+  </data>
+  <data name="Input" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Mute" xml:space="preserve">
+    <value>Mudo</value>
+  </data>
+  <data name="Power indicator" xml:space="preserve">
+    <value>Indicador de energia</value>
+  </data>
+  <data name="Power key lock" xml:space="preserve">
+    <value>Bloqueio da tecla liga/desliga</value>
+  </data>
+  <data name="Key lock" xml:space="preserve">
+    <value>Bloqueio de teclas</value>
+  </data>
+  <data name="Input auto-detection" xml:space="preserve">
+    <value>Detecção automática de entrada</value>
+  </data>
+  <data name="Scenery" xml:space="preserve">
+    <value>Cenário</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Usuário</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>Corrida</value>
+  </data>
+  <data name="Night vision" xml:space="preserve">
+    <value>Visão noturna</value>
+  </data>
+  <data name="Native (wide gamut)" xml:space="preserve">
+    <value>Nativo (gama ampla)</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Personalizada</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="Blue dot" xml:space="preserve">
+    <value>Ponto azul</value>
+  </data>
+  <data name="Green dot" xml:space="preserve">
+    <value>Ponto verde</value>
+  </data>
+  <data name="Blue mini duplex" xml:space="preserve">
+    <value>Mini duplex azul</value>
+  </data>
+  <data name="Green mini duplex" xml:space="preserve">
+    <value>Mini duplex verde</value>
+  </data>
+  <data name="Blue heavy duplex" xml:space="preserve">
+    <value>Duplex espesso azul</value>
+  </data>
+  <data name="Green heavy duplex" xml:space="preserve">
+    <value>Duplex espesso verde</value>
+  </data>
+  <data name="Adaptive dot" xml:space="preserve">
+    <value>Ponto adaptável</value>
+  </data>
+  <data name="Adaptive crosshair, small" xml:space="preserve">
+    <value>Mira adaptável, pequena</value>
+  </data>
+  <data name="Adaptive crosshair, large" xml:space="preserve">
+    <value>Mira adaptável, grande</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Número</value>
+  </data>
+  <data name="Bar" xml:space="preserve">
+    <value>Barra</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Leve</value>
+  </data>
+  <data name="Middle" xml:space="preserve">
+    <value>Médio</value>
+  </data>
+  <data name="Strong" xml:space="preserve">
+    <value>Forte</value>
+  </data>
+  <data name="2 hours" xml:space="preserve">
+    <value>2 horas</value>
+  </data>
+  <data name="4 hours" xml:space="preserve">
+    <value>4 horas</value>
+  </data>
+  <data name="8 hours" xml:space="preserve">
+    <value>8 horas</value>
+  </data>
+  <data name="Rainbow" xml:space="preserve">
+    <value>Arco-íris</value>
+  </data>
+  <data name="Color cycle" xml:space="preserve">
+    <value>Ciclo de cores</value>
+  </data>
+  <data name="Static" xml:space="preserve">
+    <value>Estático</value>
+  </data>
+  <data name="Breathing" xml:space="preserve">
+    <value>Respiração</value>
+  </data>
+  <data name="Strobing" xml:space="preserve">
+    <value>Estroboscópico</value>
+  </data>
+  <data name="Cyan" xml:space="preserve">
+    <value>Ciano</value>
+  </data>
+  <data name="Magenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Amarelo</value>
+  </data>
+  <data name="Up to 60 cm" xml:space="preserve">
+    <value>Até 60 cm</value>
+  </data>
+  <data name="Up to 90 cm" xml:space="preserve">
+    <value>Até 90 cm</value>
+  </data>
+  <data name="Up to 120 cm" xml:space="preserve">
+    <value>Até 120 cm</value>
+  </data>
+  <data name="Tailored" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="5 minutes" xml:space="preserve">
+    <value>5 minutos</value>
+  </data>
+  <data name="10 minutes" xml:space="preserve">
+    <value>10 minutos</value>
+  </data>
+  <data name="15 minutes" xml:space="preserve">
+    <value>15 minutos</value>
+  </data>
+</root>

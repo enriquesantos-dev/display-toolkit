@@ -90,7 +90,7 @@ internal sealed class TrayController(
             return;
         }
         settings.Update(current => current with { NotifiedUpdateVersion = update.Version.ToString(3) });
-        _icon?.ShowNotification($"Display Toolkit {update.Version.ToString(3)} is available", "Click to see what's new and download it.");
+        _icon?.ShowNotification(Loc.Format(Strings.Tray_UpdateAvailableTitle, update.Version.ToString(3)), Strings.Tray_UpdateAvailableMessage);
     }
 
     /// <summary>Confirms a shortcut on screen, unless the user turned that off or quick settings already shows it.</summary>
@@ -117,15 +117,15 @@ internal sealed class TrayController(
     private ContextMenu CreateMenu()
     {
         var menu = new ContextMenu();
-        menu.Items.Add(Item("Open Display Toolkit", mainWindow.Show, bold: true));
+        menu.Items.Add(Item(Strings.Tray_OpenDisplayToolkit, mainWindow.Show, bold: true));
         var quickSettingsShortcut = shortcuts.Get(ShortcutService.QuickSettings);
-        menu.Items.Add(Item("Quick settings", () => flyout.ShowFlyout(),
+        menu.Items.Add(Item(Strings.Tray_QuickSettings, () => flyout.ShowFlyout(),
             gesture: quickSettingsShortcut is null ? null : ViewModels.Automation.AutomationText.Shortcut(quickSettingsShortcut)));
 
         // With several monitors: which one quick settings, the main window and automation control.
         if (context.Monitors.Count > 1)
         {
-            var monitorsItem = new MenuItem { Header = "Monitor" };
+            var monitorsItem = new MenuItem { Header = Strings.Tray_Monitor };
             foreach (var monitor in context.Monitors)
             {
                 var item = Item(context.NameOf(monitor), () => context.Select(monitor));
@@ -140,7 +140,7 @@ internal sealed class TrayController(
         if (runners.Count > 0)
         {
             menu.Items.Add(new Separator());
-            var profiles = new MenuItem { Header = "Profiles" };
+            var profiles = new MenuItem { Header = Strings.Tray_Profiles };
             foreach (var runner in runners)
             {
                 var parent = profiles;
@@ -158,7 +158,7 @@ internal sealed class TrayController(
                 if (runner.IsManual && automation.Runners.Count > 1)
                 {
                     parent.Items.Add(new Separator());
-                    parent.Items.Add(Item("Back to automatic", () => _ = runner.ResumeAutomaticAsync()));
+                    parent.Items.Add(Item(Strings.Tray_BackToAutomatic, () => _ = runner.ResumeAutomaticAsync()));
                 }
             }
             menu.Items.Add(profiles);
@@ -166,41 +166,41 @@ internal sealed class TrayController(
 
         if (automation.Runners.Count <= 1 && automation.IsManual)
         {
-            menu.Items.Add(Item("Back to automatic", () => _ = automation.ResumeAutomaticAsync()));
+            menu.Items.Add(Item(Strings.Tray_BackToAutomatic, () => _ = automation.ResumeAutomaticAsync()));
         }
 
         if (automation.HasRulesOnAnyMonitor)
         {
             if (automation.Runners.Any(runner => runner.Engine.IsPaused))
             {
-                menu.Items.Add(Item("Resume automation", automation.Resume));
+                menu.Items.Add(Item(Strings.Tray_ResumeAutomation, automation.Resume));
             }
             else
             {
                 menu.Items.Add(new MenuItem
                 {
-                    Header = "Pause automation",
+                    Header = Strings.Tray_PauseAutomation,
                     Items =
                     {
-                        Item("For 1 hour", () => automation.Pause(TimeSpan.FromHours(1))),
-                        Item("Until tomorrow", automation.PauseUntilMorning),
-                        Item("Until I resume", () => automation.Pause(null)),
+                        Item(Strings.Tray_ForOneHour, () => automation.Pause(TimeSpan.FromHours(1))),
+                        Item(Strings.Tray_UntilTomorrow, automation.PauseUntilMorning),
+                        Item(Strings.Tray_UntilIResume, () => automation.Pause(null)),
                     },
                 });
             }
         }
 
         menu.Items.Add(new Separator());
-        var targetModeItem = Item("Target mode", targetMode.Toggle);
+        var targetModeItem = Item(Strings.Tray_TargetMode, targetMode.Toggle);
         targetModeItem.IsChecked = targetMode.IsOn;
         menu.Items.Add(targetModeItem);
 
         menu.Items.Add(new Separator());
         if (updates.Available is { } update)
         {
-            menu.Items.Add(Item($"Update available: {update.Version.ToString(3)}…", updates.OpenReleasePage));
+            menu.Items.Add(Item(Loc.Format(Strings.Tray_UpdateAvailable, update.Version.ToString(3)), updates.OpenReleasePage));
         }
-        menu.Items.Add(Item("Exit", () => Application.Current.Shutdown()));
+        menu.Items.Add(Item(Strings.Tray_Exit, () => Application.Current.Shutdown()));
         return menu;
     }
 

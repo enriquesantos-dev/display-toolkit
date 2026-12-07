@@ -2,6 +2,7 @@
         x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
         Title="Display Toolkit"
         Icon="/Assets/DisplayToolkit.ico"
         Width="520"
@@ -23,36 +24,36 @@
   <!-- The first start of the zip: where settings go, before anything is written. -->
   <StackPanel Margin="24">
     <TextBlock FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-               Text="Where should Display Toolkit keep its settings?" />
+               Text="{x:Static res:Strings.Storage_WhereShouldDisplayToolkitKeepIts}" />
     <TextBlock Margin="0,4,0,16" Style="{StaticResource CaptionText}"
-               Text="Profiles, rules, the quick settings layout, preferences and the log." />
+               Text="{x:Static res:Strings.Storage_ProfilesRulesTheQuickSettingsLayout}" />
 
-    <Button x:Name="PortableChoice" Style="{StaticResource ChoiceCard}" Click="OnPortableClick" AutomationProperties.Name="Next to the app">
+    <Button x:Name="PortableChoice" Style="{StaticResource ChoiceCard}" Click="OnPortableClick" AutomationProperties.Name="{x:Static res:Strings.Storage_NextToTheApp}">
       <DockPanel>
         <TextBlock Style="{StaticResource IconText}" VerticalAlignment="Top" Margin="0,2,0,0" FontSize="20"
                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE88E;" />
         <StackPanel Margin="14,0,0,0">
-          <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Next to the app" />
+          <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Storage_NextToTheApp}" />
           <TextBlock Style="{StaticResource CaptionText}"
-                     Text="In a data folder beside DisplayToolkit.exe. They go wherever the app goes, such as an external drive." />
+                     Text="{x:Static res:Strings.Storage_InADataFolderBesideDisplayToolkit}" />
         </StackPanel>
       </DockPanel>
     </Button>
 
-    <Button Style="{StaticResource ChoiceCard}" Click="OnThisPcClick" AutomationProperties.Name="On this PC">
+    <Button Style="{StaticResource ChoiceCard}" Click="OnThisPcClick" AutomationProperties.Name="{x:Static res:Strings.Storage_OnThisPC}">
       <DockPanel>
         <TextBlock Style="{StaticResource IconText}" VerticalAlignment="Top" Margin="0,2,0,0" FontSize="20"
                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE977;" />
         <StackPanel Margin="14,0,0,0">
-          <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="On this PC" />
+          <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Storage_OnThisPC}" />
           <TextBlock Style="{StaticResource CaptionText}"
-                     Text="In your Windows user profile (%AppData%\DisplayToolkit), like the installed app." />
+                     Text="{x:Static res:Strings.Storage_InYourWindowsUserProfileAppData}" />
         </StackPanel>
       </DockPanel>
     </Button>
 
     <TextBlock x:Name="ErrorText" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed"
                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-               Text="Display Toolkit can't create a folder here. Move it to a folder you can change, or keep the settings on this PC." />
+               Text="{x:Static res:Strings.Storage_DisplayToolkitCantCreateAFolder}" />
   </StackPanel>
 </Window>

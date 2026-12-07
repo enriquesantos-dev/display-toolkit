@@ -8,7 +8,7 @@ namespace DisplayToolkit.App.ViewModels.Main;
 public sealed partial class GamePlusPageViewModel : MainPageViewModel
 {
     public GamePlusPageViewModel(MonitorViewModel monitor)
-        : base("GamePlus")
+        : base(Strings.Page_GamePlus)
     {
         Monitor = monitor;
     }

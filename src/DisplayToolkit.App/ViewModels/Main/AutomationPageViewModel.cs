@@ -30,7 +30,7 @@ internal sealed partial class AutomationPageViewModel : MainPageViewModel
     private readonly IMainWindowHost _host;
 
     public AutomationPageViewModel(MonitorViewModel monitor, AutomationService automation, LocationService location, IMainWindowHost host)
-        : base("Profiles & automation")
+        : base(Strings.Page_ProfilesAutomation)
     {
         Monitor = monitor;
         _automation = automation;
@@ -50,12 +50,12 @@ internal sealed partial class AutomationPageViewModel : MainPageViewModel
     public bool HasProfiles => Profiles.Count > 0;
 
     /// <summary>Why Add rule is disabled: a rule switches to a profile, so it needs one to exist.</summary>
-    public string? AddRuleHint => HasProfiles ? null : "Make a profile first: a rule switches to one.";
+    public string? AddRuleHint => HasProfiles ? null : Strings.Automation_MakeProfileFirst;
 
     /// <summary>The text under Rules while there are none.</summary>
     public string NoRulesText => HasProfiles
-        ? "No rules yet. Rules switch profiles at a time of day, at sunrise or sunset, or while an app or game runs."
-        : "No rules yet. Rules switch to a profile at a time of day, at sunrise or sunset, or while an app or game runs, so make a profile above first.";
+        ? Strings.Automation_NoRulesYet
+        : Strings.Automation_NoRulesYetNoProfiles;
 
     [ObservableProperty]
     public partial ProfileListItem? SelectedProfile { get; set; }
@@ -91,7 +91,7 @@ internal sealed partial class AutomationPageViewModel : MainPageViewModel
     public bool IsMultiMonitor => _automation.Runners.Count > 1;
 
     public string MultiMonitorText =>
-        $"These profiles and rules belong to {Monitor.Name}. Every connected monitor has its own, and all of their rules run at the same time. Switch monitors at the top of the navigation pane to edit another one.";
+        Loc.Format(Strings.Automation_MultiMonitor, Monitor.Name);
 
     public override void Close()
     {
@@ -211,27 +211,27 @@ internal sealed partial class AutomationPageViewModel : MainPageViewModel
         var profile = _automation.ActiveProfile?.Name;
         return state.Reason switch
         {
-            AutomationReason.Schedule => $"{profile} is active, set by the {RuleName(state.Rule!)} at {AutomationText.Time(state.Since!.Value)}",
-            AutomationReason.Condition => $"{profile} is active: {AutomationText.Title(state.Rule!.Trigger).ToLower(System.Globalization.CultureInfo.CurrentCulture)}",
-            AutomationReason.None when !HasProfiles => "Make a profile, then add a rule to switch to it automatically.",
-            AutomationReason.None when !HasRules => "Add a rule to switch profiles automatically.",
-            AutomationReason.None => "No rule applies right now.",
+            AutomationReason.Schedule => Loc.Format(Strings.Automation_ActiveSetBy, profile, RuleName(state.Rule!), AutomationText.Time(state.Since!.Value)),
+            AutomationReason.Condition => Loc.Format(Strings.Automation_ActiveCondition, profile, AutomationText.Title(state.Rule!.Trigger).ToLower(System.Globalization.CultureInfo.CurrentCulture)),
+            AutomationReason.None when !HasProfiles => Strings.Automation_MakeProfileThenRule,
+            AutomationReason.None when !HasRules => Strings.Automation_AddRuleToSwitch,
+            AutomationReason.None => Strings.Automation_NoRuleApplies,
             _ => AutomationText.Status(_automation.Engine, _automation.Automation),
         };
     }
 
     private static string RuleName(Rule rule) => rule.Trigger switch
     {
-        SunTrigger { Event: SunEvent.Sunrise } => "sunrise rule",
-        SunTrigger => "sunset rule",
-        _ => "schedule",
+        SunTrigger { Event: SunEvent.Sunrise } => Strings.Automation_SunriseRuleLower,
+        SunTrigger => Strings.Automation_SunsetRuleLower,
+        _ => Strings.Automation_ScheduleLower,
     };
 
     private string UniqueName()
     {
         for (var number = 1; ; number++)
         {
-            var name = number == 1 ? "New profile" : $"New profile {number}";
+            var name = number == 1 ? Strings.Automation_NewProfile : Loc.Format(Strings.Automation_NewProfileNumbered, number);
             if (_automation.Profiles.All(profile => profile.Name != name))
             {
                 return name;

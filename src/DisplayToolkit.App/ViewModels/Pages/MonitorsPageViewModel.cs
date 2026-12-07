@@ -6,7 +6,7 @@ namespace DisplayToolkit.App.ViewModels.Pages;
 public sealed class MonitorsPageViewModel : PageViewModel
 {
     internal MonitorsPageViewModel(MonitorContext context)
-        : base("Monitor")
+        : base(Strings.Pages_Monitor)
     {
         var monitors = context.Monitors;
         Options = [.. monitors.Select((monitor, index) =>

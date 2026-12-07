@@ -12,8 +12,11 @@ public abstract class Feature(string id, string name, byte code)
     /// <summary>Stable identifier used by the UI, profiles and settings files. Never change an existing id.</summary>
     public string Id { get; } = id;
 
-    /// <summary>English display name.</summary>
+    /// <summary>English name, for logs and diagnostics.</summary>
     public string Name { get; } = name;
+
+    /// <summary>The name in the UI language.</summary>
+    public string DisplayName => FeatureText.Translate(Name);
 
     public byte Code { get; } = code;
 

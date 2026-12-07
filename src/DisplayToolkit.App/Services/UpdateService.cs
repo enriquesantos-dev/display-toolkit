@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Net.Http;
 using System.Reflection;
 using System.Text.Json;
@@ -123,7 +122,7 @@ internal sealed class UpdateService : IDisposable
             if (!response.IsSuccessStatusCode)
             {
                 // 404 also means "no public release yet" (or a private repository).
-                Status = "Couldn't check for updates: GitHub has no public release to compare with.";
+                Status = Strings.Update_NoPublicRelease;
                 _logger.LogInformation("Update check: GitHub answered {Status}", (int)response.StatusCode);
                 return;
             }
@@ -138,18 +137,18 @@ internal sealed class UpdateService : IDisposable
             if (Version.TryParse(tag.TrimStart('v', 'V'), out var version) && Normalize(version) > CurrentVersion)
             {
                 Available = new UpdateInfo(Normalize(version), name, page);
-                Status = string.Create(CultureInfo.CurrentCulture, $"Version {Available.Version.ToString(3)} is available.");
+                Status = Loc.Format(Strings.Update_VersionAvailable, Available.Version.ToString(3));
                 _logger.LogInformation("Update available: {Version}", Available.Version);
             }
             else
             {
                 Available = null;
-                Status = string.Create(CultureInfo.CurrentCulture, $"You're up to date. Checked {DateTime.Now:t}.");
+                Status = Loc.Format(Strings.Update_UpToDate, DateTime.Now);
             }
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or JsonException or KeyNotFoundException or InvalidOperationException or UriFormatException)
         {
-            Status = "Couldn't check for updates. Are you offline?";
+            Status = Strings.Update_Offline;
             _logger.LogInformation(exception, "Update check failed");
         }
         finally

@@ -122,6 +122,13 @@ MonitorSession          per monitor: capabilities, current values, verified writ
 - **ViewModels** wrap each feature in a `FeatureState` that the controls bind to; nothing in the UI talks to DDC directly.
 - **Controls** (`Controls/`, themes in `Themes/`): brightness band, tiles, settings cards and expanders, focus ring,
   shortcut recorder, and the panel behind the day strip.
+- **Languages** (`Resources/`): the UI text is in `Strings.resx` (English) and `Strings.pt-BR.resx`. The build generates
+  the `Strings` class before the XAML compiler runs, so XAML uses `{x:Static res:Strings.Key}` and C# `Strings.Key`
+  (with `Loc.Format` for text with placeholders). `Loc` picks the language at startup: the one chosen in Settings, or
+  the Windows display language when it's one we have (any Portuguese gets Brazilian Portuguese), English otherwise;
+  changing it takes a restart. Feature and choice names stay English in Core (`Name`, for logs and diagnostics);
+  `DisplayName` translates them through Core's `FeatureNames.*.resx`, keyed by the English name. To add a language,
+  add `Strings.<culture>.resx` and `FeatureNames.<culture>.resx` and list it in `Loc.Languages`.
 
 ## 7. Code quality guardrails
 

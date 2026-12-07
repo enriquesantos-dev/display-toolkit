@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DisplayToolkit.App.Services;
@@ -80,8 +79,8 @@ internal sealed partial class ProfileEditorViewModel : ObservableObject
     public partial bool ShowAllSettings { get; set; }
 
     public string ShowMoreText => ShowAllSettings
-        ? "Show fewer settings"
-        : string.Create(CultureInfo.CurrentCulture, $"Show {MoreSettings.Count} more settings");
+        ? Strings.ProfileEditor_ShowFewer
+        : Loc.Format(Strings.ProfileEditor_ShowMore, MoreSettings.Count);
 
     /// <summary>Records a new shortcut, or removes it with null.</summary>
     public void SetShortcut(Shortcut? shortcut)
@@ -131,7 +130,7 @@ internal sealed partial class ProfileEditorViewModel : ObservableObject
     [RelayCommand]
     private void Duplicate()
     {
-        var copy = _profile with { Id = Guid.NewGuid(), Name = $"{_profile.Name} copy", Shortcut = null };
+        var copy = _profile with { Id = Guid.NewGuid(), Name = Loc.Format(Strings.ProfileEditor_Copy, _profile.Name), Shortcut = null };
         _automation.SaveProfile(copy);
         _select(copy);
     }
@@ -141,14 +140,14 @@ internal sealed partial class ProfileEditorViewModel : ObservableObject
     {
         var rules = _automation.Rules.Count(rule => rule.ProfileId == Id);
         var confirmed = await _host.ConfirmAsync(new ConfirmationViewModel(
-            $"Delete {_profile.Name}?",
+            Loc.Format(Strings.ProfileEditor_DeleteTitle, _profile.Name),
             rules switch
             {
-                0 => "The monitor keeps its current settings.",
-                1 => "The rule that uses it is deleted too. The monitor keeps its current settings.",
-                _ => $"The {rules} rules that use it are deleted too. The monitor keeps its current settings.",
+                0 => Strings.ProfileEditor_DeleteNoRules,
+                1 => Strings.ProfileEditor_DeleteOneRule,
+                _ => Loc.Format(Strings.ProfileEditor_DeleteRules, rules),
             },
-            "Delete"));
+            Strings.ProfileEditor_Delete));
         if (confirmed)
         {
             _automation.DeleteProfile(Id);

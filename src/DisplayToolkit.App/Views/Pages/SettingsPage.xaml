@@ -1,6 +1,7 @@
 <UserControl x:Class="DisplayToolkit.App.Views.Pages.SettingsPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:DisplayToolkit.App.Controls"
@@ -13,13 +14,13 @@
       <controls:SettingsCard Header="{Binding Name}" HeaderIcon="{Binding Glyph}" IsNested="{Binding IsNested}">
         <StackPanel Orientation="Horizontal">
           <TextBlock Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}"
-                     Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="Another app uses this shortcut"
+                     Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{x:Static res:Strings.Settings_AnotherAppUsesThisShortcut}"
                      Visibility="{Binding IsTaken, Converter={StaticResource VisibleWhenTrue}}" />
-          <TextBlock Margin="0,0,4,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="None"
+          <TextBlock Margin="0,0,4,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Settings_None}"
                      Visibility="{Binding HasShortcut, Converter={StaticResource VisibleWhenFalse}}" />
           <controls:ShortcutRecorder Keys="{Binding Keys}" Command="{Binding RecordCommand}" AutomationProperties.Name="{Binding Name}" />
-          <Button Margin="4,0,0,0" Style="{StaticResource IconButton}" Content="&#xE711;" ToolTip="Remove shortcut"
-                  AutomationProperties.Name="Remove shortcut" Command="{Binding RecordCommand}" CommandParameter="{x:Null}"
+          <Button Margin="4,0,0,0" Style="{StaticResource IconButton}" Content="&#xE711;" ToolTip="{x:Static res:Strings.Settings_RemoveShortcut}"
+                  AutomationProperties.Name="{x:Static res:Strings.Settings_RemoveShortcut}" Command="{Binding RecordCommand}" CommandParameter="{x:Null}"
                   Visibility="{Binding HasShortcut, Converter={StaticResource VisibleWhenTrue}}" />
         </StackPanel>
       </controls:SettingsCard>
@@ -29,25 +30,36 @@
   <StackPanel>
 
     <!-- ======================================================== General -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Margin="0,0,0,8" Text="General" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Margin="0,0,0,8" Text="{x:Static res:Strings.Settings_General}" />
 
-    <controls:SettingsCard Header="Start with Windows" HeaderIcon="&#xE7E8;" Description="Display Toolkit waits in the notification area.">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding StartWithWindows, Mode=TwoWay}" AutomationProperties.Name="Start with Windows" />
+    <controls:SettingsCard Header="{x:Static res:Strings.Settings_StartWithWindows}" HeaderIcon="&#xE7E8;" Description="{x:Static res:Strings.Settings_DisplayToolkitWaitsInTheNotification}">
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding StartWithWindows, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_StartWithWindows}" />
     </controls:SettingsCard>
 
-    <controls:SettingsCard Header="App theme" HeaderIcon="&#xE790;">
+    <controls:SettingsCard Header="{x:Static res:Strings.Settings_AppTheme}" HeaderIcon="&#xE790;">
       <ComboBox MinWidth="200" ItemsSource="{Binding Themes}" DisplayMemberPath="Name"
-                SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" AutomationProperties.Name="App theme" />
+                SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_AppTheme}" />
     </controls:SettingsCard>
 
-    <controls:SettingsExpander Header="Back up settings" HeaderIcon="&#xE8F1;"
-                               Description="Profiles, rules, the quick settings layout and preferences, in one file. Handy for a new PC.">
+    <controls:SettingsCard Header="{x:Static res:Strings.Settings_Language}" HeaderIcon="&#xF2B7;">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Margin="0,0,12,0" VerticalAlignment="Center" MaxWidth="220" TextWrapping="Wrap" Style="{StaticResource CaptionText}"
+                   Text="{x:Static res:Strings.Settings_LanguageRestart}" Visibility="{Binding IsRestartNeeded, Converter={StaticResource VisibleWhenTrue}}" />
+        <Button Margin="0,0,8,0" Padding="12,4" Content="{x:Static res:Strings.Settings_Restart}" Command="{Binding RestartCommand}"
+                Visibility="{Binding IsRestartNeeded, Converter={StaticResource VisibleWhenTrue}}" />
+        <ComboBox MinWidth="200" ItemsSource="{Binding Languages}" DisplayMemberPath="Name"
+                  SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_Language}" />
+      </StackPanel>
+    </controls:SettingsCard>
+
+    <controls:SettingsExpander Header="{x:Static res:Strings.Settings_BackUpSettings}" HeaderIcon="&#xE8F1;"
+                               Description="{x:Static res:Strings.Settings_ProfilesRulesTheQuickSettingsLayout}">
       <StackPanel>
-        <controls:SettingsCard IsNested="True" Header="Export" Description="Save everything to a file.">
-          <Button Padding="12,4" Content="Export…" Command="{Binding ExportSettingsCommand}" />
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_Export}" Description="{x:Static res:Strings.Settings_SaveEverythingToAFile}">
+          <Button Padding="12,4" Content="{x:Static res:Strings.Settings_Export2}" Command="{Binding ExportSettingsCommand}" />
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Import" Description="Replace everything with a file you exported before.">
-          <Button Padding="12,4" Content="Import…" Command="{Binding ImportSettingsCommand}" />
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_Import}" Description="{x:Static res:Strings.Settings_ReplaceEverythingWithAFileYou}">
+          <Button Padding="12,4" Content="{x:Static res:Strings.Settings_Import2}" Command="{Binding ImportSettingsCommand}" />
         </controls:SettingsCard>
         <TextBlock Margin="56,8,16,10" Style="{StaticResource CaptionText}" Text="{Binding TransferStatus}" TextWrapping="Wrap"
                    Visibility="{Binding TransferStatus, Converter={StaticResource VisibleWhenNotNull}}" />
@@ -55,17 +67,17 @@
     </controls:SettingsExpander>
 
     <!-- ======================================================== Target mode (drawn by the app, works on any screen) -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Focus" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.Settings_Focus}" />
 
-    <controls:SettingsExpander Header="Target mode" HeaderIcon="&#xE7C4;" IsExpanded="True"
-                               Description="Dims every screen except the window you're using. Also in quick settings and the tray menu.">
+    <controls:SettingsExpander Header="{x:Static res:Strings.Settings_TargetMode}" HeaderIcon="&#xE7C4;" IsExpanded="True"
+                               Description="{x:Static res:Strings.Settings_DimsEveryScreenExceptTheWindow}">
       <controls:SettingsExpander.HeaderContent>
-        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding IsTargetModeOn, Mode=TwoWay}" AutomationProperties.Name="Target mode" />
+        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding IsTargetModeOn, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_TargetMode}" />
       </controls:SettingsExpander.HeaderContent>
-      <controls:SettingsCard IsNested="True" Header="Dim the rest by">
+      <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_DimTheRestBy}">
         <StackPanel Orientation="Horizontal">
           <Slider Width="200" VerticalAlignment="Center" Minimum="10" Maximum="95" IsMoveToPointEnabled="True"
-                  IsSnapToTickEnabled="True" TickFrequency="5" Value="{Binding TargetModeDim, Mode=TwoWay}" AutomationProperties.Name="Dim the rest by" />
+                  IsSnapToTickEnabled="True" TickFrequency="5" Value="{Binding TargetModeDim, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_DimTheRestBy}" />
           <TextBlock Width="44" VerticalAlignment="Center" TextAlignment="Right" Typography.NumeralAlignment="Tabular"
                      Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding TargetModeDim, StringFormat={}{0:0} %}" />
         </StackPanel>
@@ -73,73 +85,73 @@
     </controls:SettingsExpander>
 
     <!-- ======================================================== Shortcuts -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Shortcuts" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.Settings_Shortcuts}" />
 
     <ItemsControl ItemsSource="{Binding Shortcuts}" ItemTemplate="{StaticResource ShortcutRow}" Focusable="False" />
 
-    <controls:SettingsExpander Header="Switch input" HeaderIcon="&#xEA4E;" Description="A shortcut for each of the monitor's inputs."
+    <controls:SettingsExpander Header="{x:Static res:Strings.Settings_SwitchInput}" HeaderIcon="&#xEA4E;" Description="{x:Static res:Strings.Settings_AShortcutForEachOfThe}"
                                Visibility="{Binding HasInputShortcuts, Converter={StaticResource VisibleWhenTrue}}">
       <ItemsControl ItemsSource="{Binding InputShortcuts}" ItemTemplate="{StaticResource ShortcutRow}" Focusable="False" />
     </controls:SettingsExpander>
 
-    <controls:SettingsCard Header="Brightness step" HeaderIcon="&#xE706;"
-                           Description="How far the brightness shortcuts and the mouse wheel over the tray icon change brightness.">
+    <controls:SettingsCard Header="{x:Static res:Strings.Settings_BrightnessStep}" HeaderIcon="&#xE706;"
+                           Description="{x:Static res:Strings.Settings_HowFarTheBrightnessShortcutsAnd}">
       <ComboBox MinWidth="200" ItemsSource="{Binding BrightnessSteps}" ItemStringFormat="{}{0} %"
-                SelectedItem="{Binding BrightnessStep, Mode=TwoWay}" AutomationProperties.Name="Brightness step" />
+                SelectedItem="{Binding BrightnessStep, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_BrightnessStep}" />
     </controls:SettingsCard>
 
-    <controls:SettingsCard Header="Scroll over the tray icon" HeaderIcon="&#xE962;" Description="Changes brightness with the mouse wheel.">
+    <controls:SettingsCard Header="{x:Static res:Strings.Settings_ScrollOverTheTrayIcon}" HeaderIcon="&#xE962;" Description="{x:Static res:Strings.Settings_ChangesBrightnessWithTheMouseWheel}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ScrollOverTrayIcon, Mode=TwoWay}"
-                AutomationProperties.Name="Scroll over the tray icon" />
+                AutomationProperties.Name="{x:Static res:Strings.Settings_ScrollOverTheTrayIcon}" />
     </controls:SettingsCard>
 
-    <controls:SettingsCard Header="Show changes from shortcuts" HeaderIcon="&#xE7F4;"
-                           Description="A small overlay above the taskbar confirms what a shortcut or the mouse wheel changed.">
+    <controls:SettingsCard Header="{x:Static res:Strings.Settings_ShowChangesFromShortcuts}" HeaderIcon="&#xE7F4;"
+                           Description="{x:Static res:Strings.Settings_ASmallOverlayAboveTheTaskbar}">
       <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ShowShortcutOverlay, Mode=TwoWay}"
-                AutomationProperties.Name="Show changes from shortcuts" />
+                AutomationProperties.Name="{x:Static res:Strings.Settings_ShowChangesFromShortcuts}" />
     </controls:SettingsCard>
 
     <!-- ======================================================== Location -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Location" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.Settings_Location}" />
 
-    <controls:SettingsExpander Header="Location for sunrise and sunset" HeaderIcon="&#xE81D;" IsExpanded="True"
+    <controls:SettingsExpander Header="{x:Static res:Strings.Settings_LocationForSunriseAndSunset}" HeaderIcon="&#xE81D;" IsExpanded="True"
                                Description="{Binding LocationSummary}">
       <StackPanel>
-        <controls:SettingsCard IsNested="True" Header="Use Windows location"
-                               Description="Only asked for when Follow the sun or a sunrise or sunset rule needs it. Rounded to about a kilometer and kept on this PC.">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_UseWindowsLocation}"
+                               Description="{x:Static res:Strings.Settings_OnlyAskedForWhenFollowThe}">
           <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding UseWindowsLocation, Mode=TwoWay}"
-                    AutomationProperties.Name="Use Windows location" />
+                    AutomationProperties.Name="{x:Static res:Strings.Settings_UseWindowsLocation}" />
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Or enter it yourself" Description="Latitude and longitude in degrees. North and east are positive.">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_OrEnterItYourself}" Description="{x:Static res:Strings.Settings_LatitudeAndLongitudeInDegreesNorth}">
           <StackPanel Orientation="Horizontal">
-            <TextBox Width="96" Text="{Binding Latitude, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Latitude" />
-            <TextBox Width="96" Margin="8,0" Text="{Binding Longitude, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Longitude" />
-            <Button Padding="12,4" Content="Use this location" Command="{Binding SaveLocationCommand}" />
+            <TextBox Width="96" Text="{Binding Latitude, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Settings_Latitude}" />
+            <TextBox Width="96" Margin="8,0" Text="{Binding Longitude, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Settings_Longitude}" />
+            <Button Padding="12,4" Content="{x:Static res:Strings.Settings_UseThisLocation}" Command="{Binding SaveLocationCommand}" />
           </StackPanel>
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Location settings in Windows" Description="Turn on location for desktop apps."
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_LocationSettingsInWindows}" Description="{x:Static res:Strings.Settings_TurnOnLocationForDesktopApps}"
                                IsClickEnabled="True" Command="{Binding OpenLocationSettingsCommand}" />
       </StackPanel>
     </controls:SettingsExpander>
 
     <!-- ======================================================== Monitor -->
     <StackPanel Visibility="{Binding Monitor, Converter={StaticResource VisibleWhenNotNull}}">
-      <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Monitor" />
+      <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.Settings_Monitor}" />
 
-      <controls:SettingsCard Header="Power light" HeaderIcon="&#xE7E8;" Description="The light on the monitor's power button."
+      <controls:SettingsCard Header="{x:Static res:Strings.Settings_PowerLight}" HeaderIcon="&#xE7E8;" Description="{x:Static res:Strings.Settings_TheLightOnTheMonitorsPower}"
                              Visibility="{Binding PowerIndicator, Converter={StaticResource VisibleWhenNotNull}}">
-        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding PowerIndicator.Toggled, Mode=TwoWay}" AutomationProperties.Name="Power light" />
+        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding PowerIndicator.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_PowerLight}" />
       </controls:SettingsCard>
-      <controls:SettingsCard Header="Lock menu buttons" HeaderIcon="&#xE72E;" Description="Ignores the monitor's own buttons. Display Toolkit still works."
+      <controls:SettingsCard Header="{x:Static res:Strings.Settings_LockMenuButtons}" HeaderIcon="&#xE72E;" Description="{x:Static res:Strings.Settings_IgnoresTheMonitorsOwnButtonsDisplay}"
                              Visibility="{Binding KeyLock, Converter={StaticResource VisibleWhenNotNull}}">
-        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding KeyLock.Toggled, Mode=TwoWay}" AutomationProperties.Name="Lock menu buttons" />
+        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding KeyLock.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_LockMenuButtons}" />
       </controls:SettingsCard>
-      <controls:SettingsCard Header="Lock power button" HeaderIcon="&#xE72E;"
+      <controls:SettingsCard Header="{x:Static res:Strings.Settings_LockPowerButton}" HeaderIcon="&#xE72E;"
                              Visibility="{Binding PowerKeyLock, Converter={StaticResource VisibleWhenNotNull}}">
-        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding PowerKeyLock.Toggled, Mode=TwoWay}" AutomationProperties.Name="Lock power button" />
+        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding PowerKeyLock.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_LockPowerButton}" />
       </controls:SettingsCard>
-      <controls:SettingsExpander Header="Monitor menu" HeaderIcon="&#xE700;"
-                                 Description="Use the monitor's own on-screen menu from here, without reaching for its buttons."
+      <controls:SettingsExpander Header="{x:Static res:Strings.Settings_MonitorMenu}" HeaderIcon="&#xE700;"
+                                 Description="{x:Static res:Strings.Settings_UseTheMonitorsOwnOnScreen}"
                                  Visibility="{Binding CanUseMonitorMenu, Converter={StaticResource VisibleWhenTrue}}">
         <StackPanel Margin="56,16,16,16" Orientation="Horizontal">
           <!-- Joystick: arrows around Select. -->
@@ -159,65 +171,65 @@
             <Grid.ColumnDefinitions>
               <ColumnDefinition /><ColumnDefinition /><ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Up}" AutomationProperties.Name="Up">
+            <Button Grid.Column="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Up}" AutomationProperties.Name="{x:Static res:Strings.Settings_Up}">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE70E;" />
             </Button>
-            <Button Grid.Row="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Left}" AutomationProperties.Name="Left">
+            <Button Grid.Row="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Left}" AutomationProperties.Name="{x:Static res:Strings.Settings_Left}">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE76B;" />
             </Button>
             <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Enter}"
-                    Content="OK" AutomationProperties.Name="Select" ToolTip="Select" />
-            <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Right}" AutomationProperties.Name="Right">
+                    Content="{x:Static res:Strings.Settings_OK}" AutomationProperties.Name="{x:Static res:Strings.Settings_Select}" ToolTip="{x:Static res:Strings.Settings_Select}" />
+            <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Right}" AutomationProperties.Name="{x:Static res:Strings.Settings_Right}">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE76C;" />
             </Button>
-            <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Down}" AutomationProperties.Name="Down">
+            <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource Key}" CommandParameter="{x:Static monitors:MenuKey.Down}" AutomationProperties.Name="{x:Static res:Strings.Settings_Down}">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE70D;" />
             </Button>
           </Grid>
 
           <StackPanel Margin="24,0,0,0" VerticalAlignment="Center">
-            <Button Padding="12,4" HorizontalAlignment="Stretch" Content="Open menu" Command="{Binding PressMenuKeyCommand}"
+            <Button Padding="12,4" HorizontalAlignment="Stretch" Content="{x:Static res:Strings.Settings_OpenMenu}" Command="{Binding PressMenuKeyCommand}"
                     CommandParameter="{x:Static monitors:MenuKey.Open}" />
-            <Button Margin="0,6" Padding="12,4" HorizontalAlignment="Stretch" Content="Back" Command="{Binding PressMenuKeyCommand}"
+            <Button Margin="0,6" Padding="12,4" HorizontalAlignment="Stretch" Content="{x:Static res:Strings.Settings_Back}" Command="{Binding PressMenuKeyCommand}"
                     CommandParameter="{x:Static monitors:MenuKey.Back}" />
-            <Button Padding="12,4" HorizontalAlignment="Stretch" Content="Close menu" Command="{Binding PressMenuKeyCommand}"
+            <Button Padding="12,4" HorizontalAlignment="Stretch" Content="{x:Static res:Strings.Settings_CloseMenu}" Command="{Binding PressMenuKeyCommand}"
                     CommandParameter="{x:Static monitors:MenuKey.Close}" />
           </StackPanel>
 
           <TextBlock Margin="24,0,0,0" MaxWidth="260" VerticalAlignment="Center" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                     Text="Settings changed in the monitor's menu show up here the next time you open this window." />
+                     Text="{x:Static res:Strings.Settings_SettingsChangedInTheMonitorsMenu}" />
         </StackPanel>
       </controls:SettingsExpander>
 
-      <controls:SettingsCard Header="Find input automatically" HeaderIcon="&#xEA4E;" Description="Switches to whichever input has a signal."
+      <controls:SettingsCard Header="{x:Static res:Strings.Settings_FindInputAutomatically}" HeaderIcon="&#xEA4E;" Description="{x:Static res:Strings.Settings_SwitchesToWhicheverInputHasA}"
                              Visibility="{Binding InputAutoDetection, Converter={StaticResource VisibleWhenNotNull}}">
-        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding InputAutoDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Find input automatically" />
+        <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding InputAutoDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Settings_FindInputAutomatically}" />
       </controls:SettingsCard>
     </StackPanel>
 
     <!-- ======================================================== About -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="About" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.Settings_About}" />
 
     <controls:SettingsExpander Header="Display Toolkit" HeaderIcon="&#xE946;" IsExpanded="True">
       <controls:SettingsExpander.HeaderContent>
-        <TextBlock Style="{StaticResource CaptionText}" Text="{Binding Version, StringFormat=Version {0}}" />
+        <TextBlock Style="{StaticResource CaptionText}" Text="{Binding Version, StringFormat={x:Static res:Strings.Settings_VersionFormat}}" />
       </controls:SettingsExpander.HeaderContent>
       <StackPanel>
-        <controls:SettingsCard IsNested="True" Header="Check for updates" Description="{Binding UpdateStatus}">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_CheckForUpdates}" Description="{Binding UpdateStatus}">
           <StackPanel Orientation="Horizontal">
-            <Button Margin="0,0,8,0" Padding="12,4" Content="Download" Style="{DynamicResource AccentButtonStyle}"
+            <Button Margin="0,0,8,0" Padding="12,4" Content="{x:Static res:Strings.Settings_Download}" Style="{DynamicResource AccentButtonStyle}"
                     Command="{Binding DownloadUpdateCommand}" Visibility="{Binding IsUpdateAvailable, Converter={StaticResource VisibleWhenTrue}}" />
-            <Button Margin="0,0,12,0" Padding="12,4" Content="Check now" Command="{Binding CheckForUpdatesNowCommand}" />
+            <Button Margin="0,0,12,0" Padding="12,4" Content="{x:Static res:Strings.Settings_CheckNow}" Command="{Binding CheckForUpdatesNowCommand}" />
             <CheckBox Style="{StaticResource ToggleSwitch}" Tag="Labeled" IsChecked="{Binding CheckForUpdates, Mode=TwoWay}"
-                      AutomationProperties.Name="Check for updates automatically" ToolTip="Check once a day" />
+                      AutomationProperties.Name="{x:Static res:Strings.Settings_CheckForUpdatesAutomatically}" ToolTip="{x:Static res:Strings.Settings_CheckOnceADay}" />
           </StackPanel>
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Source code and issues" Description="Open source under the MIT license."
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_SourceCodeAndIssues}" Description="{x:Static res:Strings.Settings_OpenSourceUnderTheMITLicense}"
                                IsClickEnabled="True" Command="{Binding OpenRepositoryCommand}" />
-        <controls:SettingsCard IsNested="True" Header="Log and settings folder" Description="{Binding DataFolderDescription}"
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_LogAndSettingsFolder}" Description="{Binding DataFolderDescription}"
                                IsClickEnabled="True" Command="{Binding OpenLogFolderCommand}" />
-        <controls:SettingsCard IsNested="True" Header="Not affiliated with ASUS"
-                               Description="ASUS, ROG and GameVisual are trademarks of ASUSTeK Computer Inc." />
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Settings_NotAffiliatedWithASUS}"
+                               Description="{x:Static res:Strings.Settings_ASUSROGAndGameVisualAreTrademarks}" />
       </StackPanel>
     </controls:SettingsExpander>
   </StackPanel>

@@ -254,7 +254,7 @@ internal sealed class MonitorAutomationRunner : IDisposable
         _engine.Resume();
         if (State.Reason == AutomationReason.None && previous is { Count: > 0 })
         {
-            await ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = "Previous settings", Settings = previous }, byAutomation: false);
+            await ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = Strings.Shortcut_PreviousSettings, Settings = previous }, byAutomation: false);
         }
     }
 
@@ -406,7 +406,7 @@ internal sealed class MonitorAutomationRunner : IDisposable
         {
             _restorePoint = null;
             _appliedProfileId = null;
-            _ = ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = "Previous settings", Settings = restore }, byAutomation: false);
+            _ = ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = Strings.Shortcut_PreviousSettings, Settings = restore }, byAutomation: false);
         }
         UpdateSunCycle();
         Changed?.Invoke(this, EventArgs.Empty);
@@ -613,8 +613,8 @@ internal sealed class MonitorAutomationRunner : IDisposable
             // The state changes at once; writing to the monitor takes longer, so confirm before waiting for it.
             var resuming = ResumeAutomaticAsync();
             ShortcutUsed?.Invoke(this, ActiveProfile is { } automatic
-                ? new ShortcutFeedback("", $"Automatic: {automatic.Name}")
-                : new ShortcutFeedback("", "Previous settings"));
+                ? new ShortcutFeedback("", Loc.Format(Strings.Shortcut_Automatic, automatic.Name))
+                : new ShortcutFeedback("", Strings.Shortcut_PreviousSettings));
             await resuming;
             return;
         }

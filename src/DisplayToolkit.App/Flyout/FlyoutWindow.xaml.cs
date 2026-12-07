@@ -329,7 +329,7 @@ internal sealed partial class FlyoutWindow : Window
             ? Visibility.Visible
             : Visibility.Collapsed;
         Footer.Visibility = state == MonitorDiscoveryState.Ready ? Visibility.Visible : Visibility.Collapsed;
-        EmptyTitle.Text = state == MonitorDiscoveryState.NoMonitors ? "No monitor found" : "Can't reach the monitor";
+        EmptyTitle.Text = state == MonitorDiscoveryState.NoMonitors ? Strings.Flyout_NoMonitorFound : Strings.Flyout_CantReachMonitor;
     }
 
 }

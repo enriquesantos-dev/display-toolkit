@@ -28,6 +28,9 @@ public sealed record AppSettingsData
 {
     public AppTheme Theme { get; set; } = AppTheme.System;
 
+    /// <summary>The UI language ("pt-BR"), or null for the Windows display language (<see cref="Resources.Loc"/>).</summary>
+    public string? Language { get; init; }
+
     /// <summary>Show a small overlay when a shortcut switches a profile or changes a setting.</summary>
     public bool ShowShortcutOverlay { get; set; } = true;
 

@@ -12,6 +12,9 @@ namespace DisplayToolkit.App.ViewModels.Main;
 /// <summary>A choice in the app theme combo box.</summary>
 public sealed record ThemeChoice(AppTheme Theme, string Name);
 
+/// <summary>A choice in the language combo box: <see cref="Code"/> is null for the Windows display language.</summary>
+public sealed record LanguageChoice(string? Code, string Name);
+
 /// <summary>App settings, plus the monitor's own system options (key lock, power LED).</summary>
 public sealed partial class SettingsPageViewModel : MainPageViewModel
 {
@@ -28,7 +31,7 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
     internal SettingsPageViewModel(
         AppSettings settings, LocationService location, SettingsTransfer transfer, UpdateService updates, ShortcutService shortcuts,
         TargetMode targetMode, IMainWindowHost host, MonitorViewModel? monitor)
-        : base("Settings")
+        : base(Strings.Page_Settings)
     {
         _targetMode = targetMode;
         Observe(targetMode, (_, _) => OnPropertyChanged(nameof(IsTargetModeOn)));
@@ -64,9 +67,9 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
 
     public IReadOnlyList<ThemeChoice> Themes { get; } =
     [
-        new(AppTheme.System, "Use system setting"),
-        new(AppTheme.Light, "Light"),
-        new(AppTheme.Dark, "Dark"),
+        new(AppTheme.System, Strings.Settings_UseSystemSetting),
+        new(AppTheme.Light, Strings.Settings_ThemeLight),
+        new(AppTheme.Dark, Strings.Settings_ThemeDark),
     ];
 
     public ThemeChoice SelectedTheme
@@ -78,6 +81,30 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
             OnPropertyChanged();
         }
     }
+
+    /// <summary>"Use system setting" (null), then each language in its own name.</summary>
+    public IReadOnlyList<LanguageChoice> Languages { get; } =
+    [
+        new(null, Strings.Settings_UseSystemSetting),
+        .. Loc.Languages.Select(language => new LanguageChoice(language.Code, language.Name)),
+    ];
+
+    public LanguageChoice SelectedLanguage
+    {
+        get => Languages.FirstOrDefault(choice => string.Equals(choice.Code, _settings.Current.Language, StringComparison.OrdinalIgnoreCase)) ?? Languages[0];
+        set
+        {
+            _settings.Update(current => current with { Language = value.Code });
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsRestartNeeded));
+        }
+    }
+
+    /// <summary>The language chosen isn't the one showing: it takes a restart (the UI text is read once).</summary>
+    public bool IsRestartNeeded => Loc.Resolve(_settings.Current.Language) != Loc.Current;
+
+    [RelayCommand]
+    private static void Restart() => ((App)System.Windows.Application.Current).Restart();
 
     // Target mode
 
@@ -173,11 +200,11 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
     /// <summary>"59.33° N, 18.07° E, from Windows location."</summary>
     public string LocationSummary => _location.Current is { } location
         ? string.Create(CultureInfo.CurrentCulture,
-            $"{Math.Abs(location.Latitude):0.00}° {(location.Latitude >= 0 ? "N" : "S")}, {Math.Abs(location.Longitude):0.00}° {(location.Longitude >= 0 ? "E" : "W")}, ")
-            + (_location.Source == LocationSource.Windows ? "from Windows location." : "entered by you.")
+            $"{Math.Abs(location.Latitude):0.00}° {(location.Latitude >= 0 ? Strings.Settings_LocationNorth : Strings.Settings_LocationSouth)}, {Math.Abs(location.Longitude):0.00}° {(location.Longitude >= 0 ? Strings.Settings_LocationEast : Strings.Settings_LocationWest)}, ")
+            + (_location.Source == LocationSource.Windows ? Strings.Settings_FromWindowsLocation : Strings.Settings_EnteredByYou)
         : _location.IsWindowsLocationUnavailable
-            ? "Windows didn't share a location. Turn on location for desktop apps in Windows Settings, or enter it below."
-            : "Not known yet.";
+            ? Strings.Settings_WindowsDidntShareLocation
+            : Strings.Settings_LocationNotKnown;
 
     public bool CheckForUpdates
     {
@@ -191,8 +218,8 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
 
     /// <summary>"You're up to date. Checked 10:42." or "Version 1.1.0 is available."</summary>
     public string UpdateStatus => _updates.IsChecking
-        ? "Checking…"
-        : _updates.Status is { Length: > 0 } status ? status : "Display Toolkit looks for new versions on GitHub once a day.";
+        ? Strings.Settings_Checking
+        : _updates.Status is { Length: > 0 } status ? status : Strings.Settings_UpdatesOnceADay;
 
     public bool IsUpdateAvailable => _updates.Available is not null;
 
@@ -233,9 +260,9 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
     {
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Export settings",
-            FileName = "Display Toolkit settings.json",
-            Filter = "Display Toolkit settings (*.json)|*.json",
+            Title = Strings.Settings_ExportTitle,
+            FileName = Strings.Settings_ExportFileName,
+            Filter = Strings.Settings_FileFilter,
         };
         if (dialog.ShowDialog() != true)
         {
@@ -244,27 +271,27 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
         try
         {
             _transfer.Export(dialog.FileName);
-            TransferStatus = $"Exported to {System.IO.Path.GetFileName(dialog.FileName)}.";
+            TransferStatus = Loc.Format(Strings.Settings_ExportedTo, System.IO.Path.GetFileName(dialog.FileName));
         }
         catch (Exception exception) when (exception is System.IO.IOException or UnauthorizedAccessException)
         {
-            TransferStatus = $"Couldn't save the file: {exception.Message}";
+            TransferStatus = Loc.Format(Strings.Settings_CouldntSave, exception.Message);
         }
     }
 
     [RelayCommand]
     private async Task ImportSettings()
     {
-        var dialog = new Microsoft.Win32.OpenFileDialog { Title = "Import settings", Filter = "Display Toolkit settings (*.json)|*.json" };
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = Strings.Settings_ImportTitle, Filter = Strings.Settings_FileFilter };
         if (dialog.ShowDialog() != true)
         {
             return;
         }
         var confirmed = await _host.ConfirmAsync(new ConfirmationViewModel(
-            "Replace your settings?",
-            "Profiles, rules, the quick settings layout and preferences are replaced with the ones in the file.",
-            "Replace",
-            "Export first if you might want the current ones back."));
+            Strings.Settings_ReplaceTitle,
+            Strings.Settings_ReplaceMessage,
+            Strings.Settings_Replace,
+            Strings.Settings_ReplaceDetail));
         if (!confirmed)
         {
             return;
@@ -272,13 +299,13 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
         try
         {
             TransferStatus = _transfer.Import(dialog.FileName)
-                ? "Imported."
-                : "That file isn't a Display Toolkit export.";
+                ? Strings.Settings_Imported
+                : Strings.Settings_NotAnExport;
             OnPropertyChanged(string.Empty); // Everything on this page may have changed.
         }
         catch (Exception exception) when (exception is System.IO.IOException or UnauthorizedAccessException)
         {
-            TransferStatus = $"Couldn't read the file: {exception.Message}";
+            TransferStatus = Loc.Format(Strings.Settings_CouldntRead, exception.Message);
         }
     }
 
@@ -326,8 +353,8 @@ public sealed partial class SettingsPageViewModel : MainPageViewModel
     public string Version { get; } = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "dev";
 
     public string DataFolderDescription { get; } = AppPaths.IsPortable
-        ? "Portable: everything is in the data folder next to the app. Attach display-toolkit.log to bug reports."
-        : "Attach display-toolkit.log to bug reports.";
+        ? Strings.Settings_PortableDataFolder
+        : Strings.Settings_AttachLog;
 
     public override Task OnShownAsync() => Monitor?.RefreshAsync(
         [FeatureCatalog.PowerIndicator, FeatureCatalog.KeyLock, FeatureCatalog.PowerKeyLock, FeatureCatalog.InputAutoDetection])

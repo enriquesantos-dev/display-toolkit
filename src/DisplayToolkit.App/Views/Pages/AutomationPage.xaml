@@ -1,6 +1,7 @@
 <UserControl x:Class="DisplayToolkit.App.Views.Pages.AutomationPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:DisplayToolkit.App.Controls"
@@ -69,7 +70,7 @@
                       AutomationProperties.Name="{Binding Name}" />
             </DockPanel>
             <ComboBox x:Name="Choice" Visibility="Collapsed" HorizontalAlignment="Right" MinWidth="200" ItemsSource="{Binding Options}"
-                      DisplayMemberPath="Name" SelectedItem="{Binding SelectedOption, Mode=TwoWay}" AutomationProperties.Name="{Binding Name}" />
+                      DisplayMemberPath="DisplayName" SelectedItem="{Binding SelectedOption, Mode=TwoWay}" AutomationProperties.Name="{Binding Name}" />
           </Grid>
           <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsIncluded, Mode=TwoWay}">
             <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
@@ -105,7 +106,7 @@
     </Border>
 
     <!-- ======================================================== Profiles -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Margin="0,0,0,8" Text="Profiles" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Margin="0,0,0,8" Text="{x:Static res:Strings.Automation_Profiles}" />
 
     <!-- Empty state -->
     <Border Padding="24" CornerRadius="8" BorderThickness="1" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
@@ -113,11 +114,11 @@
             Visibility="{Binding HasProfiles, Converter={StaticResource VisibleWhenFalse}}">
       <DockPanel>
         <Button DockPanel.Dock="Right" VerticalAlignment="Center" Padding="16,5" Style="{DynamicResource AccentButtonStyle}"
-                Command="{Binding NewProfileCommand}" Content="New profile" />
+                Command="{Binding NewProfileCommand}" Content="{x:Static res:Strings.Automation_NewProfile}" />
         <StackPanel Margin="0,0,24,0">
-          <TextBlock Style="{StaticResource BodyStrongText}" Text="Switch several settings at once" />
+          <TextBlock Style="{StaticResource BodyStrongText}" Text="{x:Static res:Strings.Automation_SwitchSeveralSettingsAtOnce}" />
           <TextBlock Margin="0,4,0,0" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                     Text="A profile remembers the settings you choose, like brightness, picture mode and the blue light filter. Pick it in quick settings, give it a shortcut, or let a rule switch to it." />
+                     Text="{x:Static res:Strings.Automation_AProfileRemembersTheSettingsYou}" />
         </StackPanel>
       </DockPanel>
     </Border>
@@ -136,7 +137,7 @@
           <StackPanel>
             <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
                      ItemContainerStyle="{StaticResource ProfileListItem}" Background="Transparent" BorderThickness="0"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Profiles">
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{x:Static res:Strings.Automation_Profiles}">
               <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type main:ProfileListItem}">
                   <DockPanel>
@@ -158,7 +159,7 @@
               <StackPanel Orientation="Horizontal">
                 <TextBlock Width="28" Style="{StaticResource IconText}" FontSize="14" TextAlignment="Center"
                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE710;" />
-                <TextBlock Margin="12,0,0,0" FontSize="14" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="New profile" />
+                <TextBlock Margin="12,0,0,0" FontSize="14" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Automation_NewProfile}" />
               </StackPanel>
             </Button>
           </StackPanel>
@@ -168,7 +169,7 @@
         <StackPanel Grid.Column="1" DataContext="{Binding Editor}" Visibility="{Binding Converter={StaticResource VisibleWhenNotNull}}">
           <DockPanel Margin="20,20,20,16">
             <Button x:Name="GlyphButton" Width="40" Height="40" Padding="0" Style="{DynamicResource AccentButtonStyle}"
-                    Click="OnGlyphButtonClick" ToolTip="Change icon" AutomationProperties.Name="Change icon">
+                    Click="OnGlyphButtonClick" ToolTip="{x:Static res:Strings.Automation_ChangeIcon}" AutomationProperties.Name="{x:Static res:Strings.Automation_ChangeIcon}">
               <TextBlock Style="{StaticResource IconText}" FontSize="20" Text="{Binding Glyph}" />
             </Button>
             <Popup x:Name="GlyphPopup" PlacementTarget="{Binding ElementName=GlyphButton}" Placement="Bottom" StaysOpen="False"
@@ -192,45 +193,45 @@
             </Popup>
 
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-              <Button Padding="12,5" Content="Capture current" Command="{Binding CaptureCurrentCommand}"
-                      ToolTip="Store what the monitor uses now for the checked settings" />
-              <Button Margin="8,0" Padding="12,5" Content="Apply now" Style="{DynamicResource AccentButtonStyle}" Command="{Binding ApplyNowCommand}" />
-              <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Content="&#xE712;" Click="OnMoreButtonClick" AutomationProperties.Name="More">
+              <Button Padding="12,5" Content="{x:Static res:Strings.Automation_CaptureCurrent}" Command="{Binding CaptureCurrentCommand}"
+                      ToolTip="{x:Static res:Strings.Automation_StoreWhatTheMonitorUsesNow}" />
+              <Button Margin="8,0" Padding="12,5" Content="{x:Static res:Strings.Automation_ApplyNow}" Style="{DynamicResource AccentButtonStyle}" Command="{Binding ApplyNowCommand}" />
+              <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Content="&#xE712;" Click="OnMoreButtonClick" AutomationProperties.Name="{x:Static res:Strings.Automation_More}">
                 <Button.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="Duplicate" Command="{Binding DuplicateCommand}" />
-                    <MenuItem Header="Delete" Command="{Binding DeleteCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_Duplicate}" Command="{Binding DuplicateCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_Delete}" Command="{Binding DeleteCommand}" />
                   </ContextMenu>
                 </Button.ContextMenu>
               </Button>
             </StackPanel>
 
             <TextBox x:Name="NameBox" Margin="12,0,16,0" VerticalAlignment="Center" FontSize="14" Text="{Binding Name}"
-                     AutomationProperties.Name="Profile name" />
+                     AutomationProperties.Name="{x:Static res:Strings.Automation_ProfileName}" />
           </DockPanel>
 
-          <controls:SettingsCard Margin="20,0,20,2" Header="Shortcut" Description="Switches to this profile from anywhere.">
+          <controls:SettingsCard Margin="20,0,20,2" Header="{x:Static res:Strings.Automation_Shortcut}" Description="{x:Static res:Strings.Automation_SwitchesToThisProfileFromAnywhere}">
             <StackPanel Orientation="Horizontal">
               <TextBlock Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}"
-                         Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="Another app uses this shortcut"
+                         Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{x:Static res:Strings.Automation_AnotherAppUsesThisShortcut}"
                          Visibility="{Binding IsShortcutTaken, Converter={StaticResource VisibleWhenTrue}}" />
-              <TextBlock Margin="0,0,4,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="None"
+              <TextBlock Margin="0,0,4,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_None}"
                          Visibility="{Binding HasShortcut, Converter={StaticResource VisibleWhenFalse}}" />
               <controls:ShortcutRecorder Keys="{Binding ShortcutKeys}" Command="{Binding RecordShortcutCommand}"
-                                         AutomationProperties.Name="Shortcut" />
-              <Button Margin="4,0,0,0" Style="{StaticResource IconButton}" Content="&#xE711;" ToolTip="Remove shortcut"
-                      AutomationProperties.Name="Remove shortcut" Command="{Binding RecordShortcutCommand}" CommandParameter="{x:Null}"
+                                         AutomationProperties.Name="{x:Static res:Strings.Automation_Shortcut}" />
+              <Button Margin="4,0,0,0" Style="{StaticResource IconButton}" Content="&#xE711;" ToolTip="{x:Static res:Strings.Automation_RemoveShortcut}"
+                      AutomationProperties.Name="{x:Static res:Strings.Automation_RemoveShortcut}" Command="{Binding RecordShortcutCommand}" CommandParameter="{x:Null}"
                       Visibility="{Binding HasShortcut, Converter={StaticResource VisibleWhenTrue}}" />
             </StackPanel>
           </controls:SettingsCard>
-          <controls:SettingsCard Margin="20,0,20,0" Header="Show in quick settings" Description="In the flyout's profiles row and the tray menu.">
+          <controls:SettingsCard Margin="20,0,20,0" Header="{x:Static res:Strings.Automation_ShowInQuickSettings}" Description="{x:Static res:Strings.Automation_InTheFlyoutsProfilesRowAnd}">
             <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ShowInQuickSettings, Mode=TwoWay}"
-                      AutomationProperties.Name="Show in quick settings" />
+                      AutomationProperties.Name="{x:Static res:Strings.Automation_ShowInQuickSettings}" />
           </controls:SettingsCard>
 
           <StackPanel Margin="20,24,20,8">
-            <TextBlock Style="{StaticResource BodyStrongText}" Text="Settings in this profile" />
-            <TextBlock Style="{StaticResource CaptionText}" Text="Unchecked settings stay as they are." />
+            <TextBlock Style="{StaticResource BodyStrongText}" Text="{x:Static res:Strings.Automation_SettingsInThisProfile}" />
+            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_UncheckedSettingsStayAsTheyAre}" />
           </StackPanel>
           <Border Margin="20,0,20,20" CornerRadius="4" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
             <StackPanel>
@@ -248,7 +249,7 @@
     </Border>
 
     <!-- ======================================================== Automation: today -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Automation" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.Automation_Automation}" />
 
     <Border Padding="20,16,20,16" CornerRadius="8" BorderThickness="1" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
             BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
@@ -256,36 +257,36 @@
         <DockPanel>
           <Button x:Name="PauseButton" DockPanel.Dock="Right" VerticalAlignment="Top" Padding="12,5" Click="OnMoreButtonClick"
                   Visibility="{Binding IsPaused, Converter={StaticResource VisibleWhenFalse}}" IsEnabled="{Binding HasRules}"
-                  ToolTip="Pauses automation on every monitor">
+                  ToolTip="{x:Static res:Strings.Automation_PausesAutomationOnEveryMonitor}">
             <StackPanel Orientation="Horizontal">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE769;" />
-              <TextBlock Margin="8,0,0,0" Text="Pause automation" />
+              <TextBlock Margin="8,0,0,0" Text="{x:Static res:Strings.Automation_PauseAutomation}" />
             </StackPanel>
             <Button.ContextMenu>
               <ContextMenu>
-                <MenuItem Header="For 1 hour" Command="{Binding PauseForAnHourCommand}" />
-                <MenuItem Header="Until tomorrow" Command="{Binding PauseUntilTomorrowCommand}" />
-                <MenuItem Header="Until I resume" Command="{Binding PauseUntilResumedCommand}" />
+                <MenuItem Header="{x:Static res:Strings.Automation_For1Hour}" Command="{Binding PauseForAnHourCommand}" />
+                <MenuItem Header="{x:Static res:Strings.Automation_UntilTomorrow}" Command="{Binding PauseUntilTomorrowCommand}" />
+                <MenuItem Header="{x:Static res:Strings.Automation_UntilIResume}" Command="{Binding PauseUntilResumedCommand}" />
               </ContextMenu>
             </Button.ContextMenu>
           </Button>
           <Button DockPanel.Dock="Right" Margin="0,0,8,0" VerticalAlignment="Top" Padding="12,5" Style="{DynamicResource AccentButtonStyle}"
                   Command="{Binding BackToAutomaticCommand}" Visibility="{Binding IsManual, Converter={StaticResource VisibleWhenTrue}}"
-                  ToolTip="Apply what the rules want now, or the settings from before you picked a profile">
+                  ToolTip="{x:Static res:Strings.Automation_ApplyWhatTheRulesWantNow}">
             <StackPanel Orientation="Horizontal">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE945;" />
-              <TextBlock Margin="8,0,0,0" Text="Back to automatic" />
+              <TextBlock Margin="8,0,0,0" Text="{x:Static res:Strings.Automation_BackToAutomatic}" />
             </StackPanel>
           </Button>
           <Button DockPanel.Dock="Right" VerticalAlignment="Top" Padding="12,5" Style="{DynamicResource AccentButtonStyle}"
                   Command="{Binding ResumeCommand}" Visibility="{Binding IsPaused, Converter={StaticResource VisibleWhenTrue}}">
             <StackPanel Orientation="Horizontal">
               <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE768;" />
-              <TextBlock Margin="8,0,0,0" Text="Resume" />
+              <TextBlock Margin="8,0,0,0" Text="{x:Static res:Strings.Automation_Resume}" />
             </StackPanel>
           </Button>
           <StackPanel>
-            <TextBlock Style="{StaticResource BodyStrongText}" Text="Today" />
+            <TextBlock Style="{StaticResource BodyStrongText}" Text="{x:Static res:Strings.Automation_Today}" />
             <TextBlock Style="{StaticResource CaptionText}" Text="{Binding Status}" TextWrapping="Wrap" />
           </StackPanel>
         </DockPanel>
@@ -381,76 +382,76 @@
 
         <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
           <TextBlock Style="{StaticResource CaptionText}"
-                     Text="App, game, power and HDR rules interrupt the day while they apply, then the schedule takes over again." />
+                     Text="{x:Static res:Strings.Automation_AppGamePowerAndHDRRules}" />
         </StackPanel>
       </StackPanel>
     </Border>
 
     <!-- ======================================================== Follow the sun -->
-    <controls:SettingsExpander Margin="0,8,0,0" Header="Follow the sun" HeaderIcon="&#xE706;" DataContext="{Binding SunCycle}"
+    <controls:SettingsExpander Margin="0,8,0,0" Header="{x:Static res:Strings.Automation_FollowTheSun}" HeaderIcon="&#xE706;" DataContext="{Binding SunCycle}"
                                Description="{Binding Status}" IsExpanded="{Binding IsEnabled, Mode=OneTime}">
       <controls:SettingsExpander.HeaderContent>
         <CheckBox Style="{StaticResource ToggleSwitch}" Tag="Labeled" IsChecked="{Binding IsEnabled, Mode=TwoWay}"
-                  AutomationProperties.Name="Follow the sun" />
+                  AutomationProperties.Name="{x:Static res:Strings.Automation_FollowTheSun}" />
       </controls:SettingsExpander.HeaderContent>
       <StackPanel IsEnabled="{Binding IsEnabled}">
-        <controls:SettingsCard IsNested="True" Header="Brightness" Description="Brighter by day, dimmer at night.">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Automation_Brightness}" Description="{x:Static res:Strings.Automation_BrighterByDayDimmerAtNight}">
           <CheckBox Style="{StaticResource ToggleSwitch}" Tag="Labeled" IsChecked="{Binding ControlsBrightness, Mode=TwoWay}"
-                    AutomationProperties.Name="Brightness follows the sun" />
+                    AutomationProperties.Name="{x:Static res:Strings.Automation_BrightnessFollowsTheSun}" />
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Warmth"
-                               Description="Cooler by day, warmer at night. Uses the Custom color temperature and replaces its red, green and blue."
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Automation_Warmth}"
+                               Description="{x:Static res:Strings.Automation_CoolerByDayWarmerAtNight}"
                                Visibility="{Binding CanControlWarmth, Converter={StaticResource VisibleWhenTrue}}">
           <CheckBox Style="{StaticResource ToggleSwitch}" Tag="Labeled" IsChecked="{Binding ControlsWarmth, Mode=TwoWay}"
-                    AutomationProperties.Name="Warmth follows the sun" />
+                    AutomationProperties.Name="{x:Static res:Strings.Automation_WarmthFollowsTheSun}" />
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="During the day" HeaderIcon="&#xE706;">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Automation_DuringTheDay}" HeaderIcon="&#xE706;">
           <StackPanel Width="320">
             <DockPanel IsEnabled="{Binding ControlsBrightness}">
               <TextBlock DockPanel.Dock="Right" Width="56" VerticalAlignment="Center" TextAlignment="Right"
                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding DayBrightnessText}" />
-              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="Brightness" />
+              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_Brightness}" />
               <Slider VerticalAlignment="Center" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True"
-                      Value="{Binding DayBrightness, Mode=TwoWay}" AutomationProperties.Name="Day brightness" />
+                      Value="{Binding DayBrightness, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Automation_DayBrightness}" />
             </DockPanel>
             <DockPanel Margin="0,8,0,0" IsEnabled="{Binding ControlsWarmth}"
                        Visibility="{Binding CanControlWarmth, Converter={StaticResource VisibleWhenTrue}}">
               <TextBlock DockPanel.Dock="Right" Width="56" VerticalAlignment="Center" TextAlignment="Right"
                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding DayKelvinText}" />
-              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="Warmth" />
+              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_Warmth}" />
               <Slider VerticalAlignment="Center" Minimum="2700" Maximum="8000" IsSnapToTickEnabled="True" TickFrequency="100" IsMoveToPointEnabled="True"
-                      IsDirectionReversed="True" Value="{Binding DayKelvin, Mode=TwoWay}" AutomationProperties.Name="Day warmth" />
+                      IsDirectionReversed="True" Value="{Binding DayKelvin, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Automation_DayWarmth}" />
             </DockPanel>
           </StackPanel>
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="At night" HeaderIcon="&#xE708;">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Automation_AtNight}" HeaderIcon="&#xE708;">
           <StackPanel Width="320">
             <DockPanel IsEnabled="{Binding ControlsBrightness}">
               <TextBlock DockPanel.Dock="Right" Width="56" VerticalAlignment="Center" TextAlignment="Right"
                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding NightBrightnessText}" />
-              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="Brightness" />
+              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_Brightness}" />
               <Slider VerticalAlignment="Center" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True"
-                      Value="{Binding NightBrightness, Mode=TwoWay}" AutomationProperties.Name="Night brightness" />
+                      Value="{Binding NightBrightness, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Automation_NightBrightness}" />
             </DockPanel>
             <DockPanel Margin="0,8,0,0" IsEnabled="{Binding ControlsWarmth}"
                        Visibility="{Binding CanControlWarmth, Converter={StaticResource VisibleWhenTrue}}">
               <TextBlock DockPanel.Dock="Right" Width="56" VerticalAlignment="Center" TextAlignment="Right"
                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding NightKelvinText}" />
-              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="Warmth" />
+              <TextBlock Width="80" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_Warmth}" />
               <Slider VerticalAlignment="Center" Minimum="2700" Maximum="8000" IsSnapToTickEnabled="True" TickFrequency="100" IsMoveToPointEnabled="True"
-                      IsDirectionReversed="True" Value="{Binding NightKelvin, Mode=TwoWay}" AutomationProperties.Name="Night warmth" />
+                      IsDirectionReversed="True" Value="{Binding NightKelvin, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Automation_NightWarmth}" />
             </DockPanel>
           </StackPanel>
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Changes"
-                               Description="Only around sunrise and sunset, or a little all day, brightest and coolest at midday.">
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Automation_Changes}"
+                               Description="{x:Static res:Strings.Automation_OnlyAroundSunriseAndSunsetOr}">
           <ComboBox MinWidth="240" ItemsSource="{Binding Modes}" DisplayMemberPath="Name" SelectedItem="{Binding Mode, Mode=TwoWay}"
-                    AutomationProperties.Name="Changes" />
+                    AutomationProperties.Name="{x:Static res:Strings.Automation_Changes}" />
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Fade length" Description="Centered on sunrise and sunset."
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.Automation_FadeLength}" Description="{x:Static res:Strings.Automation_CenteredOnSunriseAndSunset}"
                                Visibility="{Binding UsesFade, Converter={StaticResource VisibleWhenTrue}}">
           <ComboBox MinWidth="160" ItemsSource="{Binding Transitions}" DisplayMemberPath="Name" SelectedItem="{Binding Transition, Mode=TwoWay}"
-                    AutomationProperties.Name="Fade length" />
+                    AutomationProperties.Name="{x:Static res:Strings.Automation_FadeLength}" />
         </controls:SettingsCard>
       </StackPanel>
     </controls:SettingsExpander>
@@ -461,12 +462,12 @@
               ToolTip="{Binding AddRuleHint}" ToolTipService.ShowOnDisabled="True">
         <StackPanel Orientation="Horizontal">
           <TextBlock Style="{StaticResource IconText}" FontSize="12" Text="&#xE710;" />
-          <TextBlock Margin="8,0,0,0" Text="Add rule" />
+          <TextBlock Margin="8,0,0,0" Text="{x:Static res:Strings.Automation_AddRule}" />
         </StackPanel>
       </Button>
       <StackPanel VerticalAlignment="Bottom">
-        <TextBlock Style="{StaticResource BodyStrongText}" Text="Rules" />
-        <TextBlock Style="{StaticResource CaptionText}" Text="Higher rules win when two apply at the same time." />
+        <TextBlock Style="{StaticResource BodyStrongText}" Text="{x:Static res:Strings.Automation_Rules}" />
+        <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Automation_HigherRulesWinWhenTwoApply}" />
       </StackPanel>
     </DockPanel>
 
@@ -487,15 +488,15 @@
                 </StackPanel>
               </Border>
               <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding IsEnabled, Mode=TwoWay}" AutomationProperties.Name="{Binding Title}" />
-              <Button Margin="8,0,0,0" Style="{StaticResource IconButton}" Content="&#xE712;" Click="OnMoreButtonClick" AutomationProperties.Name="More">
+              <Button Margin="8,0,0,0" Style="{StaticResource IconButton}" Content="&#xE712;" Click="OnMoreButtonClick" AutomationProperties.Name="{x:Static res:Strings.Automation_More}">
                 <Button.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="Edit" Command="{Binding EditCommand}" />
-                    <MenuItem Header="Duplicate" Command="{Binding DuplicateCommand}" />
-                    <MenuItem Header="Move up" Command="{Binding MoveUpCommand}" />
-                    <MenuItem Header="Move down" Command="{Binding MoveDownCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_Edit}" Command="{Binding EditCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_Duplicate}" Command="{Binding DuplicateCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_MoveUp}" Command="{Binding MoveUpCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_MoveDown}" Command="{Binding MoveDownCommand}" />
                     <Separator />
-                    <MenuItem Header="Delete" Command="{Binding DeleteCommand}" />
+                    <MenuItem Header="{x:Static res:Strings.Automation_Delete}" Command="{Binding DeleteCommand}" />
                   </ContextMenu>
                 </Button.ContextMenu>
               </Button>

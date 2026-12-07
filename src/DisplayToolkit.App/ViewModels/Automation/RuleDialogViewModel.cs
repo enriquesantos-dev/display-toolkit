@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DisplayToolkit.App.Services;
@@ -30,7 +29,7 @@ public sealed partial class DayChip(DayOfWeek day, string label) : ObservableObj
 
     public string Label { get; } = label;
 
-    public string Name => CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(Day);
+    public string Name => Loc.DayNames.GetDayName(Day);
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; } = true;
@@ -65,17 +64,17 @@ internal sealed partial class RuleDialogViewModel : ObservableObject
 
         Triggers =
         [
-            new(TriggerKind.App, "An app is open", "Pick a running app or browse for one", ""),
-            new(TriggerKind.FullscreenGame, "A game is in full screen", "Any game, detected automatically", ""),
-            new(TriggerKind.Time, "At a time", "Daily or on chosen days", ""),
-            new(TriggerKind.Sun, "At sunrise or sunset", "Follows your location, with an offset", ""),
-            .. SystemSampler.HasBattery() ? [new TriggerChoice(TriggerKind.Power, "Power source changes", "Plugged in or on battery", "")] : Array.Empty<TriggerChoice>(),
-            new(TriggerKind.Hdr, "HDR turns on or off", "Windows HDR for this monitor", ""),
+            new(TriggerKind.App, Strings.Rule_AppIsOpen, Strings.Rule_AppIsOpenHint, ""),
+            new(TriggerKind.FullscreenGame, Strings.Rule_GameFullScreen, Strings.Rule_GameFullScreenHint, ""),
+            new(TriggerKind.Time, Strings.Rule_AtATime, Strings.Rule_AtATimeHint, ""),
+            new(TriggerKind.Sun, Strings.Rule_AtSunriseOrSunset, Strings.Rule_AtSunriseOrSunsetHint, ""),
+            .. SystemSampler.HasBattery() ? [new TriggerChoice(TriggerKind.Power, Strings.Rule_PowerChanges, Strings.Rule_PowerChangesHint, "")] : Array.Empty<TriggerChoice>(),
+            new(TriggerKind.Hdr, Strings.Rule_HdrChanges, Strings.Rule_HdrChangesHint, ""),
         ];
         Profiles = automation.Profiles;
         SelectedProfile = Profiles.FirstOrDefault(profile => profile.Id == rule?.ProfileId) ?? (Profiles.Count > 0 ? Profiles[0] : null);
         Days = [.. Enum.GetValues<DayOfWeek>().OrderBy(day => ((int)day + 6) % 7)
-            .Select(day => new DayChip(day, CultureInfo.CurrentCulture.DateTimeFormat.GetShortestDayName(day)))];
+            .Select(day => new DayChip(day, Loc.DayNames.GetShortestDayName(day)))];
         foreach (var day in Days)
         {
             day.PropertyChanged += (_, _) => OnDetailsChanged();
@@ -93,7 +92,7 @@ internal sealed partial class RuleDialogViewModel : ObservableObject
 
     public bool IsEditing { get; }
 
-    public string Title => IsEditing ? "Edit rule" : "Add a rule";
+    public string Title => IsEditing ? Strings.Rule_EditRule : Strings.Rule_AddARule;
 
     public IReadOnlyList<TriggerChoice> Triggers { get; }
 
@@ -175,14 +174,14 @@ internal sealed partial class RuleDialogViewModel : ObservableObject
             if (_location.Current is not { } location)
             {
                 return _location.IsWindowsLocationUnavailable
-                    ? "Windows didn't share your location. Turn on location for desktop apps, or enter it in Settings."
-                    : "Your location isn't known yet. Set it in Settings.";
+                    ? Strings.Rule_WindowsDidntShareLocation
+                    : Strings.Rule_LocationNotKnown;
             }
-            var source = _location.Source == LocationSource.Windows ? "From Windows location." : "From the location in Settings.";
+            var source = _location.Source == LocationSource.Windows ? Strings.Rule_FromWindowsLocation : Strings.Rule_FromSettingsLocation;
             var trigger = new SunTrigger(SunEvent, Offset.Minutes, Days: DayFlags.Every);
             return trigger.OccurrenceOn(DateOnly.FromDateTime(DateTime.Now), TimeZoneInfo.Local, location) is { } today
-                ? $"{source} Today this runs at {AutomationText.Time(today)}."
-                : $"{source} The sun doesn't {(SunEvent == SunEvent.Sunrise ? "rise" : "set")} here today.";
+                ? Loc.Format(Strings.Rule_TodayRunsAt, source, AutomationText.Time(today))
+                : Loc.Format(SunEvent == SunEvent.Sunrise ? Strings.Rule_SunDoesntRise : Strings.Rule_SunDoesntSet, source);
         }
     }
 
@@ -231,7 +230,7 @@ internal sealed partial class RuleDialogViewModel : ObservableObject
     [RelayCommand]
     private void Browse()
     {
-        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Apps (*.exe)|*.exe", Title = "Choose an app" };
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = Strings.Rule_AppsFilter, Title = Strings.Rule_ChooseAnApp };
         if (dialog.ShowDialog() == true)
         {
             var app = RunningApps.FromFile(dialog.FileName);
@@ -355,9 +354,9 @@ public sealed record OffsetChoice(int Minutes)
 {
     public string Name => Minutes switch
     {
-        0 => "Exactly",
-        < 0 => $"{Format(-Minutes)} before",
-        _ => $"{Format(Minutes)} after",
+        0 => Strings.Rule_OffsetExactly,
+        < 0 => Loc.Format(Strings.Rule_OffsetBefore, Format(-Minutes)),
+        _ => Loc.Format(Strings.Rule_OffsetAfter, Format(Minutes)),
     };
 
     private static string Format(int minutes) => minutes % 60 == 0 ? $"{minutes / 60} h" : minutes > 60 ? $"{minutes / 60} h {minutes % 60} min" : $"{minutes} min";

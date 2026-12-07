@@ -8,7 +8,7 @@ public sealed class PickerTileViewModel(
     string id, string glyph, FeatureState state, IReadOnlyList<FeatureOption> options, Action<PageViewModel> navigate, string? name = null)
     : FeatureTileViewModel(id, TileKind.Picker, glyph, state, name)
 {
-    public override string Label => ((EnumFeature)State.Feature).FindOption(State.Value)?.Name ?? Name;
+    public override string Label => ((EnumFeature)State.Feature).FindOption(State.Value)?.DisplayName ?? Name;
 
     public override bool IsOn => false;
 

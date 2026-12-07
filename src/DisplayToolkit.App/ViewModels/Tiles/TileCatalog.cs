@@ -31,50 +31,50 @@ public static class TileCatalog
 
     public static IReadOnlyList<TileDefinition> All { get; } =
     [
-        new("picture-mode", "Picture mode", "Picture", "List",
+        new("picture-mode", Strings.Tiles_PictureMode, Strings.Tiles_GroupPicture, Strings.Tiles_KindList,
             monitor => monitor[FeatureCatalog.PictureMode] is not null || monitor[FeatureCatalog.HdrMode] is not null,
             context => new PictureModeTileViewModel(context.Monitor, context.Navigate)),
-        new("hdr", "HDR", "Picture", "Toggle",
+        new("hdr", "HDR", Strings.Tiles_GroupPicture, Strings.Tiles_KindToggle,
             monitor => monitor.WindowsHdr?.IsSupported == true,
             context => new HdrTileViewModel(context.Monitor, context.Navigate)),
-        Picker("color-temperature", "", FeatureCatalog.ColorTemperature, "Picture"),
+        Picker("color-temperature", "", FeatureCatalog.ColorTemperature, Strings.Tiles_GroupPicture),
 
-        Levels("blue-light", "", FeatureCatalog.BlueLightFilter, "Gaming and comfort", defaultLevel: 2, "Blue light",
-            note: "Higher levels filter out more blue light."),
-        Levels("shadow-boost", "", FeatureCatalog.ShadowBoost, "Gaming and comfort", defaultLevel: 1),
-        Switch("vrr", "", FeatureCatalog.VariableRefreshRate, "Gaming and comfort", "Variable refresh"),
-        Switch("frame-rate-boost", "", FeatureCatalog.FrameRateBoost, "Gaming and comfort"),
+        Levels("blue-light", "", FeatureCatalog.BlueLightFilter, Strings.Tiles_GroupGaming, defaultLevel: 2, Strings.Tiles_BlueLight,
+            note: Strings.Tiles_BlueLightNote),
+        Levels("shadow-boost", "", FeatureCatalog.ShadowBoost, Strings.Tiles_GroupGaming, defaultLevel: 1),
+        Switch("vrr", "", FeatureCatalog.VariableRefreshRate, Strings.Tiles_GroupGaming, Strings.Tiles_VariableRefresh),
+        Switch("frame-rate-boost", "", FeatureCatalog.FrameRateBoost, Strings.Tiles_GroupGaming),
 
-        Styles("crosshair", "", FeatureCatalog.Crosshair, "GamePlus"),
-        Picker("fps-counter", "", FeatureCatalog.FpsCounter, "GamePlus"),
-        Picker("timer", "", FeatureCatalog.Timer, "GamePlus"),
-        Switch("display-alignment", "", FeatureCatalog.DisplayAlignment, "GamePlus", "Alignment"),
-        new("target-mode", "Target mode", "Focus", "Toggle", _ => true, context => new TargetModeTileViewModel(context.TargetMode)),
+        Styles("crosshair", "", FeatureCatalog.Crosshair, Strings.Tiles_GroupGamePlus),
+        Picker("fps-counter", "", FeatureCatalog.FpsCounter, Strings.Tiles_GroupGamePlus),
+        Picker("timer", "", FeatureCatalog.Timer, Strings.Tiles_GroupGamePlus),
+        Switch("display-alignment", "", FeatureCatalog.DisplayAlignment, Strings.Tiles_GroupGamePlus, Strings.Tiles_Alignment),
+        new("target-mode", Strings.Tiles_TargetMode, Strings.Tiles_GroupFocus, Strings.Tiles_KindToggle, _ => true, context => new TargetModeTileViewModel(context.TargetMode)),
 
-        Switch("oled-anti-flicker", "", FeatureCatalog.OledAntiFlicker, "OLED care", "Anti-flicker"),
-        Switch("uniform-brightness", "", FeatureCatalog.UniformBrightness, "OLED care"),
-        Styles("screen-move", "", FeatureCatalog.ScreenMove, "OLED care"),
+        Switch("oled-anti-flicker", "", FeatureCatalog.OledAntiFlicker, Strings.Tiles_GroupOledCare, Strings.Tiles_AntiFlicker),
+        Switch("uniform-brightness", "", FeatureCatalog.UniformBrightness, Strings.Tiles_GroupOledCare),
+        Styles("screen-move", "", FeatureCatalog.ScreenMove, Strings.Tiles_GroupOledCare),
 
-        Picker("aura", "\uEA80", FeatureCatalog.AuraEffect, "Lighting", "Aura"),
+        Picker("aura", "\uEA80", FeatureCatalog.AuraEffect, Strings.Tiles_GroupLighting, Strings.Tiles_Aura),
 
-        Picker("input-source", "", FeatureCatalog.InputSource, "Sound and input"),
-        Switch("mute", "", FeatureCatalog.Mute, "Sound and input"),
+        Picker("input-source", "", FeatureCatalog.InputSource, Strings.Tiles_GroupSoundInput),
+        Switch("mute", "", FeatureCatalog.Mute, Strings.Tiles_GroupSoundInput),
     ];
 
     public static TileDefinition? Find(string id) => All.FirstOrDefault(definition => definition.Id == id);
 
     private static TileDefinition Switch(string id, string glyph, Feature feature, string group, string? name = null) =>
-        new(id, name ?? feature.Name, group, "Toggle", monitor => monitor[feature] is not null,
+        new(id, name ?? feature.DisplayName, group, Strings.Tiles_KindToggle, monitor => monitor[feature] is not null,
             context => new SwitchTileViewModel(id, glyph, context.Monitor[feature]!, name));
 
     private static TileDefinition Picker(string id, string glyph, EnumFeature feature, string group, string? name = null) =>
-        new(id, name ?? feature.Name, group, "List", monitor => monitor[feature] is not null,
+        new(id, name ?? feature.DisplayName, group, Strings.Tiles_KindList, monitor => monitor[feature] is not null,
             context => new PickerTileViewModel(id, glyph, context.Monitor[feature]!, context.Monitor.OptionsOf(feature), context.Navigate, name));
 
     /// <summary>Off or a level from 1 to the monitor's maximum.</summary>
     private static TileDefinition Levels(
         string id, string glyph, RangeFeature feature, string group, uint defaultLevel, string? name = null, string? note = null) =>
-        new(id, name ?? feature.Name, group, "Levels", monitor => monitor[feature] is not null, context =>
+        new(id, name ?? feature.DisplayName, group, Strings.Tiles_KindLevels, monitor => monitor[feature] is not null, context =>
         {
             var state = context.Monitor[feature]!;
             return new SplitTileViewModel(id, glyph, state, defaultLevel, () => new LevelsPageViewModel(state, note), context.Navigate, name);
@@ -82,11 +82,11 @@ public static class TileCatalog
 
     /// <summary>Off or one of several named styles (option value 0 means off).</summary>
     private static TileDefinition Styles(string id, string glyph, EnumFeature feature, string group, string? name = null) =>
-        new(id, name ?? feature.Name, group, "Styles", monitor => monitor[feature] is not null, context =>
+        new(id, name ?? feature.DisplayName, group, Strings.Tiles_KindStyles, monitor => monitor[feature] is not null, context =>
         {
             var state = context.Monitor[feature]!;
             var options = context.Monitor.OptionsOf(feature);
             var firstOn = options.FirstOrDefault(option => option.Value != 0)?.Value ?? 1;
-            return new SplitTileViewModel(id, glyph, state, firstOn, () => new OptionsPageViewModel(name ?? feature.Name, state, options), context.Navigate, name);
+            return new SplitTileViewModel(id, glyph, state, firstOn, () => new OptionsPageViewModel(name ?? feature.DisplayName, state, options), context.Navigate, name);
         });
 }

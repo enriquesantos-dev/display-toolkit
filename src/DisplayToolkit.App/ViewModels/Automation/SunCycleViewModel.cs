@@ -42,17 +42,17 @@ internal sealed partial class SunCycleViewModel : ObservableObject
 
     public IReadOnlyList<TransitionChoice> Transitions { get; } =
     [
-        new(30, "30 minutes"),
-        new(60, "1 hour"),
-        new(90, "1.5 hours"),
-        new(120, "2 hours"),
-        new(180, "3 hours"),
+        new(30, Strings.SunCycle_30Minutes),
+        new(60, Strings.SunCycle_1Hour),
+        new(90, Strings.SunCycle_90Minutes),
+        new(120, Strings.SunCycle_2Hours),
+        new(180, Strings.SunCycle_3Hours),
     ];
 
     public IReadOnlyList<SunCycleModeChoice> Modes { get; } =
     [
-        new(SunCycleMode.SunriseAndSunset, "Around sunrise and sunset"),
-        new(SunCycleMode.SunHeight, "All day, with the sun's height"),
+        new(SunCycleMode.SunriseAndSunset, Strings.SunCycle_AroundSunriseSunset),
+        new(SunCycleMode.SunHeight, Strings.SunCycle_AllDay),
     ];
 
     [ObservableProperty]
@@ -104,12 +104,12 @@ internal sealed partial class SunCycleViewModel : ObservableObject
 
     public void UpdateStatus()
     {
-        Status = !IsEnabled ? "Brightness and warmth change gradually at sunrise and sunset."
-            : _location.Current is null ? "Waiting for your location. Set it in Settings."
-            : _automation.Monitor?.IsHdrActive == true ? "Paused while HDR is on: the monitor sets brightness and color itself."
-            : _automation.State.Reason == AutomationReason.Condition ? $"Paused while {_automation.ActiveProfile?.Name} applies."
-            : _automation.State.Reason == AutomationReason.Manual ? "Paused after your own choice, until the next rule event."
-            : _automation.State.Reason == AutomationReason.Paused ? "Paused with automation."
+        Status = !IsEnabled ? Strings.SunCycle_Off
+            : _location.Current is null ? Strings.SunCycle_WaitingForLocation
+            : _automation.Monitor?.IsHdrActive == true ? Strings.SunCycle_PausedHdr
+            : _automation.State.Reason == AutomationReason.Condition ? Loc.Format(Strings.SunCycle_PausedWhile, _automation.ActiveProfile?.Name)
+            : _automation.State.Reason == AutomationReason.Manual ? Strings.SunCycle_PausedManual
+            : _automation.State.Reason == AutomationReason.Paused ? Strings.SunCycle_PausedAutomation
             : _automation.SunTarget is { } target ? Now(target)
             : string.Empty;
     }
@@ -137,13 +137,13 @@ internal sealed partial class SunCycleViewModel : ObservableObject
         var parts = new List<string>();
         if (target.Brightness is { } brightness)
         {
-            parts.Add(string.Create(CultureInfo.CurrentCulture, $"brightness {brightness}"));
+            parts.Add(Loc.Format(Strings.SunCycle_NowBrightness, brightness));
         }
         if (target.Kelvin is { } kelvin)
         {
             parts.Add(string.Create(CultureInfo.CurrentCulture, $"{kelvin} K"));
         }
-        return parts.Count == 0 ? "Choose brightness, warmth or both." : $"Now: {string.Join(", ", parts)}.";
+        return parts.Count == 0 ? Strings.SunCycle_ChooseSomething : Loc.Format(Strings.SunCycle_Now, string.Join(", ", parts));
     }
 
     private static string Format(double value) => Math.Round(value).ToString(CultureInfo.CurrentCulture);

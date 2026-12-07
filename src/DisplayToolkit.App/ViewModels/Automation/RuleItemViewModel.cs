@@ -22,7 +22,7 @@ internal sealed partial class RuleItemViewModel : ObservableObject
         Description = AutomationText.Description(rule, location);
         Glyph = GlyphOf(rule.Trigger);
         var profile = automation.Automation.FindProfile(rule.ProfileId);
-        ProfileName = profile?.Name ?? "Deleted profile";
+        ProfileName = profile?.Name ?? Strings.RuleItem_DeletedProfile;
         ProfileGlyph = profile?.Glyph ?? "";
     }
 

@@ -12,7 +12,7 @@ public sealed class PictureModeTileViewModel : TileViewModel
     private readonly Action<PageViewModel> _navigate;
 
     public PictureModeTileViewModel(MonitorViewModel monitor, Action<PageViewModel> navigate)
-        : base("picture-mode", TileKind.Picker, "", "Picture mode")
+        : base("picture-mode", TileKind.Picker, "", Strings.Tiles_PictureMode)
     {
         _monitor = monitor;
         _navigate = navigate;
@@ -38,7 +38,7 @@ public sealed class PictureModeTileViewModel : TileViewModel
     private FeatureState? Active => _monitor.IsHdrActive && HdrMode is { } hdr ? hdr : PictureMode;
 
     public override string Label => Active is { } state && state.Feature is EnumFeature feature
-        ? feature.FindOption(state.Value)?.Name ?? (state == HdrMode ? "HDR" : Name)
+        ? feature.FindOption(state.Value)?.DisplayName ?? (state == HdrMode ? "HDR" : Name)
         : Name;
 
     public override bool IsOn => false;
@@ -57,7 +57,7 @@ public sealed class PictureModeTileViewModel : TileViewModel
         {
             _navigate(state == HdrMode
                 ? new HdrPageViewModel(_monitor)
-                : new OptionsPageViewModel("Picture mode", state, _monitor.OptionsOf(feature)));
+                : new OptionsPageViewModel(Strings.Tiles_PictureMode, state, _monitor.OptionsOf(feature)));
         }
     }
 }
