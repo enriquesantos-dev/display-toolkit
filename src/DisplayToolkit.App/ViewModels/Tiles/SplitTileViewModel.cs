@@ -18,10 +18,11 @@ public sealed class SplitTileViewModel : FeatureTileViewModel
     {
         _page = page;
         _navigate = navigate;
-        _lastOnValue = state.IsOn ? state.Value : defaultOnValue;
+        _lastOnValue = state.IsAvailable && state.IsOn ? state.Value : defaultOnValue;
         Observe(state, (_, e) =>
         {
-            if (e.PropertyName == nameof(FeatureState.Value) && state.Value != 0)
+            // Ignore the 0xFE a locked register reads, or turning the tile on later would send it.
+            if (e.PropertyName == nameof(FeatureState.Value) && state.IsAvailable && state.Value != 0)
             {
                 _lastOnValue = state.Value;
             }

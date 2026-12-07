@@ -146,13 +146,14 @@ public sealed partial class FeatureState : ObservableObject
     /// <summary>Applies a value reported by the session. Call on the UI thread.</summary>
     public void Apply(FeatureValue value)
     {
-        Value = value.Value;
+        // Status first, so whoever watches Value already knows whether it is a real value or a locked 0xFE.
+        Status = value.Status;
+        IsKnown = true;
         if (value.Maximum != 0)
         {
             Maximum = value.Maximum;
         }
-        Status = value.Status;
-        IsKnown = true;
+        Value = value.Value;
     }
 
     // A level that was greyed out (0 of 0) gets its segments once the monitor reports a maximum.

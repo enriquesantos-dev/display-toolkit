@@ -17,6 +17,7 @@ public sealed class QuickTile : Control
     public static readonly DependencyProperty IsOnProperty = Register(nameof(IsOn), false);
     public static readonly DependencyProperty IsPendingProperty = Register(nameof(IsPending), false);
     public static readonly DependencyProperty HasFailedProperty = Register(nameof(HasFailed), false);
+    public static readonly DependencyProperty IsLockedProperty = Register(nameof(IsLocked), false);
     public static readonly DependencyProperty CommandProperty = Register<ICommand?>(nameof(Command), null);
     public static readonly DependencyProperty SecondaryCommandProperty = Register<ICommand?>(nameof(SecondaryCommand), null);
     public static readonly DependencyProperty IsEditingProperty = Register(nameof(IsEditing), false);
@@ -63,6 +64,13 @@ public sealed class QuickTile : Control
     {
         get => (bool)GetValue(HasFailedProperty);
         set => SetValue(HasFailedProperty, value);
+    }
+
+    /// <summary>The monitor doesn't allow the setting in its current mode: greyed out, with a lock and a tooltip.</summary>
+    public bool IsLocked
+    {
+        get => (bool)GetValue(IsLockedProperty);
+        set => SetValue(IsLockedProperty, value);
     }
 
     /// <summary>The main area: toggle for toggle/split tiles, open the page for pickers.</summary>

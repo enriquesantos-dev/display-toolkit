@@ -254,7 +254,7 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <controls:QuickTile Kind="{Binding Kind}" Glyph="{Binding Glyph}" Label="{Binding Label}"
-                                    IsOn="{Binding IsOn}" IsPending="{Binding IsPending}" HasFailed="{Binding HasFailed}"
+                                    IsOn="{Binding IsOn}" IsPending="{Binding IsPending}" HasFailed="{Binding HasFailed}" IsLocked="{Binding IsLocked}"
                                     Command="{Binding MainCommand}" SecondaryCommand="{Binding SecondaryCommand}"
                                     IsEditing="{Binding IsEditing}" RemoveCommand="{Binding RemoveCommand}" />
               </DataTemplate>

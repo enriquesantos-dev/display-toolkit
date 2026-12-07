@@ -146,8 +146,8 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="controls:QuickTile">
-          <StackPanel>
-            <Grid Height="48">
+          <StackPanel x:Name="Root" Background="Transparent" ToolTipService.ShowOnDisabled="True">
+            <Grid x:Name="Body" Height="48">
               <Border x:Name="Plate" CornerRadius="4" BorderThickness="1"
                       Background="{DynamicResource ControlFillColorDefaultBrush}"
                       BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" />
@@ -220,9 +220,17 @@
                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource IconFont}" FontSize="12"
                            Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="&#xE7BA;" />
               </Border>
+
+              <Border x:Name="LockedBadge" Width="20" Height="20" Margin="0,-8,-8,0" HorizontalAlignment="Right" VerticalAlignment="Top"
+                      CornerRadius="10" BorderThickness="1" Visibility="Collapsed" IsHitTestVisible="False"
+                      Background="{DynamicResource ControlSolidFillColorDefaultBrush}"
+                      BorderBrush="{DynamicResource ControlStrokeColorSecondaryBrush}">
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource IconFont}" FontSize="10"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="&#xE72E;" />
+              </Border>
             </Grid>
 
-            <TextBlock Margin="0,6,0,0" HorizontalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"
+            <TextBlock x:Name="Caption" Margin="0,6,0,0" HorizontalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{TemplateBinding Label}" />
           </StackPanel>
 
@@ -255,8 +263,18 @@
             <Trigger Property="HasFailed" Value="True">
               <Setter TargetName="FailedBadge" Property="Visibility" Value="Visible" />
             </Trigger>
+            <!-- Like an unsupported settings card: greyed out, inert, and saying why on hover. -->
+            <Trigger Property="IsLocked" Value="True">
+              <Setter TargetName="Parts" Property="IsEnabled" Value="False" />
+              <Setter TargetName="Plate" Property="Opacity" Value="0.45" />
+              <Setter TargetName="Parts" Property="Opacity" Value="0.45" />
+              <Setter TargetName="Caption" Property="Opacity" Value="0.45" />
+              <Setter TargetName="LockedBadge" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Root" Property="ToolTip" Value="{x:Static res:Strings.Tiles_LockedInThisMode}" />
+            </Trigger>
             <Trigger Property="IsEditing" Value="True">
               <Setter TargetName="UnpinBadge" Property="Visibility" Value="Visible" />
+              <Setter TargetName="LockedBadge" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="FailedBadge" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="Parts" Property="IsHitTestVisible" Value="False" />
               <Setter Property="Cursor" Value="SizeAll" />
