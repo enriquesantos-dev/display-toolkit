@@ -1608,6 +1608,9 @@
   <data name="Tiles_BlueLightNote" xml:space="preserve">
     <value>Níveis mais altos filtram mais luz azul.</value>
   </data>
+  <data name="Tiles_LockedInThisMode" xml:space="preserve">
+    <value>O monitor não permite isso no modo atual.</value>
+  </data>
   <data name="Tiles_GroupFocus" xml:space="preserve">
     <value>Foco</value>
   </data>

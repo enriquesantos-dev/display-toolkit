@@ -17,13 +17,17 @@ public abstract class FeatureTileViewModel : TileViewModel
 
     public override string Label => Name;
 
-    public override bool IsOn => State.IsOn;
+    // A locked register reads 0xFE, which isn't a level: show the tile as off (it only shows in edit mode then).
+    public override bool IsOn => State.IsAvailable && State.IsOn;
 
     public override bool IsPending => State.IsPending;
 
     public override bool HasFailed => State.HasFailed;
 
-    public override bool IsVisible => State.IsAvailable;
+    // A locked feature stays in the grid, greyed out, so the tile doesn't vanish when the monitor changes mode.
+    public override bool IsVisible => State.IsKnown;
+
+    public override bool IsLocked => State.IsLocked;
 
     public override IEnumerable<Feature> Features => [State.Feature];
 }

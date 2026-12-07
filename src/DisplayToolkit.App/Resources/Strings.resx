@@ -1608,6 +1608,9 @@
   <data name="Tiles_BlueLightNote" xml:space="preserve">
     <value>Higher levels filter out more blue light.</value>
   </data>
+  <data name="Tiles_LockedInThisMode" xml:space="preserve">
+    <value>The monitor doesn't allow this in its current mode.</value>
+  </data>
   <data name="Tiles_GroupFocus" xml:space="preserve">
     <value>Focus</value>
   </data>

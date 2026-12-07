@@ -58,6 +58,9 @@ public abstract partial class TileViewModel : ObservableObject
     /// <summary>Hidden when the monitor can't use the feature in its current mode.</summary>
     public abstract bool IsVisible { get; }
 
+    /// <summary>Shown but greyed out: the monitor has the feature but doesn't allow it in its current mode.</summary>
+    public virtual bool IsLocked => false;
+
     /// <summary>In edit mode every tile shows, so it can be arranged even if it is hidden right now (for example in HDR).</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsShown))]
@@ -101,6 +104,7 @@ public abstract partial class TileViewModel : ObservableObject
         OnPropertyChanged(nameof(IsPending));
         OnPropertyChanged(nameof(HasFailed));
         OnPropertyChanged(nameof(IsVisible));
+        OnPropertyChanged(nameof(IsLocked));
         OnPropertyChanged(nameof(IsShown));
     }
 }
