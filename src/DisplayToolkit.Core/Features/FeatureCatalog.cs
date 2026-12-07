@@ -80,9 +80,8 @@ public static class FeatureCatalog
     public static readonly RangeFeature GreenGain = new("green-gain", "Green", Vcp.GreenGain);
     public static readonly RangeFeature BlueGain = new("blue-gain", "Blue", Vcp.BlueGain);
 
-    // ROG models put the gamma in the high byte (7800 = 2.2); the VG34VQL3A lists and reads it in the low byte
-    // (72(50 78 8C), reads 0x64). Each monitor is offered only the encoding it advertises.
-    public static readonly EnumFeature Gamma = new("gamma", "Gamma", Vcp.Gamma,
+    // Every choice in both encodings: see GammaFeature.
+    public static readonly GammaFeature Gamma = new("gamma", "Gamma", Vcp.Gamma,
     [
         new(0x5000, "1.8"),
         new(0x6400, "2.0"),

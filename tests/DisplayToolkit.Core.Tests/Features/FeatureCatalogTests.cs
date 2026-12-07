@@ -37,6 +37,15 @@ public sealed class FeatureCatalogTests
     }
 
     [Fact]
+    public void Gamma_without_listed_values_is_offered_once_in_the_rog_encoding()
+    {
+        // The XG27ACDMS lists 72 without values.
+        var xg27acdms = CapabilitiesParser.Parse("(prot(monitor)type(LCD)model(XG27ACDMS)vcp(10 12 72 87)mccs_ver(2.5))");
+
+        Assert.Equal([0x5000u, 0x6400, 0x7800, 0x8C00, 0xA000], FeatureCatalog.Gamma.SupportedOptions(xg27acdms).Select(option => option.Value));
+    }
+
+    [Fact]
     public void Pg32ucwm_keeps_color_gamut_and_hdr_presets()
     {
         Assert.True(FeatureCatalog.ColorGamut.IsSupportedBy(Pg32ucwm));
