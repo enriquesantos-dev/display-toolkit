@@ -9,7 +9,7 @@ public sealed class TargetModeTileViewModel : TileViewModel
     private readonly TargetMode _targetMode;
 
     public TargetModeTileViewModel(TargetMode targetMode)
-        : base("target-mode", TileKind.Toggle, "\uE7C4", "Target mode")
+        : base("target-mode", TileKind.Toggle, "\uE7C4", Strings.Tiles_TargetMode)
     {
         _targetMode = targetMode;
         Track(targetMode);

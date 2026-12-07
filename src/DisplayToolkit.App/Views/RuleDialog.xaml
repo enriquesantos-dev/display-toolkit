@@ -1,6 +1,7 @@
 <UserControl x:Class="DisplayToolkit.App.Views.RuleDialog"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:automation="clr-namespace:DisplayToolkit.App.ViewModels.Automation"
@@ -36,7 +37,7 @@
 
         <!-- ================================================ Step 1: what triggers the rule -->
         <StackPanel Visibility="{Binding IsChoosingTrigger, Converter={StaticResource VisibleWhenTrue}}">
-          <TextBlock Margin="0,4,0,16" Style="{StaticResource CaptionText}" Text="When should a profile switch on?" />
+          <TextBlock Margin="0,4,0,16" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Rule_WhenShouldAProfileSwitchOn}" />
           <ItemsControl x:Name="TriggerCards" Margin="0,0,-8,0" ItemsSource="{Binding Triggers}" Focusable="False">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
@@ -60,7 +61,7 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
           <TextBlock Margin="0,8,0,8" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                     Text="Want a key combination instead? Give the profile a shortcut." />
+                     Text="{x:Static res:Strings.Rule_WantAKeyCombinationInsteadGive}" />
         </StackPanel>
 
         <!-- ================================================ Step 2: details -->
@@ -70,11 +71,11 @@
           <!-- App -->
           <StackPanel Visibility="{Binding IsApp, Converter={StaticResource VisibleWhenTrue}}">
             <DockPanel Margin="0,0,0,8">
-              <Button DockPanel.Dock="Right" Padding="12,4" Content="Browse…" Command="{Binding BrowseCommand}" />
-              <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="App" />
+              <Button DockPanel.Dock="Right" Padding="12,4" Content="{x:Static res:Strings.Rule_Browse}" Command="{Binding BrowseCommand}" />
+              <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_App}" />
             </DockPanel>
             <ListBox Height="220" ItemsSource="{Binding Apps}" SelectedItem="{Binding SelectedApp, Mode=TwoWay}"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="App">
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{x:Static res:Strings.Rule_App}">
               <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type services:AppChoice}">
                   <StackPanel Orientation="Horizontal">
@@ -84,65 +85,65 @@
                 </DataTemplate>
               </ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock Margin="0,6,0,0" Style="{StaticResource CaptionText}" Text="Looking for running apps…"
+            <TextBlock Margin="0,6,0,0" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Rule_LookingForRunningApps}"
                        Visibility="{Binding IsLoadingApps, Converter={StaticResource VisibleWhenTrue}}" />
           </StackPanel>
 
           <!-- Full-screen game -->
           <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                      Visibility="{Binding IsFullscreenGame, Converter={StaticResource VisibleWhenTrue}}"
-                     Text="Applies while a game fills the screen, then switches back. Browsers, video players and slideshows don't count." />
+                     Text="{x:Static res:Strings.Rule_AppliesWhileAGameFillsThe}" />
 
           <!-- Time -->
           <DockPanel Visibility="{Binding IsTime, Converter={StaticResource VisibleWhenTrue}}">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
               <ComboBox Width="72" ItemsSource="{Binding Hours}" SelectedItem="{Binding Hour, Mode=TwoWay}" ItemStringFormat="00"
-                        AutomationProperties.Name="Hour" />
+                        AutomationProperties.Name="{x:Static res:Strings.Rule_Hour}" />
               <TextBlock Margin="6,0" VerticalAlignment="Center" Text=":" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
               <ComboBox Width="72" ItemsSource="{Binding Minutes}" SelectedItem="{Binding Minute, Mode=TwoWay}" ItemStringFormat="00"
-                        AutomationProperties.Name="Minute" />
+                        AutomationProperties.Name="{x:Static res:Strings.Rule_Minute}" />
             </StackPanel>
-            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Time" />
+            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_Time}" />
           </DockPanel>
 
           <!-- Sunrise or sunset -->
           <StackPanel Visibility="{Binding IsSun, Converter={StaticResource VisibleWhenTrue}}">
             <DockPanel>
               <UniformGrid DockPanel.Dock="Right" Width="240" Rows="1">
-                <Button Style="{StaticResource Segment}" Content="Sunrise" Tag="{Binding IsSunrise}"
+                <Button Style="{StaticResource Segment}" Content="{x:Static res:Strings.Rule_Sunrise}" Tag="{Binding IsSunrise}"
                         Command="{Binding SetSunEventCommand}" CommandParameter="{x:Static rules:SunEvent.Sunrise}" />
-                <Button Style="{StaticResource Segment}" Content="Sunset" Tag="{Binding IsSunset}"
+                <Button Style="{StaticResource Segment}" Content="{x:Static res:Strings.Rule_Sunset}" Tag="{Binding IsSunset}"
                         Command="{Binding SetSunEventCommand}" CommandParameter="{x:Static rules:SunEvent.Sunset}" />
               </UniformGrid>
-              <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="When" />
+              <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_When}" />
             </DockPanel>
             <DockPanel Margin="0,12,0,0">
               <ComboBox DockPanel.Dock="Right" Width="234" Margin="0,0,3,0" ItemsSource="{Binding Offsets}" DisplayMemberPath="Name"
-                        SelectedItem="{Binding Offset, Mode=TwoWay}" AutomationProperties.Name="Offset" />
-              <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Offset" />
+                        SelectedItem="{Binding Offset, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Rule_Offset}" />
+              <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_Offset}" />
             </DockPanel>
           </StackPanel>
 
           <!-- Power -->
           <DockPanel Visibility="{Binding IsPower, Converter={StaticResource VisibleWhenTrue}}">
             <UniformGrid DockPanel.Dock="Right" Width="240" Rows="1">
-              <Button Style="{StaticResource Segment}" Content="Plugged in" Tag="{Binding PluggedIn}"
+              <Button Style="{StaticResource Segment}" Content="{x:Static res:Strings.Rule_PluggedIn}" Tag="{Binding PluggedIn}"
                       Command="{Binding SetOnBatteryCommand}" CommandParameter="{StaticResource FalseValue}" />
-              <Button Style="{StaticResource Segment}" Content="On battery" Tag="{Binding OnBattery}"
+              <Button Style="{StaticResource Segment}" Content="{x:Static res:Strings.Rule_OnBattery}" Tag="{Binding OnBattery}"
                       Command="{Binding SetOnBatteryCommand}" CommandParameter="{StaticResource True}" />
             </UniformGrid>
-            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="When the PC is" />
+            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_WhenThePCIs}" />
           </DockPanel>
 
           <!-- HDR -->
           <DockPanel Visibility="{Binding IsHdr, Converter={StaticResource VisibleWhenTrue}}">
             <UniformGrid DockPanel.Dock="Right" Width="240" Rows="1">
-              <Button Style="{StaticResource Segment}" Content="On" Tag="{Binding HdrOn}"
+              <Button Style="{StaticResource Segment}" Content="{x:Static res:Strings.Rule_On}" Tag="{Binding HdrOn}"
                       Command="{Binding SetHdrOnCommand}" CommandParameter="{StaticResource True}" />
-              <Button Style="{StaticResource Segment}" Content="Off" Tag="{Binding HdrOff}"
+              <Button Style="{StaticResource Segment}" Content="{x:Static res:Strings.Rule_Off}" Tag="{Binding HdrOff}"
                       Command="{Binding SetHdrOnCommand}" CommandParameter="{StaticResource FalseValue}" />
             </UniformGrid>
-            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="While HDR is" />
+            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_WhileHDRIs}" />
           </DockPanel>
 
           <!-- Days, for schedule rules -->
@@ -160,14 +161,14 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Days" />
+            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_Days}" />
           </DockPanel>
 
           <!-- Profile -->
           <DockPanel Margin="0,16,0,0">
             <ComboBox DockPanel.Dock="Right" Width="234" Margin="0,0,3,0" ItemsSource="{Binding Profiles}" DisplayMemberPath="Name"
-                      SelectedItem="{Binding SelectedProfile, Mode=TwoWay}" AutomationProperties.Name="Use profile" />
-            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Use profile" />
+                      SelectedItem="{Binding SelectedProfile, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Rule_UseProfile}" />
+            <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.Rule_UseProfile}" />
           </DockPanel>
 
           <Border Margin="0,16,0,8" Style="{StaticResource InfoInfoBar}" Visibility="{Binding IsSun, Converter={StaticResource VisibleWhenTrue}}">
@@ -181,11 +182,11 @@
       <Border Margin="0,16,0,0" Padding="24" CornerRadius="0,0,8,8" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}">
         <Grid>
           <UniformGrid Columns="2" Visibility="{Binding IsChoosingTrigger, Converter={StaticResource VisibleWhenFalse}}">
-            <Button Margin="0,0,4,0" HorizontalAlignment="Stretch" Content="Save rule" Style="{DynamicResource AccentButtonStyle}"
+            <Button Margin="0,0,4,0" HorizontalAlignment="Stretch" Content="{x:Static res:Strings.Rule_SaveRule}" Style="{DynamicResource AccentButtonStyle}"
                     Command="{Binding SaveCommand}" IsDefault="True" />
-            <Button Margin="4,0,0,0" HorizontalAlignment="Stretch" Content="Back" Command="{Binding BackCommand}" />
+            <Button Margin="4,0,0,0" HorizontalAlignment="Stretch" Content="{x:Static res:Strings.Rule_Back}" Command="{Binding BackCommand}" />
           </UniformGrid>
-          <Button HorizontalAlignment="Right" MinWidth="120" Content="Cancel" Command="{Binding CancelCommand}"
+          <Button HorizontalAlignment="Right" MinWidth="120" Content="{x:Static res:Strings.Rule_Cancel}" Command="{Binding CancelCommand}"
                   Visibility="{Binding IsChoosingTrigger, Converter={StaticResource VisibleWhenTrue}}" />
         </Grid>
       </Border>

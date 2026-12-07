@@ -40,7 +40,7 @@ public sealed class HdrPageViewModel : PageViewModel
         Presets = HdrMode is { } hdrMode && _monitor.IsHdrActive && group != 0
             ? [.. _monitor.OptionsOf(FeatureCatalog.HdrMode)
                 .Where(option => HdrModeFeature.GroupOf(option.Value) == group)
-                .Select(option => new OptionItemViewModel(option.Name, option.Value, hdrMode.Write) { IsSelected = option.Value == hdrMode.Value })]
+                .Select(option => new OptionItemViewModel(option.DisplayName, option.Value, hdrMode.Write) { IsSelected = option.Value == hdrMode.Value })]
             : [];
 
         OnPropertyChanged(nameof(UseHdr));

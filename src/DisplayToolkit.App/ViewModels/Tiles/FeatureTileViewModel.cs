@@ -7,7 +7,7 @@ public abstract class FeatureTileViewModel : TileViewModel
 {
     /// <param name="name">Short tile label; defaults to the feature name.</param>
     protected FeatureTileViewModel(string id, TileKind kind, string glyph, FeatureState state, string? name = null)
-        : base(id, kind, glyph, name ?? state.Feature.Name)
+        : base(id, kind, glyph, name ?? state.Feature.DisplayName)
     {
         State = state;
         Track(state);

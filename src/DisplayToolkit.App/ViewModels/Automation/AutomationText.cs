@@ -24,15 +24,15 @@ internal static class AutomationText
         return state.Reason switch
         {
             AutomationReason.Paused => engine.PausedUntil is { } until
-                ? $"Automation paused until {Time(until)}"
-                : "Automation paused",
+                ? Loc.Format(Strings.AutomationText_PausedUntil, Time(until))
+                : Strings.AutomationText_Paused,
             AutomationReason.Manual when automation.Rules.Any(rule => rule.IsEnabled) =>
-                $"Manual: automation resumes {Resumes(engine)}",
+                Loc.Format(Strings.AutomationText_ManualResumes, Resumes(engine)),
             AutomationReason.Manual => string.Empty,
             AutomationReason.Schedule when state.Rule?.Trigger is SunTrigger sun =>
-                $"{profile} since {SunEventName(sun.Event)}, {Time(state.Since!.Value)}",
-            AutomationReason.Schedule => $"{profile} since {Time(state.Since!.Value)}",
-            AutomationReason.Condition => $"{profile} {While(state.Rule!.Trigger)}",
+                Loc.Format(Strings.AutomationText_ProfileSinceSunEvent, profile, SunEventName(sun.Event), Time(state.Since!.Value)),
+            AutomationReason.Schedule => Loc.Format(Strings.AutomationText_ProfileSinceTime, profile, Time(state.Since!.Value)),
+            AutomationReason.Condition => Loc.Format(Strings.AutomationText_ProfileWhile, profile, While(state.Rule!.Trigger)),
             _ => string.Empty,
         };
     }
@@ -40,13 +40,13 @@ internal static class AutomationText
     /// <summary>A rule as a sentence: "A game is running in full screen", "30 min before sunset", "Weekdays at 08:00".</summary>
     public static string Title(Trigger trigger) => trigger switch
     {
-        AppTrigger app => $"{app.DisplayName} is open",
-        FullscreenGameTrigger => "A game is running in full screen",
-        PowerTrigger { Source: PowerSource.Battery } => "When on battery",
-        PowerTrigger => "When plugged in",
-        HdrTrigger { IsOn: true } => "When HDR is on",
-        HdrTrigger => "When HDR is off",
-        TimeTrigger time => $"{DaysName(time.Days)} at {Time(time.Time)}",
+        AppTrigger app => Loc.Format(Strings.AutomationText_AppIsOpen, app.DisplayName),
+        FullscreenGameTrigger => Strings.AutomationText_GameInFullScreen,
+        PowerTrigger { Source: PowerSource.Battery } => Strings.AutomationText_WhenOnBattery,
+        PowerTrigger => Strings.AutomationText_WhenPluggedIn,
+        HdrTrigger { IsOn: true } => Strings.AutomationText_WhenHdrOn,
+        HdrTrigger => Strings.AutomationText_WhenHdrOff,
+        TimeTrigger time => Loc.Format(Strings.AutomationText_DaysAtTime, DaysName(time.Days), Time(time.Time)),
         SunTrigger sun => SunTitle(sun),
         _ => string.Empty,
     };
@@ -57,19 +57,19 @@ internal static class AutomationText
         ArgumentNullException.ThrowIfNull(rule);
         if (!rule.IsEnabled)
         {
-            return "Turned off";
+            return Strings.AutomationText_TurnedOff;
         }
 
         return rule.Trigger switch
         {
-            AppTrigger app => $"Ends when {app.DisplayName} closes",
-            FullscreenGameTrigger => "Ends when the game closes",
-            PowerTrigger { Source: PowerSource.Battery } => "Ends when plugged in",
-            PowerTrigger => "Ends when unplugged",
-            HdrTrigger { IsOn: true } => "Ends when HDR turns off",
-            HdrTrigger => "Ends when HDR turns on",
-            SunTrigger when location is null => "Needs your location. Set it in Settings.",
-            ScheduleTrigger schedule => NextOccurrence(schedule, location) is { } next ? Moment(next) : "Not in the next week",
+            AppTrigger app => Loc.Format(Strings.AutomationText_EndsWhenAppCloses, app.DisplayName),
+            FullscreenGameTrigger => Strings.AutomationText_EndsWhenGameCloses,
+            PowerTrigger { Source: PowerSource.Battery } => Strings.AutomationText_EndsWhenPluggedIn,
+            PowerTrigger => Strings.AutomationText_EndsWhenUnplugged,
+            HdrTrigger { IsOn: true } => Strings.AutomationText_EndsWhenHdrOff,
+            HdrTrigger => Strings.AutomationText_EndsWhenHdrOn,
+            SunTrigger when location is null => Strings.AutomationText_NeedsLocation,
+            ScheduleTrigger schedule => NextOccurrence(schedule, location) is { } next ? Moment(next) : Strings.AutomationText_NotInNextWeek,
             _ => string.Empty,
         };
     }
@@ -85,16 +85,16 @@ internal static class AutomationText
 
         return rules.FirstOrDefault(rule => rule.IsEnabled && rule.ProfileId == profile.Id)?.Trigger switch
         {
-            null => "No rule or shortcut",
-            AppTrigger app => $"While {app.DisplayName} is open",
-            FullscreenGameTrigger => "Full-screen games",
-            PowerTrigger { Source: PowerSource.Battery } => "On battery",
-            PowerTrigger => "Plugged in",
-            HdrTrigger { IsOn: true } => "HDR on",
-            HdrTrigger => "HDR off",
-            TimeTrigger time => $"{Time(time.Time)} rule",
-            SunTrigger { Event: SunEvent.Sunrise } => "Sunrise rule",
-            SunTrigger => "Sunset rule",
+            null => Strings.AutomationText_NoRuleOrShortcut,
+            AppTrigger app => Loc.Format(Strings.AutomationText_WhileAppIsOpen, app.DisplayName),
+            FullscreenGameTrigger => Strings.AutomationText_FullScreenGames,
+            PowerTrigger { Source: PowerSource.Battery } => Strings.AutomationText_OnBattery,
+            PowerTrigger => Strings.AutomationText_PluggedIn,
+            HdrTrigger { IsOn: true } => Strings.AutomationText_HdrOn,
+            HdrTrigger => Strings.AutomationText_HdrOff,
+            TimeTrigger time => Loc.Format(Strings.AutomationText_TimeRule, Time(time.Time)),
+            SunTrigger { Event: SunEvent.Sunrise } => Strings.AutomationText_SunriseRule,
+            SunTrigger => Strings.AutomationText_SunsetRule,
             _ => string.Empty,
         };
     }
@@ -154,22 +154,22 @@ internal static class AutomationText
         var local = moment.ToLocalTime();
         var days = (DateOnly.FromDateTime(local.DateTime).DayNumber - DateOnly.FromDateTime(DateTime.Now).DayNumber) switch
         {
-            0 => "Today",
-            1 => "Tomorrow",
-            _ => Culture.DateTimeFormat.GetDayName(local.DayOfWeek),
+            0 => Strings.AutomationText_Today,
+            1 => Strings.AutomationText_Tomorrow,
+            _ => Loc.Capitalize(Loc.DayNames.GetDayName(local.DayOfWeek)),
         };
-        return $"{days} at {Time(local)}";
+        return Loc.Format(Strings.AutomationText_DaysAtTime, days, Time(local));
     }
 
     public static string DaysName(Days days) => days switch
     {
-        Days.Every => "Every day",
-        Days.Weekdays => "Weekdays",
-        Days.Weekends => "Weekends",
+        Days.Every => Strings.AutomationText_EveryDay,
+        Days.Weekdays => Strings.AutomationText_Weekdays,
+        Days.Weekends => Strings.AutomationText_Weekends,
         _ => string.Join(", ", Enum.GetValues<DayOfWeek>()
             .OrderBy(day => ((int)day + 6) % 7) // Monday first
             .Where(day => days.Includes(day))
-            .Select(day => Culture.DateTimeFormat.GetAbbreviatedDayName(day))),
+            .Select(day => Loc.DayNames.GetAbbreviatedDayName(day))),
     };
 
     private static string SunTitle(SunTrigger sun)
@@ -177,9 +177,9 @@ internal static class AutomationText
         var name = SunEventName(sun.Event);
         var moment = sun.OffsetMinutes switch
         {
-            0 => $"At {name}",
-            < 0 => $"{Duration(-sun.OffsetMinutes)} before {name}",
-            _ => $"{Duration(sun.OffsetMinutes)} after {name}",
+            0 => Loc.Format(Strings.AutomationText_AtSunEvent, name),
+            < 0 => Loc.Format(Strings.AutomationText_BeforeSunEvent, Duration(-sun.OffsetMinutes), name),
+            _ => Loc.Format(Strings.AutomationText_AfterSunEvent, Duration(sun.OffsetMinutes), name),
         };
         return sun.Days == Days.Every ? moment : $"{moment}, {DaysName(sun.Days).ToLower(Culture)}";
     }
@@ -191,25 +191,26 @@ internal static class AutomationText
         _ => $"{minutes / 60} h {minutes % 60} min",
     };
 
-    private static string SunEventName(SunEvent sunEvent) => sunEvent == SunEvent.Sunrise ? "sunrise" : "sunset";
+    private static string SunEventName(SunEvent sunEvent) =>
+        sunEvent == SunEvent.Sunrise ? Strings.AutomationText_SunriseLower : Strings.AutomationText_SunsetLower;
 
     private static string While(Trigger trigger) => trigger switch
     {
-        AppTrigger app => $"while {app.DisplayName} runs",
-        FullscreenGameTrigger => "while a game runs",
-        PowerTrigger { Source: PowerSource.Battery } => "while on battery",
-        PowerTrigger => "while plugged in",
-        HdrTrigger { IsOn: true } => "while HDR is on",
-        HdrTrigger => "while HDR is off",
+        AppTrigger app => Loc.Format(Strings.AutomationText_WhileAppRuns, app.DisplayName),
+        FullscreenGameTrigger => Strings.AutomationText_WhileGameRuns,
+        PowerTrigger { Source: PowerSource.Battery } => Strings.AutomationText_WhileOnBattery,
+        PowerTrigger => Strings.AutomationText_WhilePluggedIn,
+        HdrTrigger { IsOn: true } => Strings.AutomationText_WhileHdrOn,
+        HdrTrigger => Strings.AutomationText_WhileHdrOff,
         _ => string.Empty,
     };
 
     /// <summary>"at sunrise", "at 07:00", or "when a rule applies" with only condition rules.</summary>
     private static string Resumes(AutomationEngine engine) => engine.NextScheduledEvent() switch
     {
-        { Rule.Trigger: SunTrigger { OffsetMinutes: 0 } sun } => $"at {SunEventName(sun.Event)}",
-        { } next => $"at {Time(next.At)}",
-        null => "when a rule changes",
+        { Rule.Trigger: SunTrigger { OffsetMinutes: 0 } sun } => Loc.Format(Strings.AutomationText_AtSunEventLower, SunEventName(sun.Event)),
+        { } next => Loc.Format(Strings.AutomationText_AtTime, Time(next.At)),
+        null => Strings.AutomationText_WhenARuleChanges,
     };
 
     private static DateTimeOffset? NextOccurrence(ScheduleTrigger trigger, GeoCoordinate? location)

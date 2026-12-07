@@ -173,9 +173,9 @@ public sealed partial class FeatureState : ObservableObject
     private List<OptionItemViewModel> CreateChoices()
     {
         IEnumerable<(string Name, uint Value)> choices = Options.Count > 0
-            ? Options.Select(option => (option.Name, option.Value))
+            ? Options.Select(option => (option.DisplayName, option.Value))
             : Maximum is > 0 and <= MaxSegmentedRange
-                ? Enumerable.Range(0, (int)Maximum + 1).Select(level => (level == 0 ? "Off" : level.ToString(CultureInfo.CurrentCulture), (uint)level))
+                ? Enumerable.Range(0, (int)Maximum + 1).Select(level => (level == 0 ? Strings.Common_Off : level.ToString(CultureInfo.CurrentCulture), (uint)level))
                 : [];
 
         return [.. choices.Select(choice => new OptionItemViewModel(choice.Name, choice.Value, Write) { IsSelected = choice.Value == Value })];

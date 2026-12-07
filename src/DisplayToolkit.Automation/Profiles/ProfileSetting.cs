@@ -18,4 +18,8 @@ public enum ApplyStage
 }
 
 /// <summary>One setting a profile can include: a monitor feature, or Windows HDR (<see cref="Feature"/> is null).</summary>
-public sealed record ProfileSetting(string Id, string Name, Feature? Feature, ApplyStage Stage, bool IsCommon);
+public sealed record ProfileSetting(string Id, string Name, Feature? Feature, ApplyStage Stage, bool IsCommon)
+{
+    /// <summary>The name in the UI language (<see cref="Name"/> is English).</summary>
+    public string DisplayName => Feature?.DisplayName ?? Name;
+}

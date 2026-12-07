@@ -53,7 +53,7 @@ public sealed partial class ProfileSettingRowViewModel : ObservableObject
 
     public ProfileSetting Setting { get; }
 
-    public string Name => Setting.Name;
+    public string Name => Setting.DisplayName;
 
     public SettingControl Control { get; }
 
@@ -100,7 +100,7 @@ public sealed partial class ProfileSettingRowViewModel : ObservableObject
     public IReadOnlyList<OptionItemViewModel> Levels => _levels ??=
     [
         .. Enumerable.Range(0, (int)Maximum + 1).Select(level => new OptionItemViewModel(
-            level == 0 ? "Off" : level.ToString(CultureInfo.CurrentCulture), (uint)level, selected => Value = selected)
+            level == 0 ? Strings.Common_Off : level.ToString(CultureInfo.CurrentCulture), (uint)level, selected => Value = selected)
         {
             IsSelected = level == Value,
         }),

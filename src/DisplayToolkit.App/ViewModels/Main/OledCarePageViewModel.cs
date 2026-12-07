@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -20,7 +19,7 @@ public sealed partial class OledCarePageViewModel : MainPageViewModel
     private DateTime _cleaningEndsAt;
 
     public OledCarePageViewModel(MonitorViewModel monitor, IMainWindowHost host)
-        : base("OLED care")
+        : base(Strings.Page_OledCare)
     {
         Monitor = monitor;
         _host = host;
@@ -72,15 +71,15 @@ public sealed partial class OledCarePageViewModel : MainPageViewModel
         .Any(feature => feature is not null);
 
     public string NoPanelCareText =>
-        $"{Monitor.Name} doesn't report OLED care settings (it's probably not an OLED monitor), so they're greyed out.";
+        Loc.Format(Strings.OledCare_NoPanelCare, Monitor.Name);
 
     [RelayCommand]
     private void OpenTargetMode() => _host.ShowSetting(SettingsSearch.TargetMode);
 
     /// <summary>The menu offers levels 1–5; 0 is what the monitor reports after an app tried to change it.</summary>
     public string SensitivityText => ProximitySensitivity?.Value is { } level and > 0
-        ? string.Create(CultureInfo.CurrentCulture, $"Level {level}")
-        : "Not set";
+        ? Loc.Format(Strings.OledCare_Level, level)
+        : Strings.OledCare_NotSet;
 
     /// <summary>Screen-off time and sensitivity only matter while the sensor is on.</summary>
     public bool IsProximityOn => ProximityDistance?.Value is not (null or 0);
@@ -113,10 +112,10 @@ public sealed partial class OledCarePageViewModel : MainPageViewModel
         }
 
         var confirmed = await _host.ConfirmAsync(new ConfirmationViewModel(
-            "Run pixel cleaning now?",
-            "The screen turns off for several minutes while the panel refreshes. Leave the monitor plugged in and don't turn it off.",
-            "Run pixel cleaning",
-            "Display Toolkit can't change any settings until cleaning finishes."));
+            Strings.OledCare_RunCleaningTitle,
+            Strings.OledCare_RunCleaningMessage,
+            Strings.OledCare_RunPixelCleaning,
+            Strings.OledCare_RunCleaningDetail));
         if (!confirmed)
         {
             return;
@@ -142,6 +141,6 @@ public sealed partial class OledCarePageViewModel : MainPageViewModel
 
         CleaningProgress = 1 - (remaining / CleaningDuration);
         var minutes = (int)Math.Ceiling(remaining.TotalMinutes);
-        CleaningRemaining = minutes <= 1 ? "Less than a minute left" : $"About {minutes} minutes left";
+        CleaningRemaining = minutes <= 1 ? Strings.OledCare_LessThanAMinute : Loc.Format(Strings.OledCare_AboutMinutesLeft, minutes);
     }
 }

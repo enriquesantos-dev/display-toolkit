@@ -183,7 +183,7 @@ public sealed class BrightnessBand : RangeBase
         protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Slider;
 
         protected override string GetHelpTextCore() => owner.HasFailed
-            ? "Didn't change. Couldn't change it on the monitor."
-            : owner.IsPending ? "Sending to monitor" : base.GetHelpTextCore();
+            ? Strings.Brightness_DidntChange
+            : owner.IsPending ? Strings.Brightness_Sending : base.GetHelpTextCore();
     }
 }

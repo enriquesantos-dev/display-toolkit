@@ -1,0 +1,1710 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AutomationText_AfterSunEvent" xml:space="preserve">
+    <value>{0} after {1}</value>
+  </data>
+  <data name="AutomationText_AppIsOpen" xml:space="preserve">
+    <value>{0} is open</value>
+  </data>
+  <data name="AutomationText_AtSunEvent" xml:space="preserve">
+    <value>At {0}</value>
+  </data>
+  <data name="AutomationText_AtSunEventLower" xml:space="preserve">
+    <value>at {0}</value>
+  </data>
+  <data name="AutomationText_AtTime" xml:space="preserve">
+    <value>at {0}</value>
+  </data>
+  <data name="AutomationText_BeforeSunEvent" xml:space="preserve">
+    <value>{0} before {1}</value>
+  </data>
+  <data name="AutomationText_DaysAtTime" xml:space="preserve">
+    <value>{0} at {1}</value>
+  </data>
+  <data name="AutomationText_EndsWhenAppCloses" xml:space="preserve">
+    <value>Ends when {0} closes</value>
+  </data>
+  <data name="AutomationText_EndsWhenGameCloses" xml:space="preserve">
+    <value>Ends when the game closes</value>
+  </data>
+  <data name="AutomationText_EndsWhenHdrOff" xml:space="preserve">
+    <value>Ends when HDR turns off</value>
+  </data>
+  <data name="AutomationText_EndsWhenHdrOn" xml:space="preserve">
+    <value>Ends when HDR turns on</value>
+  </data>
+  <data name="AutomationText_EndsWhenPluggedIn" xml:space="preserve">
+    <value>Ends when plugged in</value>
+  </data>
+  <data name="AutomationText_EndsWhenUnplugged" xml:space="preserve">
+    <value>Ends when unplugged</value>
+  </data>
+  <data name="AutomationText_EveryDay" xml:space="preserve">
+    <value>Every day</value>
+  </data>
+  <data name="AutomationText_FullScreenGames" xml:space="preserve">
+    <value>Full-screen games</value>
+  </data>
+  <data name="AutomationText_GameInFullScreen" xml:space="preserve">
+    <value>A game is running in full screen</value>
+  </data>
+  <data name="AutomationText_HdrOff" xml:space="preserve">
+    <value>HDR off</value>
+  </data>
+  <data name="AutomationText_HdrOn" xml:space="preserve">
+    <value>HDR on</value>
+  </data>
+  <data name="AutomationText_ManualResumes" xml:space="preserve">
+    <value>Manual: automation resumes {0}</value>
+  </data>
+  <data name="AutomationText_NeedsLocation" xml:space="preserve">
+    <value>Needs your location. Set it in Settings.</value>
+  </data>
+  <data name="AutomationText_NoRuleOrShortcut" xml:space="preserve">
+    <value>No rule or shortcut</value>
+  </data>
+  <data name="AutomationText_NotInNextWeek" xml:space="preserve">
+    <value>Not in the next week</value>
+  </data>
+  <data name="AutomationText_OnBattery" xml:space="preserve">
+    <value>On battery</value>
+  </data>
+  <data name="AutomationText_Paused" xml:space="preserve">
+    <value>Automation paused</value>
+  </data>
+  <data name="AutomationText_PausedUntil" xml:space="preserve">
+    <value>Automation paused until {0}</value>
+  </data>
+  <data name="AutomationText_PluggedIn" xml:space="preserve">
+    <value>Plugged in</value>
+  </data>
+  <data name="AutomationText_ProfileSinceSunEvent" xml:space="preserve">
+    <value>{0} since {1}, {2}</value>
+  </data>
+  <data name="AutomationText_ProfileSinceTime" xml:space="preserve">
+    <value>{0} since {1}</value>
+  </data>
+  <data name="AutomationText_ProfileWhile" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="AutomationText_SunriseLower" xml:space="preserve">
+    <value>sunrise</value>
+  </data>
+  <data name="AutomationText_SunriseRule" xml:space="preserve">
+    <value>Sunrise rule</value>
+  </data>
+  <data name="AutomationText_SunsetLower" xml:space="preserve">
+    <value>sunset</value>
+  </data>
+  <data name="AutomationText_SunsetRule" xml:space="preserve">
+    <value>Sunset rule</value>
+  </data>
+  <data name="AutomationText_TimeRule" xml:space="preserve">
+    <value>{0} rule</value>
+  </data>
+  <data name="AutomationText_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="AutomationText_Tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="AutomationText_TurnedOff" xml:space="preserve">
+    <value>Turned off</value>
+  </data>
+  <data name="AutomationText_Weekdays" xml:space="preserve">
+    <value>Weekdays</value>
+  </data>
+  <data name="AutomationText_Weekends" xml:space="preserve">
+    <value>Weekends</value>
+  </data>
+  <data name="AutomationText_WhenARuleChanges" xml:space="preserve">
+    <value>when a rule changes</value>
+  </data>
+  <data name="AutomationText_WhenHdrOff" xml:space="preserve">
+    <value>When HDR is off</value>
+  </data>
+  <data name="AutomationText_WhenHdrOn" xml:space="preserve">
+    <value>When HDR is on</value>
+  </data>
+  <data name="AutomationText_WhenOnBattery" xml:space="preserve">
+    <value>When on battery</value>
+  </data>
+  <data name="AutomationText_WhenPluggedIn" xml:space="preserve">
+    <value>When plugged in</value>
+  </data>
+  <data name="AutomationText_WhileAppIsOpen" xml:space="preserve">
+    <value>While {0} is open</value>
+  </data>
+  <data name="AutomationText_WhileAppRuns" xml:space="preserve">
+    <value>while {0} runs</value>
+  </data>
+  <data name="AutomationText_WhileGameRuns" xml:space="preserve">
+    <value>while a game runs</value>
+  </data>
+  <data name="AutomationText_WhileHdrOff" xml:space="preserve">
+    <value>while HDR is off</value>
+  </data>
+  <data name="AutomationText_WhileHdrOn" xml:space="preserve">
+    <value>while HDR is on</value>
+  </data>
+  <data name="AutomationText_WhileOnBattery" xml:space="preserve">
+    <value>while on battery</value>
+  </data>
+  <data name="AutomationText_WhilePluggedIn" xml:space="preserve">
+    <value>while plugged in</value>
+  </data>
+  <data name="Automation_AProfileRemembersTheSettingsYou" xml:space="preserve">
+    <value>A profile remembers the settings you choose, like brightness, picture mode and the blue light filter. Pick it in quick settings, give it a shortcut, or let a rule switch to it.</value>
+  </data>
+  <data name="Automation_ActiveCondition" xml:space="preserve">
+    <value>{0} is active: {1}</value>
+  </data>
+  <data name="Automation_ActiveSetBy" xml:space="preserve">
+    <value>{0} is active, set by the {1} at {2}</value>
+  </data>
+  <data name="Automation_AddRule" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="Automation_AddRuleToSwitch" xml:space="preserve">
+    <value>Add a rule to switch profiles automatically.</value>
+  </data>
+  <data name="Automation_AnotherAppUsesThisShortcut" xml:space="preserve">
+    <value>Another app uses this shortcut</value>
+  </data>
+  <data name="Automation_AppGamePowerAndHDRRules" xml:space="preserve">
+    <value>App, game, power and HDR rules interrupt the day while they apply, then the schedule takes over again.</value>
+  </data>
+  <data name="Automation_ApplyNow" xml:space="preserve">
+    <value>Apply now</value>
+  </data>
+  <data name="Automation_ApplyWhatTheRulesWantNow" xml:space="preserve">
+    <value>Apply what the rules want now, or the settings from before you picked a profile</value>
+  </data>
+  <data name="Automation_AtNight" xml:space="preserve">
+    <value>At night</value>
+  </data>
+  <data name="Automation_Automation" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="Automation_BackToAutomatic" xml:space="preserve">
+    <value>Back to automatic</value>
+  </data>
+  <data name="Automation_BrighterByDayDimmerAtNight" xml:space="preserve">
+    <value>Brighter by day, dimmer at night.</value>
+  </data>
+  <data name="Automation_Brightness" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Automation_BrightnessFollowsTheSun" xml:space="preserve">
+    <value>Brightness follows the sun</value>
+  </data>
+  <data name="Automation_CaptureCurrent" xml:space="preserve">
+    <value>Capture current</value>
+  </data>
+  <data name="Automation_CenteredOnSunriseAndSunset" xml:space="preserve">
+    <value>Centered on sunrise and sunset.</value>
+  </data>
+  <data name="Automation_ChangeIcon" xml:space="preserve">
+    <value>Change icon</value>
+  </data>
+  <data name="Automation_Changes" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="Automation_CoolerByDayWarmerAtNight" xml:space="preserve">
+    <value>Cooler by day, warmer at night. Uses the Custom color temperature and replaces its red, green and blue.</value>
+  </data>
+  <data name="Automation_DayBrightness" xml:space="preserve">
+    <value>Day brightness</value>
+  </data>
+  <data name="Automation_DayWarmth" xml:space="preserve">
+    <value>Day warmth</value>
+  </data>
+  <data name="Automation_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Automation_Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Automation_DuringTheDay" xml:space="preserve">
+    <value>During the day</value>
+  </data>
+  <data name="Automation_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Automation_FadeLength" xml:space="preserve">
+    <value>Fade length</value>
+  </data>
+  <data name="Automation_FollowTheSun" xml:space="preserve">
+    <value>Follow the sun</value>
+  </data>
+  <data name="Automation_For1Hour" xml:space="preserve">
+    <value>For 1 hour</value>
+  </data>
+  <data name="Automation_HigherRulesWinWhenTwoApply" xml:space="preserve">
+    <value>Higher rules win when two apply at the same time.</value>
+  </data>
+  <data name="Automation_InTheFlyoutsProfilesRowAnd" xml:space="preserve">
+    <value>In the flyout's profiles row and the tray menu.</value>
+  </data>
+  <data name="Automation_MakeProfileFirst" xml:space="preserve">
+    <value>Make a profile first: a rule switches to one.</value>
+  </data>
+  <data name="Automation_MakeProfileThenRule" xml:space="preserve">
+    <value>Make a profile, then add a rule to switch to it automatically.</value>
+  </data>
+  <data name="Automation_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Automation_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Automation_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Automation_MultiMonitor" xml:space="preserve">
+    <value>These profiles and rules belong to {0}. Every connected monitor has its own, and all of their rules run at the same time. Switch monitors at the top of the navigation pane to edit another one.</value>
+  </data>
+  <data name="Automation_NewProfile" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="Automation_NewProfileNumbered" xml:space="preserve">
+    <value>New profile {0}</value>
+  </data>
+  <data name="Automation_NightBrightness" xml:space="preserve">
+    <value>Night brightness</value>
+  </data>
+  <data name="Automation_NightWarmth" xml:space="preserve">
+    <value>Night warmth</value>
+  </data>
+  <data name="Automation_NoRuleApplies" xml:space="preserve">
+    <value>No rule applies right now.</value>
+  </data>
+  <data name="Automation_NoRulesYet" xml:space="preserve">
+    <value>No rules yet. Rules switch profiles at a time of day, at sunrise or sunset, or while an app or game runs.</value>
+  </data>
+  <data name="Automation_NoRulesYetNoProfiles" xml:space="preserve">
+    <value>No rules yet. Rules switch to a profile at a time of day, at sunrise or sunset, or while an app or game runs, so make a profile above first.</value>
+  </data>
+  <data name="Automation_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Automation_OnlyAroundSunriseAndSunsetOr" xml:space="preserve">
+    <value>Only around sunrise and sunset, or a little all day, brightest and coolest at midday.</value>
+  </data>
+  <data name="Automation_PauseAutomation" xml:space="preserve">
+    <value>Pause automation</value>
+  </data>
+  <data name="Automation_PausesAutomationOnEveryMonitor" xml:space="preserve">
+    <value>Pauses automation on every monitor</value>
+  </data>
+  <data name="Automation_ProfileName" xml:space="preserve">
+    <value>Profile name</value>
+  </data>
+  <data name="Automation_Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Automation_RemoveShortcut" xml:space="preserve">
+    <value>Remove shortcut</value>
+  </data>
+  <data name="Automation_Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Automation_Rules" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="Automation_ScheduleLower" xml:space="preserve">
+    <value>schedule</value>
+  </data>
+  <data name="Automation_SettingsInThisProfile" xml:space="preserve">
+    <value>Settings in this profile</value>
+  </data>
+  <data name="Automation_Shortcut" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="Automation_ShowInQuickSettings" xml:space="preserve">
+    <value>Show in quick settings</value>
+  </data>
+  <data name="Automation_StoreWhatTheMonitorUsesNow" xml:space="preserve">
+    <value>Store what the monitor uses now for the checked settings</value>
+  </data>
+  <data name="Automation_SunriseRuleLower" xml:space="preserve">
+    <value>sunrise rule</value>
+  </data>
+  <data name="Automation_SunsetRuleLower" xml:space="preserve">
+    <value>sunset rule</value>
+  </data>
+  <data name="Automation_SwitchSeveralSettingsAtOnce" xml:space="preserve">
+    <value>Switch several settings at once</value>
+  </data>
+  <data name="Automation_SwitchesToThisProfileFromAnywhere" xml:space="preserve">
+    <value>Switches to this profile from anywhere.</value>
+  </data>
+  <data name="Automation_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Automation_UncheckedSettingsStayAsTheyAre" xml:space="preserve">
+    <value>Unchecked settings stay as they are.</value>
+  </data>
+  <data name="Automation_UntilIResume" xml:space="preserve">
+    <value>Until I resume</value>
+  </data>
+  <data name="Automation_UntilTomorrow" xml:space="preserve">
+    <value>Until tomorrow</value>
+  </data>
+  <data name="Automation_Warmth" xml:space="preserve">
+    <value>Warmth</value>
+  </data>
+  <data name="Automation_WarmthFollowsTheSun" xml:space="preserve">
+    <value>Warmth follows the sun</value>
+  </data>
+  <data name="Brightness_DidntChange" xml:space="preserve">
+    <value>Didn't change. Couldn't change it on the monitor.</value>
+  </data>
+  <data name="Brightness_Sending" xml:space="preserve">
+    <value>Sending to monitor</value>
+  </data>
+  <data name="Common_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Controls_Brightness" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Controls_EscToCancelBackspaceToRemove" xml:space="preserve">
+    <value>Esc to cancel, Backspace to remove</value>
+  </data>
+  <data name="Controls_NotSupportedByThisMonitor" xml:space="preserve">
+    <value>Not supported by this monitor</value>
+  </data>
+  <data name="Controls_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Controls_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Controls_PressAShortcut" xml:space="preserve">
+    <value>Press a shortcut</value>
+  </data>
+  <data name="Controls_RemoveFromQuickSettings" xml:space="preserve">
+    <value>Remove from quick settings</value>
+  </data>
+  <data name="DayStrip_NoProfile" xml:space="preserve">
+    <value>No profile</value>
+  </data>
+  <data name="Display_AdaptiveSyncGSYNCCompatibleThe" xml:space="preserve">
+    <value>Adaptive-Sync / G-SYNC Compatible. The screen may blink while it switches.</value>
+  </data>
+  <data name="Display_AuraColor" xml:space="preserve">
+    <value>Aura color</value>
+  </data>
+  <data name="Display_AuraDescription" xml:space="preserve">
+    <value>The monitor's RGB lighting.</value>
+  </data>
+  <data name="Display_AuraLighting" xml:space="preserve">
+    <value>Aura lighting</value>
+  </data>
+  <data name="Display_AuraSyncDescription" xml:space="preserve">
+    <value>Aura Sync: ASUS's Aura software drives the light over USB. Without it, the light stays dark.</value>
+  </data>
+  <data name="Display_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Display_BlueLightFilter" xml:space="preserve">
+    <value>Blue light filter</value>
+  </data>
+  <data name="Display_BrightensDarkAreasWithoutWashingOut" xml:space="preserve">
+    <value>Brightens dark areas without washing out bright ones.</value>
+  </data>
+  <data name="Display_Brightness" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Display_Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Display_ColorGamut" xml:space="preserve">
+    <value>Color gamut</value>
+  </data>
+  <data name="Display_ColorTemperature" xml:space="preserve">
+    <value>Color temperature</value>
+  </data>
+  <data name="Display_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="Display_Contrast" xml:space="preserve">
+    <value>Contrast</value>
+  </data>
+  <data name="Display_DualModeLowerResolutionForA" xml:space="preserve">
+    <value>Dual mode: lower resolution for a higher refresh rate.</value>
+  </data>
+  <data name="Display_EachModeKeepsItsOwnBrightness" xml:space="preserve">
+    <value>Each mode keeps its own brightness and color settings.</value>
+  </data>
+  <data name="Display_FasterPixelResponseForLessMotion" xml:space="preserve">
+    <value>Faster pixel response for less motion blur. Too high a level shows bright trails.</value>
+  </data>
+  <data name="Display_FrameRateBoost" xml:space="preserve">
+    <value>Frame-rate boost</value>
+  </data>
+  <data name="Display_GamingAndComfort" xml:space="preserve">
+    <value>Gaming and comfort</value>
+  </data>
+  <data name="Display_Gamma" xml:space="preserve">
+    <value>Gamma</value>
+  </data>
+  <data name="Display_GamutTemperatureGammaSaturationAndSharpness" xml:space="preserve">
+    <value>Gamut, temperature, gamma, saturation and sharpness for the current picture mode</value>
+  </data>
+  <data name="Display_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Display_HDRMode" xml:space="preserve">
+    <value>HDR mode</value>
+  </data>
+  <data name="Display_HeadphoneOrSpeakerOutputOfThe" xml:space="preserve">
+    <value>Headphone or speaker output of the monitor.</value>
+  </data>
+  <data name="Display_HigherLevelsFilterOutMoreBlue" xml:space="preserve">
+    <value>Higher levels filter out more blue light.</value>
+  </data>
+  <data name="Display_InHDRTheMonitorSetsBrightness" xml:space="preserve">
+    <value>In HDR the monitor sets brightness itself.</value>
+  </data>
+  <data name="Display_Lighting" xml:space="preserve">
+    <value>Lighting</value>
+  </data>
+  <data name="Display_ModelFirmwareCapabilitiesAndDiagnostics" xml:space="preserve">
+    <value>Model, firmware, capabilities and diagnostics</value>
+  </data>
+  <data name="Display_MonitorInformation" xml:space="preserve">
+    <value>Monitor information</value>
+  </data>
+  <data name="Display_Mute" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="Display_Overdrive" xml:space="preserve">
+    <value>Overdrive</value>
+  </data>
+  <data name="Display_Picture" xml:space="preserve">
+    <value>Picture</value>
+  </data>
+  <data name="Display_PictureMode" xml:space="preserve">
+    <value>Picture mode</value>
+  </data>
+  <data name="Display_PictureModeAndColorSettingsAre" xml:space="preserve">
+    <value>Picture mode and color settings are managed by the monitor while HDR is on. They come back when you turn HDR off.</value>
+  </data>
+  <data name="Display_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Display_Related" xml:space="preserve">
+    <value>Related</value>
+  </data>
+  <data name="Display_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Display_ResetModeMessage" xml:space="preserve">
+    <value>Brightness, contrast, color temperature, gamma and the other settings of {0} go back to their factory values. Other modes stay as they are.</value>
+  </data>
+  <data name="Display_ResetModeTitle" xml:space="preserve">
+    <value>Reset {0}?</value>
+  </data>
+  <data name="Display_ResetModeTooltip" xml:space="preserve">
+    <value>Reset {0} to factory settings</value>
+  </data>
+  <data name="Display_ResetSunNote" xml:space="preserve">
+    <value>Follow the sun sets brightness and warmth again at its next change.</value>
+  </data>
+  <data name="Display_SRGBMatchesMostContentNativeShows" xml:space="preserve">
+    <value>sRGB matches most content; native shows the panel's full range.</value>
+  </data>
+  <data name="Display_Saturation" xml:space="preserve">
+    <value>Saturation</value>
+  </data>
+  <data name="Display_SaturationOfRedYellowGreenCyan" xml:space="preserve">
+    <value>Saturation of red, yellow, green, cyan, blue and magenta</value>
+  </data>
+  <data name="Display_ShadowBoost" xml:space="preserve">
+    <value>Shadow boost</value>
+  </data>
+  <data name="Display_SharpensThePictureWhenTheInput" xml:space="preserve">
+    <value>Sharpens the picture when the input is below the panel's resolution, for example with frame-rate boost.</value>
+  </data>
+  <data name="Display_Sharpness" xml:space="preserve">
+    <value>Sharpness</value>
+  </data>
+  <data name="Display_SharpnessVividPixel" xml:space="preserve">
+    <value>Sharpness (VividPixel)</value>
+  </data>
+  <data name="Display_SixAxisColor" xml:space="preserve">
+    <value>Six-axis color</value>
+  </data>
+  <data name="Display_Sound" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="Display_SwitchInput" xml:space="preserve">
+    <value>Switch input</value>
+  </data>
+  <data name="Display_ThisMode" xml:space="preserve">
+    <value>this mode</value>
+  </data>
+  <data name="Display_UpscalingSharpnessSmartPixel" xml:space="preserve">
+    <value>Upscaling sharpness (Smart Pixel)</value>
+  </data>
+  <data name="Display_UseHDR" xml:space="preserve">
+    <value>Use HDR</value>
+  </data>
+  <data name="Display_VariableRefreshRate" xml:space="preserve">
+    <value>Variable refresh rate</value>
+  </data>
+  <data name="Display_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Display_WindowsHDRForThisDisplayThe" xml:space="preserve">
+    <value>Windows HDR for this display. The monitor offers its own HDR modes while it's on.</value>
+  </data>
+  <data name="Flyout_ASUSDisplayWidgetCenterIsRunning" xml:space="preserve">
+    <value>ASUS DisplayWidget Center is running</value>
+  </data>
+  <data name="Flyout_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Flyout_AddFormat" xml:space="preserve">
+    <value>Add {0}</value>
+  </data>
+  <data name="Flyout_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Flyout_CantReachMonitor" xml:space="preserve">
+    <value>Can't reach the monitor</value>
+  </data>
+  <data name="Flyout_CantReachTheMonitor" xml:space="preserve">
+    <value>Can't reach the monitor</value>
+  </data>
+  <data name="Flyout_CloseIt" xml:space="preserve">
+    <value>Close it</value>
+  </data>
+  <data name="Flyout_CouldntChangeItOnTheMonitor" xml:space="preserve">
+    <value>Couldn't change it on the monitor.</value>
+  </data>
+  <data name="Flyout_DidntChange" xml:space="preserve">
+    <value>{0} didn't change</value>
+  </data>
+  <data name="Flyout_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Flyout_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Flyout_DontRemindMeAboutThisVersion" xml:space="preserve">
+    <value>Don't remind me about this version</value>
+  </data>
+  <data name="Flyout_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Flyout_EditQuickSettings" xml:space="preserve">
+    <value>Edit quick settings</value>
+  </data>
+  <data name="Flyout_EverythingThisMonitorSupportsIsAlready" xml:space="preserve">
+    <value>Everything this monitor supports is already in quick settings.</value>
+  </data>
+  <data name="Flyout_InHDRTheMonitorSetsBrightness" xml:space="preserve">
+    <value>In HDR the monitor sets brightness itself.</value>
+  </data>
+  <data name="Flyout_ItTalksToTheMonitorToo" xml:space="preserve">
+    <value>It talks to the monitor too, and the two can get in each other's way.</value>
+  </data>
+  <data name="Flyout_LevelFormat" xml:space="preserve">
+    <value>Level {0}</value>
+  </data>
+  <data name="Flyout_MakeSureItsOnAndAwake" xml:space="preserve">
+    <value>Make sure it's on and awake, and that DDC/CI is turned on in its on-screen menu.</value>
+  </data>
+  <data name="Flyout_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Flyout_MoreProfiles" xml:space="preserve">
+    <value>More profiles</value>
+  </data>
+  <data name="Flyout_NoMonitorFound" xml:space="preserve">
+    <value>No monitor found</value>
+  </data>
+  <data name="Flyout_OpenDisplayToolkit" xml:space="preserve">
+    <value>Open Display Toolkit</value>
+  </data>
+  <data name="Flyout_ProfileAppliedExcept" xml:space="preserve">
+    <value>{0} applied, except {1}.</value>
+  </data>
+  <data name="Flyout_Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Flyout_ReadingSettings" xml:space="preserve">
+    <value>Reading settings…</value>
+  </data>
+  <data name="Flyout_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Flyout_SwitchMonitor" xml:space="preserve">
+    <value>Switch monitor</value>
+  </data>
+  <data name="Flyout_SwitchingTheScreenMayGoDark" xml:space="preserve">
+    <value>Switching. The screen may go dark for a moment.</value>
+  </data>
+  <data name="Flyout_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Flyout_TurnOnHDRToChooseHow" xml:space="preserve">
+    <value>Turn on HDR to choose how the monitor shows HDR content.</value>
+  </data>
+  <data name="Flyout_UpdateReminder" xml:space="preserve">
+    <value>Display Toolkit {0} is available</value>
+  </data>
+  <data name="Flyout_UseHDR" xml:space="preserve">
+    <value>Use HDR</value>
+  </data>
+  <data name="GamePlus_AlignmentLinesForLiningUpSeveral" xml:space="preserve">
+    <value>Alignment lines for lining up several monitors.</value>
+  </data>
+  <data name="GamePlus_CountsDownOnScreenForExample" xml:space="preserve">
+    <value>Counts down on screen, for example a respawn timer.</value>
+  </data>
+  <data name="GamePlus_Crosshair" xml:space="preserve">
+    <value>Crosshair</value>
+  </data>
+  <data name="GamePlus_DisplayAlignment" xml:space="preserve">
+    <value>Display alignment</value>
+  </data>
+  <data name="GamePlus_FPSCounter" xml:space="preserve">
+    <value>FPS counter</value>
+  </data>
+  <data name="GamePlus_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="GamePlus_MoveLeft" xml:space="preserve">
+    <value>Move left</value>
+  </data>
+  <data name="GamePlus_MoveRight" xml:space="preserve">
+    <value>Move right</value>
+  </data>
+  <data name="GamePlus_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="GamePlus_MovesTheFPSCounterAndTimer" xml:space="preserve">
+    <value>Moves the FPS counter and timer. Hold an arrow to keep going.</value>
+  </data>
+  <data name="GamePlus_OverlaysDrawnByTheMonitorItself" xml:space="preserve">
+    <value>Overlays drawn by the monitor itself. They work with any input and never appear in screenshots or recordings.</value>
+  </data>
+  <data name="GamePlus_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="GamePlus_TheRefreshRateTheMonitorIs" xml:space="preserve">
+    <value>The refresh rate the monitor is receiving.</value>
+  </data>
+  <data name="GamePlus_Timer" xml:space="preserve">
+    <value>Timer</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Main_FindASetting" xml:space="preserve">
+    <value>Find a setting</value>
+  </data>
+  <data name="Main_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Main_NoMonitor" xml:space="preserve">
+    <value>No monitor</value>
+  </data>
+  <data name="Main_NoSettingsMatch" xml:space="preserve">
+    <value>No settings match.</value>
+  </data>
+  <data name="Main_SearchResults" xml:space="preserve">
+    <value>Search results</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Main_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Main_TurnTheMonitorOnOrCheck" xml:space="preserve">
+    <value>Turn the monitor on, or check that DDC/CI is on in its menu.</value>
+  </data>
+  <data name="MonitorInfo_ASUSVCPVersionAndMCCSVersion" xml:space="preserve">
+    <value>ASUS VCP version and MCCS version</value>
+  </data>
+  <data name="MonitorInfo_CapabilitiesString" xml:space="preserve">
+    <value>Capabilities string</value>
+  </data>
+  <data name="MonitorInfo_Connection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="MonitorInfo_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="MonitorInfo_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="MonitorInfo_CopyDiagnostics" xml:space="preserve">
+    <value>Copy diagnostics</value>
+  </data>
+  <data name="MonitorInfo_DevicePath" xml:space="preserve">
+    <value>Device path</value>
+  </data>
+  <data name="MonitorInfo_EverythingBelowAsTextForA" xml:space="preserve">
+    <value>Everything below as text, for a bug report.</value>
+  </data>
+  <data name="MonitorInfo_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="MonitorInfo_LockedInThisMode" xml:space="preserve">
+    <value> (locked in this mode)</value>
+  </data>
+  <data name="MonitorInfo_ModelId" xml:space="preserve">
+    <value>Model id</value>
+  </data>
+  <data name="MonitorInfo_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="MonitorInfo_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="MonitorInfo_NoHdrSignal" xml:space="preserve">
+    <value>No HDR signal</value>
+  </data>
+  <data name="MonitorInfo_NotSupportedFormat" xml:space="preserve">
+    <value>Not supported by this monitor: {0}</value>
+  </data>
+  <data name="MonitorInfo_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="MonitorInfo_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="MonitorInfo_Protocol" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+  <data name="MonitorInfo_Reading" xml:space="preserve">
+    <value>Reading…</value>
+  </data>
+  <data name="MonitorInfo_SettingsItReports" xml:space="preserve">
+    <value>Settings it reports</value>
+  </data>
+  <data name="MonitorInfo_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="MonitorInfo_ValueOfMaximum" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="OledCare_AboutMinutesLeft" xml:space="preserve">
+    <value>About {0} minutes left</value>
+  </data>
+  <data name="OledCare_AdjustsOverallBrightnessToProtectThe" xml:space="preserve">
+    <value>Adjusts overall brightness to protect the panel.</value>
+  </data>
+  <data name="OledCare_AlsoReducesWearByDimmingThe" xml:space="preserve">
+    <value>Also reduces wear by dimming the screens around the window you're using.</value>
+  </data>
+  <data name="OledCare_AntiFlicker" xml:space="preserve">
+    <value>Anti-flicker</value>
+  </data>
+  <data name="OledCare_BoundaryDetection" xml:space="preserve">
+    <value>Boundary detection</value>
+  </data>
+  <data name="OledCare_ChangeThisInTheMonitorsMenu" xml:space="preserve">
+    <value>Change this in the monitor's menu.</value>
+  </data>
+  <data name="OledCare_ConfirmTailoredInYourMonitorsMenu" xml:space="preserve">
+    <value>Confirm Tailored in your monitor's menu. It then measures how far away you sit, which takes a few seconds.</value>
+  </data>
+  <data name="OledCare_DetectionDistance" xml:space="preserve">
+    <value>Detection distance</value>
+  </data>
+  <data name="OledCare_DimsTheAreaAroundABright" xml:space="preserve">
+    <value>Dims the area around a bright spot.</value>
+  </data>
+  <data name="OledCare_DimsTheScreenWhenThePicture" xml:space="preserve">
+    <value>Dims the screen when the picture hasn't changed for a while.</value>
+  </data>
+  <data name="OledCare_GlobalDimming" xml:space="preserve">
+    <value>Global dimming</value>
+  </data>
+  <data name="OledCare_KeepsBrightnessSteadyAsThePicture" xml:space="preserve">
+    <value>Keeps brightness steady as the picture changes.</value>
+  </data>
+  <data name="OledCare_LessThanAMinute" xml:space="preserve">
+    <value>Less than a minute left</value>
+  </data>
+  <data name="OledCare_Level" xml:space="preserve">
+    <value>Level {0}</value>
+  </data>
+  <data name="OledCare_LogoDetection" xml:space="preserve">
+    <value>Logo detection</value>
+  </data>
+  <data name="OledCare_LowersTheBrightnessAroundTheTaskbar" xml:space="preserve">
+    <value>Lowers the brightness around the taskbar.</value>
+  </data>
+  <data name="OledCare_LowersTheBrightnessOfLogosThat" xml:space="preserve">
+    <value>Lowers the brightness of logos that stay in one place.</value>
+  </data>
+  <data name="OledCare_LowersTheBrightnessOfStaticWindow" xml:space="preserve">
+    <value>Lowers the brightness of static window edges.</value>
+  </data>
+  <data name="OledCare_NoPanelCare" xml:space="preserve">
+    <value>{0} doesn't report OLED care settings (it's probably not an OLED monitor), so they're greyed out.</value>
+  </data>
+  <data name="OledCare_NotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="OledCare_OuterDimming" xml:space="preserve">
+    <value>Outer dimming</value>
+  </data>
+  <data name="OledCare_PanelProtection" xml:space="preserve">
+    <value>Panel protection</value>
+  </data>
+  <data name="OledCare_PixelCleaning" xml:space="preserve">
+    <value>Pixel cleaning</value>
+  </data>
+  <data name="OledCare_ProximitySensor" xml:space="preserve">
+    <value>Proximity sensor</value>
+  </data>
+  <data name="OledCare_ReducesFlickerInDarkScenesSome" xml:space="preserve">
+    <value>Reduces flicker in dark scenes. Some monitors limit other settings while it's on.</value>
+  </data>
+  <data name="OledCare_RefreshesThePanelToReduceTemporary" xml:space="preserve">
+    <value>Refreshes the panel to reduce temporary image retention. The screen goes dark for several minutes.</value>
+  </data>
+  <data name="OledCare_Related" xml:space="preserve">
+    <value>Related</value>
+  </data>
+  <data name="OledCare_RemindMeAfter" xml:space="preserve">
+    <value>Remind me after</value>
+  </data>
+  <data name="OledCare_RunCleaningDetail" xml:space="preserve">
+    <value>Display Toolkit can't change any settings until cleaning finishes.</value>
+  </data>
+  <data name="OledCare_RunCleaningMessage" xml:space="preserve">
+    <value>The screen turns off for several minutes while the panel refreshes. Leave the monitor plugged in and don't turn it off.</value>
+  </data>
+  <data name="OledCare_RunCleaningTitle" xml:space="preserve">
+    <value>Run pixel cleaning now?</value>
+  </data>
+  <data name="OledCare_RunPixelCleaning" xml:space="preserve">
+    <value>Run pixel cleaning</value>
+  </data>
+  <data name="OledCare_ScreenDimming" xml:space="preserve">
+    <value>Screen dimming</value>
+  </data>
+  <data name="OledCare_ScreenMove" xml:space="preserve">
+    <value>Screen move</value>
+  </data>
+  <data name="OledCare_Sensitivity" xml:space="preserve">
+    <value>Sensitivity</value>
+  </data>
+  <data name="OledCare_ShiftsThePictureSlightlyOverTime" xml:space="preserve">
+    <value>Shifts the picture slightly over time to prevent image retention.</value>
+  </data>
+  <data name="OledCare_TargetMode" xml:space="preserve">
+    <value>Target mode</value>
+  </data>
+  <data name="OledCare_TaskbarDetection" xml:space="preserve">
+    <value>Taskbar detection</value>
+  </data>
+  <data name="OledCare_TheMonitorShowsAReminderAfter" xml:space="preserve">
+    <value>The monitor shows a reminder after this much use.</value>
+  </data>
+  <data name="OledCare_TurnOffAfter" xml:space="preserve">
+    <value>Turn off after</value>
+  </data>
+  <data name="OledCare_TurnTheScreenOffWhenI" xml:space="preserve">
+    <value>Turn the screen off when I leave</value>
+  </data>
+  <data name="OledCare_UniformBrightness" xml:space="preserve">
+    <value>Uniform brightness</value>
+  </data>
+  <data name="OledCare_UsesTheMonitorsSensorToNotice" xml:space="preserve">
+    <value>Uses the monitor's sensor to notice when nobody is in front of it.</value>
+  </data>
+  <data name="Page_Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Page_GamePlus" xml:space="preserve">
+    <value>GamePlus</value>
+  </data>
+  <data name="Page_MonitorInformation" xml:space="preserve">
+    <value>Monitor information</value>
+  </data>
+  <data name="Page_OledCare" xml:space="preserve">
+    <value>OLED care</value>
+  </data>
+  <data name="Page_ProfilesAutomation" xml:space="preserve">
+    <value>Profiles &amp; automation</value>
+  </data>
+  <data name="Page_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Page_SixAxis" xml:space="preserve">
+    <value>Six-axis color</value>
+  </data>
+  <data name="Pages_AddToQuickSettings" xml:space="preserve">
+    <value>Add to quick settings</value>
+  </data>
+  <data name="Pages_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Pages_Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="ProfileEditor_Copy" xml:space="preserve">
+    <value>{0} copy</value>
+  </data>
+  <data name="ProfileEditor_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ProfileEditor_DeleteNoRules" xml:space="preserve">
+    <value>The monitor keeps its current settings.</value>
+  </data>
+  <data name="ProfileEditor_DeleteOneRule" xml:space="preserve">
+    <value>The rule that uses it is deleted too. The monitor keeps its current settings.</value>
+  </data>
+  <data name="ProfileEditor_DeleteRules" xml:space="preserve">
+    <value>The {0} rules that use it are deleted too. The monitor keeps its current settings.</value>
+  </data>
+  <data name="ProfileEditor_DeleteTitle" xml:space="preserve">
+    <value>Delete {0}?</value>
+  </data>
+  <data name="ProfileEditor_ShowFewer" xml:space="preserve">
+    <value>Show fewer settings</value>
+  </data>
+  <data name="ProfileEditor_ShowMore" xml:space="preserve">
+    <value>Show {0} more settings</value>
+  </data>
+  <data name="RuleItem_DeletedProfile" xml:space="preserve">
+    <value>Deleted profile</value>
+  </data>
+  <data name="Rule_AddARule" xml:space="preserve">
+    <value>Add a rule</value>
+  </data>
+  <data name="Rule_App" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Rule_AppIsOpen" xml:space="preserve">
+    <value>An app is open</value>
+  </data>
+  <data name="Rule_AppIsOpenHint" xml:space="preserve">
+    <value>Pick a running app or browse for one</value>
+  </data>
+  <data name="Rule_AppliesWhileAGameFillsThe" xml:space="preserve">
+    <value>Applies while a game fills the screen, then switches back. Browsers, video players and slideshows don't count.</value>
+  </data>
+  <data name="Rule_AppsFilter" xml:space="preserve">
+    <value>Apps (*.exe)|*.exe</value>
+  </data>
+  <data name="Rule_AtATime" xml:space="preserve">
+    <value>At a time</value>
+  </data>
+  <data name="Rule_AtATimeHint" xml:space="preserve">
+    <value>Daily or on chosen days</value>
+  </data>
+  <data name="Rule_AtSunriseOrSunset" xml:space="preserve">
+    <value>At sunrise or sunset</value>
+  </data>
+  <data name="Rule_AtSunriseOrSunsetHint" xml:space="preserve">
+    <value>Follows your location, with an offset</value>
+  </data>
+  <data name="Rule_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Rule_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Rule_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Rule_ChooseAnApp" xml:space="preserve">
+    <value>Choose an app</value>
+  </data>
+  <data name="Rule_Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Rule_EditRule" xml:space="preserve">
+    <value>Edit rule</value>
+  </data>
+  <data name="Rule_FromSettingsLocation" xml:space="preserve">
+    <value>From the location in Settings.</value>
+  </data>
+  <data name="Rule_FromWindowsLocation" xml:space="preserve">
+    <value>From Windows location.</value>
+  </data>
+  <data name="Rule_GameFullScreen" xml:space="preserve">
+    <value>A game is in full screen</value>
+  </data>
+  <data name="Rule_GameFullScreenHint" xml:space="preserve">
+    <value>Any game, detected automatically</value>
+  </data>
+  <data name="Rule_HdrChanges" xml:space="preserve">
+    <value>HDR turns on or off</value>
+  </data>
+  <data name="Rule_HdrChangesHint" xml:space="preserve">
+    <value>Windows HDR for this monitor</value>
+  </data>
+  <data name="Rule_Hour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="Rule_LocationNotKnown" xml:space="preserve">
+    <value>Your location isn't known yet. Set it in Settings.</value>
+  </data>
+  <data name="Rule_LookingForRunningApps" xml:space="preserve">
+    <value>Looking for running apps…</value>
+  </data>
+  <data name="Rule_Minute" xml:space="preserve">
+    <value>Minute</value>
+  </data>
+  <data name="Rule_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Rule_Offset" xml:space="preserve">
+    <value>Offset</value>
+  </data>
+  <data name="Rule_OffsetAfter" xml:space="preserve">
+    <value>{0} after</value>
+  </data>
+  <data name="Rule_OffsetBefore" xml:space="preserve">
+    <value>{0} before</value>
+  </data>
+  <data name="Rule_OffsetExactly" xml:space="preserve">
+    <value>Exactly</value>
+  </data>
+  <data name="Rule_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Rule_OnBattery" xml:space="preserve">
+    <value>On battery</value>
+  </data>
+  <data name="Rule_PluggedIn" xml:space="preserve">
+    <value>Plugged in</value>
+  </data>
+  <data name="Rule_PowerChanges" xml:space="preserve">
+    <value>Power source changes</value>
+  </data>
+  <data name="Rule_PowerChangesHint" xml:space="preserve">
+    <value>Plugged in or on battery</value>
+  </data>
+  <data name="Rule_SaveRule" xml:space="preserve">
+    <value>Save rule</value>
+  </data>
+  <data name="Rule_SunDoesntRise" xml:space="preserve">
+    <value>{0} The sun doesn't rise here today.</value>
+  </data>
+  <data name="Rule_SunDoesntSet" xml:space="preserve">
+    <value>{0} The sun doesn't set here today.</value>
+  </data>
+  <data name="Rule_Sunrise" xml:space="preserve">
+    <value>Sunrise</value>
+  </data>
+  <data name="Rule_Sunset" xml:space="preserve">
+    <value>Sunset</value>
+  </data>
+  <data name="Rule_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Rule_TodayRunsAt" xml:space="preserve">
+    <value>{0} Today this runs at {1}.</value>
+  </data>
+  <data name="Rule_UseProfile" xml:space="preserve">
+    <value>Use profile</value>
+  </data>
+  <data name="Rule_WantAKeyCombinationInsteadGive" xml:space="preserve">
+    <value>Want a key combination instead? Give the profile a shortcut.</value>
+  </data>
+  <data name="Rule_When" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="Rule_WhenShouldAProfileSwitchOn" xml:space="preserve">
+    <value>When should a profile switch on?</value>
+  </data>
+  <data name="Rule_WhenThePCIs" xml:space="preserve">
+    <value>When the PC is</value>
+  </data>
+  <data name="Rule_WhileHDRIs" xml:space="preserve">
+    <value>While HDR is</value>
+  </data>
+  <data name="Rule_WindowsDidntShareLocation" xml:space="preserve">
+    <value>Windows didn't share your location. Turn on location for desktop apps, or enter it in Settings.</value>
+  </data>
+  <data name="Search_ResetPictureMode" xml:space="preserve">
+    <value>Reset picture mode</value>
+  </data>
+  <data name="Settings_ASUSROGAndGameVisualAreTrademarks" xml:space="preserve">
+    <value>ASUS, ROG and GameVisual are trademarks of ASUSTeK Computer Inc.</value>
+  </data>
+  <data name="Settings_AShortcutForEachOfThe" xml:space="preserve">
+    <value>A shortcut for each of the monitor's inputs.</value>
+  </data>
+  <data name="Settings_ASmallOverlayAboveTheTaskbar" xml:space="preserve">
+    <value>A small overlay above the taskbar confirms what a shortcut or the mouse wheel changed.</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_AnotherAppUsesThisShortcut" xml:space="preserve">
+    <value>Another app uses this shortcut</value>
+  </data>
+  <data name="Settings_AppTheme" xml:space="preserve">
+    <value>App theme</value>
+  </data>
+  <data name="Settings_AttachLog" xml:space="preserve">
+    <value>Attach display-toolkit.log to bug reports.</value>
+  </data>
+  <data name="Settings_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Settings_BackUpSettings" xml:space="preserve">
+    <value>Back up settings</value>
+  </data>
+  <data name="Settings_BrightnessStep" xml:space="preserve">
+    <value>Brightness step</value>
+  </data>
+  <data name="Settings_ChangesBrightnessWithTheMouseWheel" xml:space="preserve">
+    <value>Changes brightness with the mouse wheel.</value>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Settings_CheckForUpdatesAutomatically" xml:space="preserve">
+    <value>Check for updates automatically</value>
+  </data>
+  <data name="Settings_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="Settings_CheckOnceADay" xml:space="preserve">
+    <value>Check once a day</value>
+  </data>
+  <data name="Settings_Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Settings_CloseMenu" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
+  <data name="Settings_CouldntRead" xml:space="preserve">
+    <value>Couldn't read the file: {0}</value>
+  </data>
+  <data name="Settings_CouldntSave" xml:space="preserve">
+    <value>Couldn't save the file: {0}</value>
+  </data>
+  <data name="Settings_DimTheRestBy" xml:space="preserve">
+    <value>Dim the rest by</value>
+  </data>
+  <data name="Settings_DimsEveryScreenExceptTheWindow" xml:space="preserve">
+    <value>Dims every screen except the window you're using. Also in quick settings and the tray menu.</value>
+  </data>
+  <data name="Settings_DisplayToolkitWaitsInTheNotification" xml:space="preserve">
+    <value>Display Toolkit waits in the notification area.</value>
+  </data>
+  <data name="Settings_Down" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="Settings_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Settings_EnteredByYou" xml:space="preserve">
+    <value>entered by you.</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Settings_Export2" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="Settings_ExportFileName" xml:space="preserve">
+    <value>Display Toolkit settings.json</value>
+  </data>
+  <data name="Settings_ExportTitle" xml:space="preserve">
+    <value>Export settings</value>
+  </data>
+  <data name="Settings_ExportedTo" xml:space="preserve">
+    <value>Exported to {0}.</value>
+  </data>
+  <data name="Settings_FileFilter" xml:space="preserve">
+    <value>Display Toolkit settings (*.json)|*.json</value>
+  </data>
+  <data name="Settings_FindInputAutomatically" xml:space="preserve">
+    <value>Find input automatically</value>
+  </data>
+  <data name="Settings_Focus" xml:space="preserve">
+    <value>Focus</value>
+  </data>
+  <data name="Settings_FromWindowsLocation" xml:space="preserve">
+    <value>from Windows location.</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_HowFarTheBrightnessShortcutsAnd" xml:space="preserve">
+    <value>How far the brightness shortcuts and the mouse wheel over the tray icon change brightness.</value>
+  </data>
+  <data name="Settings_IgnoresTheMonitorsOwnButtonsDisplay" xml:space="preserve">
+    <value>Ignores the monitor's own buttons. Display Toolkit still works.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Settings_Import2" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="Settings_ImportTitle" xml:space="preserve">
+    <value>Import settings</value>
+  </data>
+  <data name="Settings_Imported" xml:space="preserve">
+    <value>Imported.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Restart Display Toolkit to change the language.</value>
+  </data>
+  <data name="Settings_Latitude" xml:space="preserve">
+    <value>Latitude</value>
+  </data>
+  <data name="Settings_LatitudeAndLongitudeInDegreesNorth" xml:space="preserve">
+    <value>Latitude and longitude in degrees. North and east are positive.</value>
+  </data>
+  <data name="Settings_Left" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Settings_Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Settings_LocationEast" xml:space="preserve">
+    <value>E</value>
+  </data>
+  <data name="Settings_LocationForSunriseAndSunset" xml:space="preserve">
+    <value>Location for sunrise and sunset</value>
+  </data>
+  <data name="Settings_LocationNorth" xml:space="preserve">
+    <value>N</value>
+  </data>
+  <data name="Settings_LocationNotKnown" xml:space="preserve">
+    <value>Not known yet.</value>
+  </data>
+  <data name="Settings_LocationSettingsInWindows" xml:space="preserve">
+    <value>Location settings in Windows</value>
+  </data>
+  <data name="Settings_LocationSouth" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="Settings_LocationWest" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="Settings_LockMenuButtons" xml:space="preserve">
+    <value>Lock menu buttons</value>
+  </data>
+  <data name="Settings_LockPowerButton" xml:space="preserve">
+    <value>Lock power button</value>
+  </data>
+  <data name="Settings_LogAndSettingsFolder" xml:space="preserve">
+    <value>Log and settings folder</value>
+  </data>
+  <data name="Settings_Longitude" xml:space="preserve">
+    <value>Longitude</value>
+  </data>
+  <data name="Settings_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Settings_MonitorMenu" xml:space="preserve">
+    <value>Monitor menu</value>
+  </data>
+  <data name="Settings_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Settings_NotAffiliatedWithASUS" xml:space="preserve">
+    <value>Not affiliated with ASUS</value>
+  </data>
+  <data name="Settings_NotAnExport" xml:space="preserve">
+    <value>That file isn't a Display Toolkit export.</value>
+  </data>
+  <data name="Settings_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Settings_OnlyAskedForWhenFollowThe" xml:space="preserve">
+    <value>Only asked for when Follow the sun or a sunrise or sunset rule needs it. Rounded to about a kilometer and kept on this PC.</value>
+  </data>
+  <data name="Settings_OpenMenu" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
+  <data name="Settings_OpenSourceUnderTheMITLicense" xml:space="preserve">
+    <value>Open source under the MIT license.</value>
+  </data>
+  <data name="Settings_OrEnterItYourself" xml:space="preserve">
+    <value>Or enter it yourself</value>
+  </data>
+  <data name="Settings_PortableDataFolder" xml:space="preserve">
+    <value>Portable: everything is in the data folder next to the app. Attach display-toolkit.log to bug reports.</value>
+  </data>
+  <data name="Settings_PowerLight" xml:space="preserve">
+    <value>Power light</value>
+  </data>
+  <data name="Settings_ProfilesRulesTheQuickSettingsLayout" xml:space="preserve">
+    <value>Profiles, rules, the quick settings layout and preferences, in one file. Handy for a new PC.</value>
+  </data>
+  <data name="Settings_RemoveShortcut" xml:space="preserve">
+    <value>Remove shortcut</value>
+  </data>
+  <data name="Settings_Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Settings_ReplaceDetail" xml:space="preserve">
+    <value>Export first if you might want the current ones back.</value>
+  </data>
+  <data name="Settings_ReplaceEverythingWithAFileYou" xml:space="preserve">
+    <value>Replace everything with a file you exported before.</value>
+  </data>
+  <data name="Settings_ReplaceMessage" xml:space="preserve">
+    <value>Profiles, rules, the quick settings layout and preferences are replaced with the ones in the file.</value>
+  </data>
+  <data name="Settings_ReplaceTitle" xml:space="preserve">
+    <value>Replace your settings?</value>
+  </data>
+  <data name="Settings_Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="Settings_Right" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Settings_SaveEverythingToAFile" xml:space="preserve">
+    <value>Save everything to a file.</value>
+  </data>
+  <data name="Settings_ScrollOverTheTrayIcon" xml:space="preserve">
+    <value>Scroll over the tray icon</value>
+  </data>
+  <data name="Settings_Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Settings_SettingsChangedInTheMonitorsMenu" xml:space="preserve">
+    <value>Settings changed in the monitor's menu show up here the next time you open this window.</value>
+  </data>
+  <data name="Settings_Shortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="Settings_ShowChangesFromShortcuts" xml:space="preserve">
+    <value>Show changes from shortcuts</value>
+  </data>
+  <data name="Settings_SourceCodeAndIssues" xml:space="preserve">
+    <value>Source code and issues</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="Settings_SwitchInput" xml:space="preserve">
+    <value>Switch input</value>
+  </data>
+  <data name="Settings_SwitchesToWhicheverInputHasA" xml:space="preserve">
+    <value>Switches to whichever input has a signal.</value>
+  </data>
+  <data name="Settings_TargetMode" xml:space="preserve">
+    <value>Target mode</value>
+  </data>
+  <data name="Settings_TheLightOnTheMonitorsPower" xml:space="preserve">
+    <value>The light on the monitor's power button.</value>
+  </data>
+  <data name="Settings_ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_TurnOnLocationForDesktopApps" xml:space="preserve">
+    <value>Turn on location for desktop apps.</value>
+  </data>
+  <data name="Settings_Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="Settings_UpdatesOnceADay" xml:space="preserve">
+    <value>Display Toolkit looks for new versions on GitHub once a day.</value>
+  </data>
+  <data name="Settings_UseSystemSetting" xml:space="preserve">
+    <value>Use system setting</value>
+  </data>
+  <data name="Settings_UseTheMonitorsOwnOnScreen" xml:space="preserve">
+    <value>Use the monitor's own on-screen menu from here, without reaching for its buttons.</value>
+  </data>
+  <data name="Settings_UseThisLocation" xml:space="preserve">
+    <value>Use this location</value>
+  </data>
+  <data name="Settings_UseWindowsLocation" xml:space="preserve">
+    <value>Use Windows location</value>
+  </data>
+  <data name="Settings_VersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Settings_WindowsDidntShareLocation" xml:space="preserve">
+    <value>Windows didn't share a location. Turn on location for desktop apps in Windows Settings, or enter it below.</value>
+  </data>
+  <data name="Shortcut_Automatic" xml:space="preserve">
+    <value>Automatic: {0}</value>
+  </data>
+  <data name="Shortcut_Brightness" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Shortcut_BrightnessDown" xml:space="preserve">
+    <value>Brightness down</value>
+  </data>
+  <data name="Shortcut_BrightnessUp" xml:space="preserve">
+    <value>Brightness up</value>
+  </data>
+  <data name="Shortcut_HdrOff" xml:space="preserve">
+    <value>HDR off</value>
+  </data>
+  <data name="Shortcut_HdrOn" xml:space="preserve">
+    <value>HDR on</value>
+  </data>
+  <data name="Shortcut_LockedInHdr" xml:space="preserve">
+    <value>Locked in HDR</value>
+  </data>
+  <data name="Shortcut_NextPictureMode" xml:space="preserve">
+    <value>Next picture mode</value>
+  </data>
+  <data name="Shortcut_OpenQuickSettings" xml:space="preserve">
+    <value>Open quick settings</value>
+  </data>
+  <data name="Shortcut_PreviousSettings" xml:space="preserve">
+    <value>Previous settings</value>
+  </data>
+  <data name="Shortcut_SwitchTo" xml:space="preserve">
+    <value>Switch to {0}</value>
+  </data>
+  <data name="Shortcut_TargetMode" xml:space="preserve">
+    <value>Target mode</value>
+  </data>
+  <data name="Shortcut_TargetModeOff" xml:space="preserve">
+    <value>Target mode off</value>
+  </data>
+  <data name="Shortcut_TargetModeOn" xml:space="preserve">
+    <value>Target mode on</value>
+  </data>
+  <data name="Shortcut_ToggleHdr" xml:space="preserve">
+    <value>Turn HDR on or off</value>
+  </data>
+  <data name="SixAxis_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="SixAxis_Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="SixAxis_EachPictureModeKeepsItsOwn" xml:space="preserve">
+    <value>. Each picture mode keeps its own.</value>
+  </data>
+  <data name="SixAxis_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="SixAxis_Magenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="SixAxis_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="SixAxis_TheCurrentPictureMode" xml:space="preserve">
+    <value>the current picture mode</value>
+  </data>
+  <data name="SixAxis_TheseSettingsBelongTo" xml:space="preserve">
+    <value>These settings belong to</value>
+  </data>
+  <data name="SixAxis_Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Storage_DisplayToolkitCantCreateAFolder" xml:space="preserve">
+    <value>Display Toolkit can't create a folder here. Move it to a folder you can change, or keep the settings on this PC.</value>
+  </data>
+  <data name="Storage_InADataFolderBesideDisplayToolkit" xml:space="preserve">
+    <value>In a data folder beside DisplayToolkit.exe. They go wherever the app goes, such as an external drive.</value>
+  </data>
+  <data name="Storage_InYourWindowsUserProfileAppData" xml:space="preserve">
+    <value>In your Windows user profile (%AppData%\DisplayToolkit), like the installed app.</value>
+  </data>
+  <data name="Storage_NextToTheApp" xml:space="preserve">
+    <value>Next to the app</value>
+  </data>
+  <data name="Storage_OnThisPC" xml:space="preserve">
+    <value>On this PC</value>
+  </data>
+  <data name="Storage_ProfilesRulesTheQuickSettingsLayout" xml:space="preserve">
+    <value>Profiles, rules, the quick settings layout, preferences and the log.</value>
+  </data>
+  <data name="Storage_WhereShouldDisplayToolkitKeepIts" xml:space="preserve">
+    <value>Where should Display Toolkit keep its settings?</value>
+  </data>
+  <data name="SunCycle_1Hour" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="SunCycle_2Hours" xml:space="preserve">
+    <value>2 hours</value>
+  </data>
+  <data name="SunCycle_30Minutes" xml:space="preserve">
+    <value>30 minutes</value>
+  </data>
+  <data name="SunCycle_3Hours" xml:space="preserve">
+    <value>3 hours</value>
+  </data>
+  <data name="SunCycle_90Minutes" xml:space="preserve">
+    <value>1.5 hours</value>
+  </data>
+  <data name="SunCycle_AllDay" xml:space="preserve">
+    <value>All day, with the sun's height</value>
+  </data>
+  <data name="SunCycle_AroundSunriseSunset" xml:space="preserve">
+    <value>Around sunrise and sunset</value>
+  </data>
+  <data name="SunCycle_ChooseSomething" xml:space="preserve">
+    <value>Choose brightness, warmth or both.</value>
+  </data>
+  <data name="SunCycle_Now" xml:space="preserve">
+    <value>Now: {0}.</value>
+  </data>
+  <data name="SunCycle_NowBrightness" xml:space="preserve">
+    <value>brightness {0}</value>
+  </data>
+  <data name="SunCycle_Off" xml:space="preserve">
+    <value>Brightness and warmth change gradually at sunrise and sunset.</value>
+  </data>
+  <data name="SunCycle_PausedAutomation" xml:space="preserve">
+    <value>Paused with automation.</value>
+  </data>
+  <data name="SunCycle_PausedHdr" xml:space="preserve">
+    <value>Paused while HDR is on: the monitor sets brightness and color itself.</value>
+  </data>
+  <data name="SunCycle_PausedManual" xml:space="preserve">
+    <value>Paused after your own choice, until the next rule event.</value>
+  </data>
+  <data name="SunCycle_PausedWhile" xml:space="preserve">
+    <value>Paused while {0} applies.</value>
+  </data>
+  <data name="SunCycle_WaitingForLocation" xml:space="preserve">
+    <value>Waiting for your location. Set it in Settings.</value>
+  </data>
+  <data name="Tiles_Alignment" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="Tiles_AntiFlicker" xml:space="preserve">
+    <value>Anti-flicker</value>
+  </data>
+  <data name="Tiles_Aura" xml:space="preserve">
+    <value>Aura</value>
+  </data>
+  <data name="Tiles_BlueLight" xml:space="preserve">
+    <value>Blue light</value>
+  </data>
+  <data name="Tiles_BlueLightNote" xml:space="preserve">
+    <value>Higher levels filter out more blue light.</value>
+  </data>
+  <data name="Tiles_GroupFocus" xml:space="preserve">
+    <value>Focus</value>
+  </data>
+  <data name="Tiles_GroupGamePlus" xml:space="preserve">
+    <value>GamePlus</value>
+  </data>
+  <data name="Tiles_GroupGaming" xml:space="preserve">
+    <value>Gaming and comfort</value>
+  </data>
+  <data name="Tiles_GroupLighting" xml:space="preserve">
+    <value>Lighting</value>
+  </data>
+  <data name="Tiles_GroupOledCare" xml:space="preserve">
+    <value>OLED care</value>
+  </data>
+  <data name="Tiles_GroupPicture" xml:space="preserve">
+    <value>Picture</value>
+  </data>
+  <data name="Tiles_GroupSoundInput" xml:space="preserve">
+    <value>Sound and input</value>
+  </data>
+  <data name="Tiles_KindLevels" xml:space="preserve">
+    <value>Levels</value>
+  </data>
+  <data name="Tiles_KindList" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="Tiles_KindStyles" xml:space="preserve">
+    <value>Styles</value>
+  </data>
+  <data name="Tiles_KindToggle" xml:space="preserve">
+    <value>Toggle</value>
+  </data>
+  <data name="Tiles_PictureMode" xml:space="preserve">
+    <value>Picture mode</value>
+  </data>
+  <data name="Tiles_TargetMode" xml:space="preserve">
+    <value>Target mode</value>
+  </data>
+  <data name="Tiles_VariableRefresh" xml:space="preserve">
+    <value>Variable refresh</value>
+  </data>
+  <data name="Tray_BackToAutomatic" xml:space="preserve">
+    <value>Back to automatic</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Tray_ForOneHour" xml:space="preserve">
+    <value>For 1 hour</value>
+  </data>
+  <data name="Tray_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Tray_OpenDisplayToolkit" xml:space="preserve">
+    <value>Open Display Toolkit</value>
+  </data>
+  <data name="Tray_PauseAutomation" xml:space="preserve">
+    <value>Pause automation</value>
+  </data>
+  <data name="Tray_Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Tray_QuickSettings" xml:space="preserve">
+    <value>Quick settings</value>
+  </data>
+  <data name="Tray_ResumeAutomation" xml:space="preserve">
+    <value>Resume automation</value>
+  </data>
+  <data name="Tray_TargetMode" xml:space="preserve">
+    <value>Target mode</value>
+  </data>
+  <data name="Tray_UntilIResume" xml:space="preserve">
+    <value>Until I resume</value>
+  </data>
+  <data name="Tray_UntilTomorrow" xml:space="preserve">
+    <value>Until tomorrow</value>
+  </data>
+  <data name="Tray_UpdateAvailable" xml:space="preserve">
+    <value>Update available: {0}…</value>
+  </data>
+  <data name="Tray_UpdateAvailableMessage" xml:space="preserve">
+    <value>Click to see what's new and download it.</value>
+  </data>
+  <data name="Tray_UpdateAvailableTitle" xml:space="preserve">
+    <value>Display Toolkit {0} is available</value>
+  </data>
+  <data name="Update_NoPublicRelease" xml:space="preserve">
+    <value>Couldn't check for updates: GitHub has no public release to compare with.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>Couldn't check for updates. Are you offline?</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>You're up to date. Checked {0:t}.</value>
+  </data>
+  <data name="Update_VersionAvailable" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+</root>

@@ -1,6 +1,7 @@
 <UserControl x:Class="DisplayToolkit.App.Views.Pages.MonitorInfoPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:DisplayToolkit.App.Controls"
@@ -8,29 +9,29 @@
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance main:MonitorInfoPageViewModel}">
   <StackPanel>
-    <controls:SettingsCard Header="Copy diagnostics" HeaderIcon="&#xE8C8;" Description="Everything below as text, for a bug report.">
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_CopyDiagnostics}" HeaderIcon="&#xE8C8;" Description="{x:Static res:Strings.MonitorInfo_EverythingBelowAsTextForA}">
       <StackPanel Orientation="Horizontal">
-        <TextBlock Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="Copied"
+        <TextBlock Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.MonitorInfo_Copied}"
                    Visibility="{Binding Copied, Converter={StaticResource VisibleWhenTrue}}" />
-        <Button Padding="16,5" Content="Copy" Command="{Binding CopyDiagnosticsCommand}" />
+        <Button Padding="16,5" Content="{x:Static res:Strings.MonitorInfo_Copy}" Command="{Binding CopyDiagnosticsCommand}" />
       </StackPanel>
     </controls:SettingsCard>
 
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Monitor" />
-    <controls:SettingsCard Header="Name"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Monitor.Name}" /></controls:SettingsCard>
-    <controls:SettingsCard Header="Model id"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Model}" /></controls:SettingsCard>
-    <controls:SettingsCard Header="Connection"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Link}" /></controls:SettingsCard>
-    <controls:SettingsCard Header="Firmware"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Firmware}" /></controls:SettingsCard>
-    <controls:SettingsCard Header="Protocol" Description="ASUS VCP version and MCCS version">
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.MonitorInfo_Monitor}" />
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_Name}"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Monitor.Name}" /></controls:SettingsCard>
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_ModelId}"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Model}" /></controls:SettingsCard>
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_Connection}"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Link}" /></controls:SettingsCard>
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_Firmware}"><TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Firmware}" /></controls:SettingsCard>
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_Protocol}" Description="{x:Static res:Strings.MonitorInfo_ASUSVCPVersionAndMCCSVersion}">
       <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}">
         <Run Text="{Binding AsusVcpVersion, Mode=OneWay}" /> · MCCS <Run Text="{Binding MccsVersion, Mode=OneWay}" />
       </TextBlock>
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Device path">
+    <controls:SettingsCard Header="{x:Static res:Strings.MonitorInfo_DevicePath}">
       <TextBlock MaxWidth="460" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding DevicePath}" />
     </controls:SettingsCard>
 
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Settings it reports" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.MonitorInfo_SettingsItReports}" />
     <Border CornerRadius="4" BorderThickness="1" Padding="16,8"
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
       <ItemsControl ItemsSource="{Binding Features}" Focusable="False">
@@ -51,9 +52,9 @@
         </ItemsControl.ItemTemplate>
       </ItemsControl>
     </Border>
-    <TextBlock Margin="0,8,0,0" Style="{StaticResource CaptionText}" Text="{Binding UnsupportedFeatures, StringFormat=Not supported by this monitor: {0}}" />
+    <TextBlock Margin="0,8,0,0" Style="{StaticResource CaptionText}" Text="{Binding UnsupportedFeatureNames, StringFormat={x:Static res:Strings.MonitorInfo_NotSupportedFormat}}" />
 
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Capabilities string" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.MonitorInfo_CapabilitiesString}" />
     <Border CornerRadius="4" BorderThickness="1" Padding="16,12"
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
       <TextBox IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" FontFamily="Cascadia Mono, Consolas" FontSize="12"

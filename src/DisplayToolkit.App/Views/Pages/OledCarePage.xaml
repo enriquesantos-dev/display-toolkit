@@ -1,6 +1,7 @@
 <UserControl x:Class="DisplayToolkit.App.Views.Pages.OledCarePage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:DisplayToolkit.App.Controls"
@@ -17,14 +18,14 @@
 
     <!-- ======================================================== Pixel cleaning -->
     <!-- Not an OLED monitor (or no pixel cleaning): a greyed-out card in its place. -->
-    <controls:SettingsCard Header="Pixel cleaning" HeaderIcon="&#xF4A5;" IsSupported="False"
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_PixelCleaning}" HeaderIcon="&#xF4A5;" IsSupported="False"
                            Visibility="{Binding PixelCleaning, Converter={StaticResource VisibleWhenNull}}" />
     <Border Padding="20" CornerRadius="8" BorderThickness="1"
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             Visibility="{Binding PixelCleaning, Converter={StaticResource VisibleWhenNotNull}}">
       <StackPanel>
         <DockPanel>
-          <Button DockPanel.Dock="Right" VerticalAlignment="Center" Padding="16,6" Content="Run pixel cleaning"
+          <Button DockPanel.Dock="Right" VerticalAlignment="Center" Padding="16,6" Content="{x:Static res:Strings.OledCare_RunPixelCleaning}"
                   Command="{Binding RunPixelCleaningCommand}"
                   Visibility="{Binding IsCleaning, Converter={StaticResource VisibleWhenFalse}}" />
           <Border Width="48" Height="48" CornerRadius="8" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
@@ -32,9 +33,9 @@
                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xF4A5;" />
           </Border>
           <StackPanel Margin="16,0,16,0" VerticalAlignment="Center">
-            <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Pixel cleaning" />
+            <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.OledCare_PixelCleaning}" />
             <TextBlock Style="{StaticResource CaptionText}"
-                       Text="Refreshes the panel to reduce temporary image retention. The screen goes dark for several minutes." />
+                       Text="{x:Static res:Strings.OledCare_RefreshesThePanelToReduceTemporary}" />
           </StackPanel>
         </DockPanel>
 
@@ -44,76 +45,76 @@
         </StackPanel>
 
         <DockPanel Margin="64,16,0,0" Visibility="{Binding PixelCleaningReminder, Converter={StaticResource VisibleWhenNotNull}}">
-          <ComboBox DockPanel.Dock="Right" MinWidth="160" ItemsSource="{Binding PixelCleaningReminder.Options}" DisplayMemberPath="Name"
-                    SelectedItem="{Binding PixelCleaningReminder.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Remind me after" />
+          <ComboBox DockPanel.Dock="Right" MinWidth="160" ItemsSource="{Binding PixelCleaningReminder.Options}" DisplayMemberPath="DisplayName"
+                    SelectedItem="{Binding PixelCleaningReminder.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_RemindMeAfter}" />
           <StackPanel VerticalAlignment="Center">
-            <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="Remind me after" />
-            <TextBlock Style="{StaticResource CaptionText}" Text="The monitor shows a reminder after this much use." />
+            <TextBlock FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{x:Static res:Strings.OledCare_RemindMeAfter}" />
+            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.OledCare_TheMonitorShowsAReminderAfter}" />
           </StackPanel>
         </DockPanel>
       </StackPanel>
     </Border>
 
     <!-- ======================================================== Panel protection -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Panel protection" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.OledCare_PanelProtection}" />
 
-    <controls:SettingsCard Header="Screen dimming" Description="Dims the screen when the picture hasn't changed for a while."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_ScreenDimming}" Description="{x:Static res:Strings.OledCare_DimsTheScreenWhenThePicture}"
                            IsSupported="{Binding ScreenDimming, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ScreenDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="Screen dimming" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding ScreenDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_ScreenDimming}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Logo detection" Description="Lowers the brightness of logos that stay in one place."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_LogoDetection}" Description="{x:Static res:Strings.OledCare_LowersTheBrightnessOfLogosThat}"
                            IsSupported="{Binding LogoDetection, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding LogoDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Logo detection" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding LogoDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_LogoDetection}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Taskbar detection" Description="Lowers the brightness around the taskbar."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_TaskbarDetection}" Description="{x:Static res:Strings.OledCare_LowersTheBrightnessAroundTheTaskbar}"
                            IsSupported="{Binding TaskbarDetection, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding TaskbarDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Taskbar detection" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding TaskbarDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_TaskbarDetection}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Boundary detection" Description="Lowers the brightness of static window edges."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_BoundaryDetection}" Description="{x:Static res:Strings.OledCare_LowersTheBrightnessOfStaticWindow}"
                            IsSupported="{Binding BoundaryDetection, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding BoundaryDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="Boundary detection" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding BoundaryDetection.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_BoundaryDetection}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Outer dimming" Description="Dims the area around a bright spot."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_OuterDimming}" Description="{x:Static res:Strings.OledCare_DimsTheAreaAroundABright}"
                            IsSupported="{Binding OuterDimming, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding OuterDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="Outer dimming" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding OuterDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_OuterDimming}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Global dimming" Description="Adjusts overall brightness to protect the panel."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_GlobalDimming}" Description="{x:Static res:Strings.OledCare_AdjustsOverallBrightnessToProtectThe}"
                            IsSupported="{Binding GlobalDimming, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding GlobalDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="Global dimming" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding GlobalDimming.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_GlobalDimming}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Uniform brightness" Description="Keeps brightness steady as the picture changes."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_UniformBrightness}" Description="{x:Static res:Strings.OledCare_KeepsBrightnessSteadyAsThePicture}"
                            IsSupported="{Binding UniformBrightness, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding UniformBrightness.Toggled, Mode=TwoWay}" AutomationProperties.Name="Uniform brightness" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding UniformBrightness.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_UniformBrightness}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Anti-flicker" Description="Reduces flicker in dark scenes. Some monitors limit other settings while it's on."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_AntiFlicker}" Description="{x:Static res:Strings.OledCare_ReducesFlickerInDarkScenesSome}"
                            Visibility="{Binding AntiFlicker.IsAvailable, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Visible}"
                            IsSupported="{Binding AntiFlicker, Converter={StaticResource IsNotNull}}">
-      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding AntiFlicker.Toggled, Mode=TwoWay}" AutomationProperties.Name="Anti-flicker" />
+      <CheckBox Style="{StaticResource SettingsToggle}" IsChecked="{Binding AntiFlicker.Toggled, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_AntiFlicker}" />
     </controls:SettingsCard>
-    <controls:SettingsCard Header="Screen move" Description="Shifts the picture slightly over time to prevent image retention."
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_ScreenMove}" Description="{x:Static res:Strings.OledCare_ShiftsThePictureSlightlyOverTime}"
                            IsSupported="{Binding ScreenMove, Converter={StaticResource IsNotNull}}">
       <ItemsControl Width="320" Style="{StaticResource SegmentedChoices}" ItemsSource="{Binding ScreenMove.Choices}" />
     </controls:SettingsCard>
 
     <!-- ======================================================== Proximity sensor -->
-    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Proximity sensor" />
+    <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.OledCare_ProximitySensor}" />
 
-    <controls:SettingsCard Header="Turn the screen off when I leave" HeaderIcon="&#xE95A;" IsSupported="False"
+    <controls:SettingsCard Header="{x:Static res:Strings.OledCare_TurnTheScreenOffWhenI}" HeaderIcon="&#xE95A;" IsSupported="False"
                            Visibility="{Binding ProximityDistance, Converter={StaticResource VisibleWhenNull}}" />
 
-    <controls:SettingsExpander Header="Turn the screen off when I leave" HeaderIcon="&#xE95A;"
-                               Description="Uses the monitor's sensor to notice when nobody is in front of it."
+    <controls:SettingsExpander Header="{x:Static res:Strings.OledCare_TurnTheScreenOffWhenI}" HeaderIcon="&#xE95A;"
+                               Description="{x:Static res:Strings.OledCare_UsesTheMonitorsSensorToNotice}"
                                Visibility="{Binding ProximityDistance, Converter={StaticResource VisibleWhenNotNull}}">
       <controls:SettingsExpander.HeaderContent>
-        <ComboBox MinWidth="160" ItemsSource="{Binding ProximityDistance.Options}" DisplayMemberPath="Name"
-                  SelectedItem="{Binding ProximityDistance.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Detection distance" />
+        <ComboBox MinWidth="160" ItemsSource="{Binding ProximityDistance.Options}" DisplayMemberPath="DisplayName"
+                  SelectedItem="{Binding ProximityDistance.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_DetectionDistance}" />
       </controls:SettingsExpander.HeaderContent>
       <StackPanel IsEnabled="{Binding IsProximityOn}">
-        <controls:SettingsCard IsNested="True" Header="Turn off after" IsSupported="{Binding ProximityScreenOff, Converter={StaticResource IsNotNull}}">
-          <ComboBox MinWidth="160" ItemsSource="{Binding ProximityScreenOff.Options}" DisplayMemberPath="Name"
-                    SelectedItem="{Binding ProximityScreenOff.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="Turn off after" />
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.OledCare_TurnOffAfter}" IsSupported="{Binding ProximityScreenOff, Converter={StaticResource IsNotNull}}">
+          <ComboBox MinWidth="160" ItemsSource="{Binding ProximityScreenOff.Options}" DisplayMemberPath="DisplayName"
+                    SelectedItem="{Binding ProximityScreenOff.SelectedOption, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.OledCare_TurnOffAfter}" />
         </controls:SettingsCard>
-        <controls:SettingsCard IsNested="True" Header="Sensitivity" Description="Change this in the monitor's menu."
+        <controls:SettingsCard IsNested="True" Header="{x:Static res:Strings.OledCare_Sensitivity}" Description="{x:Static res:Strings.OledCare_ChangeThisInTheMonitorsMenu}"
                                IsSupported="{Binding ProximitySensitivity, Converter={StaticResource IsNotNull}}">
           <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SensitivityText}" />
         </controls:SettingsCard>
@@ -123,14 +124,14 @@
     <Border Margin="0,8,0,0" Style="{StaticResource InfoInfoBar}"
             Visibility="{Binding ProximityDistance.IsAwaitingConfirmation, Converter={StaticResource VisibleWhenTrue}, FallbackValue=Collapsed}">
       <TextBlock Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap"
-                 Text="Confirm Tailored in your monitor's menu. It then measures how far away you sit, which takes a few seconds." />
+                 Text="{x:Static res:Strings.OledCare_ConfirmTailoredInYourMonitorsMenu}" />
     </Border>
 
     <!-- ======================================================== Related -->
     <StackPanel Visibility="{Binding HasPanelCare, Converter={StaticResource VisibleWhenTrue}}">
-      <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="Related" />
-      <controls:SettingsCard Header="Target mode" HeaderIcon="&#xE7C4;"
-                             Description="Also reduces wear by dimming the screens around the window you're using."
+      <TextBlock Style="{StaticResource SettingsGroupHeader}" Text="{x:Static res:Strings.OledCare_Related}" />
+      <controls:SettingsCard Header="{x:Static res:Strings.OledCare_TargetMode}" HeaderIcon="&#xE7C4;"
+                             Description="{x:Static res:Strings.OledCare_AlsoReducesWearByDimmingThe}"
                              IsClickEnabled="True" Command="{Binding OpenTargetModeCommand}" />
     </StackPanel>
   </StackPanel>

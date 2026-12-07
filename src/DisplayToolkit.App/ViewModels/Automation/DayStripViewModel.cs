@@ -32,7 +32,7 @@ public sealed class DayStripViewModel
                 return new DaySegment(
                     Position(segment.Start),
                     Position(segment.End) - Position(segment.Start),
-                    profile?.Name ?? "No profile",
+                    profile?.Name ?? Strings.DayStrip_NoProfile,
                     profile?.Glyph ?? string.Empty,
                     profile is not null && profile.Id == engine.State.ProfileId);
             }),

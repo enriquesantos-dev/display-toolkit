@@ -9,17 +9,17 @@ public sealed record SixAxisColor(string Name, string Swatch, FeatureState Satur
 public sealed class SixAxisPageViewModel : MainPageViewModel
 {
     public SixAxisPageViewModel(MonitorViewModel monitor)
-        : base("Six-axis color")
+        : base(Strings.Page_SixAxis)
     {
         Monitor = monitor;
         (string Name, string Swatch, Feature Feature)[] colors =
         [
-            ("Red", "#E5484D", FeatureCatalog.SaturationRed),
-            ("Yellow", "#F5D90A", FeatureCatalog.SaturationYellow),
-            ("Green", "#46A758", FeatureCatalog.SaturationGreen),
-            ("Cyan", "#05A2C2", FeatureCatalog.SaturationCyan),
-            ("Blue", "#3E63DD", FeatureCatalog.SaturationBlue),
-            ("Magenta", "#D6409F", FeatureCatalog.SaturationMagenta),
+            (Strings.SixAxis_Red, "#E5484D", FeatureCatalog.SaturationRed),
+            (Strings.SixAxis_Yellow, "#F5D90A", FeatureCatalog.SaturationYellow),
+            (Strings.SixAxis_Green, "#46A758", FeatureCatalog.SaturationGreen),
+            (Strings.SixAxis_Cyan, "#05A2C2", FeatureCatalog.SaturationCyan),
+            (Strings.SixAxis_Blue, "#3E63DD", FeatureCatalog.SaturationBlue),
+            (Strings.SixAxis_Magenta, "#D6409F", FeatureCatalog.SaturationMagenta),
         ];
         Colors = [.. colors
             .Where(color => monitor[color.Feature] is not null)
@@ -31,7 +31,7 @@ public sealed class SixAxisPageViewModel : MainPageViewModel
     public IReadOnlyList<SixAxisColor> Colors { get; }
 
     /// <summary>The picture mode these settings belong to: each mode keeps its own.</summary>
-    public string ModeName => Monitor[FeatureCatalog.PictureMode]?.SelectedOption?.Name ?? "the current picture mode";
+    public string ModeName => Monitor[FeatureCatalog.PictureMode]?.SelectedOption?.DisplayName ?? Strings.SixAxis_TheCurrentPictureMode;
 
     public override Task OnShownAsync() => Monitor.RefreshAsync(Colors.Select(color => color.Saturation.Feature));
 }

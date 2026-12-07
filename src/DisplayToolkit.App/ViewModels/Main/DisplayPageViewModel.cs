@@ -22,7 +22,7 @@ public sealed partial class DisplayPageViewModel : MainPageViewModel
 
     /// <param name="isSunCycleOn">Whether Follow the sun is on, which sets brightness and warmth again after a reset.</param>
     public DisplayPageViewModel(MonitorViewModel monitor, IMainWindowHost host, Func<bool> isSunCycleOn)
-        : base("Display")
+        : base(Strings.Page_Display)
     {
         Monitor = monitor;
         _host = host;
@@ -60,12 +60,12 @@ public sealed partial class DisplayPageViewModel : MainPageViewModel
         }
 
         InputChoices = [.. monitor.OptionsOf(FeatureCatalog.InputSource)
-            .Select(option => new InputChoice(option.Name, new RelayCommand(() => InputSource?.Send(option.Value))))];
+            .Select(option => new InputChoice(option.DisplayName, new RelayCommand(() => InputSource?.Send(option.Value))))];
     }
 
     public MonitorViewModel Monitor { get; }
 
-    public string LinkText => Monitor.Link?.ToString() is { Length: > 0 } link ? link : "Connected";
+    public string LinkText => Monitor.Link?.ToString() is { Length: > 0 } link ? link : Strings.Display_Connected;
 
     // Picture
     public FeatureState? Brightness => Monitor[FeatureCatalog.Brightness];
@@ -120,18 +120,18 @@ public sealed partial class DisplayPageViewModel : MainPageViewModel
 
     /// <summary>Sharpness is a standard setting; on ASUS monitors it also gets ASUS's name for it.</summary>
     public string SharpnessTitle => Monitor.Session.Id.Model.StartsWith("AUS", StringComparison.OrdinalIgnoreCase)
-        ? "Sharpness (VividPixel)"
-        : "Sharpness";
+        ? Strings.Display_SharpnessVividPixel
+        : Strings.Display_Sharpness;
 
     public bool HasSixAxis => Monitor[FeatureCatalog.SaturationRed] is not null;
 
     /// <summary>The monitor can put the current picture mode back to factory settings.</summary>
     public bool CanResetMode => Monitor.Session.CanResetCurrentMode;
 
-    private string ModeName => PictureMode?.SelectedOption?.Name ?? "this mode";
+    private string ModeName => PictureMode?.SelectedOption?.DisplayName ?? Strings.Display_ThisMode;
 
     /// <summary>"Reset User to factory settings": the reset button's tooltip and accessible name.</summary>
-    public string ResetModeTooltip => $"Reset {ModeName} to factory settings";
+    public string ResetModeTooltip => Loc.Format(Strings.Display_ResetModeTooltip, ModeName);
 
     /// <summary>The reset is being sent and the monitor read again.</summary>
     [ObservableProperty]
@@ -160,8 +160,8 @@ public sealed partial class DisplayPageViewModel : MainPageViewModel
     public bool HasAuraColor => AuraColor is not null && AuraEffect?.Value is 4 or 5 or 6;
 
     public string AuraDescription => AuraEffect?.Value == 1
-        ? "Aura Sync: ASUS's Aura software drives the light over USB. Without it, the light stays dark."
-        : "The monitor's RGB lighting.";
+        ? Strings.Display_AuraSyncDescription
+        : Strings.Display_AuraDescription;
 
     /// <summary>The colors as swatches, in the monitor menu's order.</summary>
     public IReadOnlyList<AuraSwatch> AuraSwatches => AuraColor is { } color
@@ -197,10 +197,10 @@ public sealed partial class DisplayPageViewModel : MainPageViewModel
     private async Task ResetMode()
     {
         var confirmed = await _host.ConfirmAsync(new ConfirmationViewModel(
-            $"Reset {ModeName}?",
-            $"Brightness, contrast, color temperature, gamma and the other settings of {ModeName} go back to their factory values. Other modes stay as they are.",
-            "Reset",
-            _isSunCycleOn() ? "Follow the sun sets brightness and warmth again at its next change." : null));
+            Loc.Format(Strings.Display_ResetModeTitle, ModeName),
+            Loc.Format(Strings.Display_ResetModeMessage, ModeName),
+            Strings.Display_Reset,
+            _isSunCycleOn() ? Strings.Display_ResetSunNote : null));
         if (!confirmed)
         {
             return;

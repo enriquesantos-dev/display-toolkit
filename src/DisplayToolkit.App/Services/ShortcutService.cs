@@ -37,12 +37,12 @@ internal sealed class ShortcutService : IDisposable
 
     private static readonly ShortcutAction[] FixedActions =
     [
-        new(QuickSettings, "Open quick settings", ""),
-        new(BrightnessUp, "Brightness up", BrightnessGlyph),
-        new(BrightnessDown, "Brightness down", BrightnessGlyph),
-        new(NextPictureMode, "Next picture mode", ""),
-        new(ToggleHdr, "Turn HDR on or off", "HDR"),
-        new(ToggleTargetMode, "Target mode", ""),
+        new(QuickSettings, Strings.Shortcut_OpenQuickSettings, ""),
+        new(BrightnessUp, Strings.Shortcut_BrightnessUp, BrightnessGlyph),
+        new(BrightnessDown, Strings.Shortcut_BrightnessDown, BrightnessGlyph),
+        new(NextPictureMode, Strings.Shortcut_NextPictureMode, ""),
+        new(ToggleHdr, Strings.Shortcut_ToggleHdr, "HDR"),
+        new(ToggleTargetMode, Strings.Shortcut_TargetMode, ""),
     ];
 
     private readonly GlobalHotkeys _hotkeys;
@@ -108,7 +108,7 @@ internal sealed class ShortcutService : IDisposable
         }
         if (!brightness.IsAvailable)
         {
-            Used?.Invoke(this, new ShortcutFeedback(BrightnessGlyph, brightness.IsLocked ? "Locked in HDR" : "Brightness"));
+            Used?.Invoke(this, new ShortcutFeedback(BrightnessGlyph, brightness.IsLocked ? Strings.Shortcut_LockedInHdr : Strings.Shortcut_Brightness));
             return;
         }
 
@@ -134,7 +134,7 @@ internal sealed class ShortcutService : IDisposable
     private IEnumerable<ShortcutAction> InputActions() =>
         _context.Current is { } monitor && monitor[FeatureCatalog.InputSource] is not null
             ? monitor.OptionsOf(FeatureCatalog.InputSource).Select(option =>
-                new ShortcutAction(InputPrefix + option.Value.ToString(CultureInfo.InvariantCulture), $"Switch to {option.Name}", ""))
+                new ShortcutAction(InputPrefix + option.Value.ToString(CultureInfo.InvariantCulture), Loc.Format(Strings.Shortcut_SwitchTo, option.DisplayName), ""))
             : [];
 
     /// <summary>Registers what the settings ask for, if that changed since last time.</summary>
@@ -204,7 +204,7 @@ internal sealed class ShortcutService : IDisposable
                 break;
             case ToggleTargetMode:
                 _targetMode.Toggle();
-                Used?.Invoke(this, new ShortcutFeedback("", _targetMode.IsOn ? "Target mode on" : "Target mode off"));
+                Used?.Invoke(this, new ShortcutFeedback("", _targetMode.IsOn ? Strings.Shortcut_TargetModeOn : Strings.Shortcut_TargetModeOff));
                 break;
             default:
                 if (actionId.StartsWith(InputPrefix, StringComparison.Ordinal)
@@ -240,7 +240,7 @@ internal sealed class ShortcutService : IDisposable
         var index = options.Select(option => option.Value).ToList().IndexOf(state.Value);
         var next = options[(index + 1) % options.Count];
         state.Write(next.Value);
-        Used?.Invoke(this, new ShortcutFeedback("", next.Name));
+        Used?.Invoke(this, new ShortcutFeedback("", next.DisplayName));
     }
 
     private void SwitchHdr()
@@ -250,7 +250,7 @@ internal sealed class ShortcutService : IDisposable
             return;
         }
         var on = !monitor.IsHdrActive;
-        Used?.Invoke(this, new ShortcutFeedback("HDR", on ? "HDR on" : "HDR off"));
+        Used?.Invoke(this, new ShortcutFeedback("HDR", on ? Strings.Shortcut_HdrOn : Strings.Shortcut_HdrOff));
         _ = monitor.SetWindowsHdrAsync(on);
     }
 
@@ -265,7 +265,7 @@ internal sealed class ShortcutService : IDisposable
         {
             return;
         }
-        Used?.Invoke(this, new ShortcutFeedback("", option.Name));
+        Used?.Invoke(this, new ShortcutFeedback("", option.DisplayName));
 
         // Straight to the monitor: the input register isn't reliable while input auto-detection is on, so the value
         // it reports may already match and a state write would be skipped.

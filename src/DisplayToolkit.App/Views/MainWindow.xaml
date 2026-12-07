@@ -2,6 +2,7 @@
         x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:DisplayToolkit.App.Resources"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:controls="clr-namespace:DisplayToolkit.App.Controls"
@@ -104,7 +105,7 @@
       <DockPanel Margin="8,0,8,12">
         <ContentControl DockPanel.Dock="Bottom" Template="{StaticResource NavEntryTemplate}" Tag="{Binding IsSettingsSelected}"
                         Content="{Binding SettingsItem}" ContentTemplate="{StaticResource NavEntryContent}" Focusable="False"
-                        MouseLeftButtonUp="OnSettingsClick" Cursor="Hand" AutomationProperties.Name="Settings" />
+                        MouseLeftButtonUp="OnSettingsClick" Cursor="Hand" AutomationProperties.Name="{x:Static res:Strings.Main_Settings}" />
 
         <!-- Monitor card -->
         <StackPanel DockPanel.Dock="Top" Margin="8,4,8,16" Orientation="Horizontal"
@@ -120,21 +121,21 @@
         </StackPanel>
 
         <ComboBox DockPanel.Dock="Top" Margin="8,-6,8,16" HorizontalAlignment="Stretch" ItemsSource="{Binding Monitors}"
-                  DisplayMemberPath="Name" SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}" AutomationProperties.Name="Monitor"
+                  DisplayMemberPath="Name" SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}" AutomationProperties.Name="{x:Static res:Strings.Main_Monitor}"
                   Visibility="{Binding HasSeveralMonitors, Converter={StaticResource VisibleWhenTrue}}" />
 
         <StackPanel DockPanel.Dock="Top" Margin="8,4,8,16" Visibility="{Binding Monitor, Converter={StaticResource VisibleWhenNull}}">
-          <TextBlock Style="{StaticResource BodyStrongText}" Text="No monitor" />
-          <TextBlock Style="{StaticResource CaptionText}" Text="Turn the monitor on, or check that DDC/CI is on in its menu." />
-          <Button Margin="0,8,0,0" HorizontalAlignment="Left" Padding="12,4" Content="Try again" Command="{Binding RetryCommand}" />
+          <TextBlock Style="{StaticResource BodyStrongText}" Text="{x:Static res:Strings.Main_NoMonitor}" />
+          <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Main_TurnTheMonitorOnOrCheck}" />
+          <Button Margin="0,8,0,0" HorizontalAlignment="Left" Padding="12,4" Content="{x:Static res:Strings.Main_TryAgain}" Command="{Binding RetryCommand}" />
         </StackPanel>
 
         <!-- Find a setting -->
         <Grid DockPanel.Dock="Top" Margin="8,0,8,12">
           <TextBox x:Name="SearchBox" Padding="10,5,32,6" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                   AutomationProperties.Name="Find a setting" PreviewKeyDown="OnSearchKeyDown" GotKeyboardFocus="OnSearchFocusChanged" LostKeyboardFocus="OnSearchFocusChanged" />
+                   AutomationProperties.Name="{x:Static res:Strings.Main_FindASetting}" PreviewKeyDown="OnSearchKeyDown" GotKeyboardFocus="OnSearchFocusChanged" LostKeyboardFocus="OnSearchFocusChanged" />
           <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" FontSize="14"
-                     Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Find a setting"
+                     Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static res:Strings.Main_FindASetting}"
                      Visibility="{Binding Text, ElementName=SearchBox, Converter={StaticResource VisibleWhenNull}}" />
           <TextBlock Margin="0,0,12,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"
                      Style="{StaticResource IconText}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="&#xE721;" />
@@ -147,10 +148,10 @@
                 <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.2" />
               </Border.Effect>
               <Grid>
-                <TextBlock Margin="12,10" Style="{StaticResource CaptionText}" Text="No settings match."
+                <TextBlock Margin="12,10" Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Main_NoSettingsMatch}"
                            Visibility="{Binding HasNoSearchResults, Converter={StaticResource VisibleWhenTrue}}" />
                 <ListBox x:Name="SearchResultList" ItemsSource="{Binding SearchResults}" Background="Transparent" BorderThickness="0"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Search results"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{x:Static res:Strings.Main_SearchResults}"
                          PreviewKeyDown="OnSearchResultKeyDown" PreviewMouseLeftButtonUp="OnSearchResultClick" LostKeyboardFocus="OnSearchFocusChanged"
                          Visibility="{Binding HasSearchResults, Converter={StaticResource VisibleWhenTrue}}">
                   <ListBox.ItemTemplate>
@@ -232,7 +233,7 @@
             <UniformGrid Columns="2">
               <Button Margin="0,0,4,0" Content="{Binding Confirmation.PrimaryText}" Command="{Binding ConfirmPrimaryCommand}"
                       Style="{DynamicResource AccentButtonStyle}" HorizontalAlignment="Stretch" />
-              <Button x:Name="CancelButton" Margin="4,0,0,0" Content="Cancel" Command="{Binding ConfirmCancelCommand}" IsCancel="True"
+              <Button x:Name="CancelButton" Margin="4,0,0,0" Content="{x:Static res:Strings.Main_Cancel}" Command="{Binding ConfirmCancelCommand}" IsCancel="True"
                       HorizontalAlignment="Stretch" />
             </UniformGrid>
           </Border>

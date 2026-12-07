@@ -34,6 +34,23 @@
     <Resource Include="Assets\DisplayToolkit.ico" />
   </ItemGroup>
 
+  <!--
+    UI text: Resources/Strings.resx is English, Strings.pt-BR.resx Brazilian Portuguese. The Strings class is generated
+    here rather than by the SDK's resource build, which runs too late for the XAML compiler's temporary assembly.
+  -->
+  <Target Name="GenerateStringsClass" BeforeTargets="MarkupCompilePass1;CoreCompile" Inputs="Resources\Strings.resx" Outputs="$(IntermediateOutputPath)Strings.g.cs">
+    <GenerateResource Sources="Resources\Strings.resx" OutputResources="$(IntermediateOutputPath)Strings.typed.resources" StronglyTypedLanguage="CSharp" StronglyTypedNamespace="DisplayToolkit.App.Resources" StronglyTypedClassName="Strings" StronglyTypedManifestPrefix="DisplayToolkit.App.Resources" StronglyTypedFileName="$(IntermediateOutputPath)Strings.g.cs" PublicClass="true" ExecuteAsTool="false" />
+    <ItemGroup>
+      <Compile Remove="$(IntermediateOutputPath)Strings.g.cs" />
+      <Compile Include="$(IntermediateOutputPath)Strings.g.cs" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <!-- Strings (the translated UI text) and Loc are used throughout. -->
+    <Using Include="DisplayToolkit.App.Resources" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.Hosting" />

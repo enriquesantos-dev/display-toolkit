@@ -38,7 +38,7 @@ internal sealed partial class MainWindowViewModel : ObservableObject, IMainWindo
         _automation = automation;
         _location = location;
         context.Changed += (_, _) => OnMonitorChanged();
-        SettingsItem = new NavItem("Settings", "", () => new SettingsPageViewModel(_settings, _location, _transfer, _updates, _shortcuts, _targetMode, this, Monitor));
+        SettingsItem = new NavItem(Strings.Page_Settings, "", () => new SettingsPageViewModel(_settings, _location, _transfer, _updates, _shortcuts, _targetMode, this, Monitor));
         OnMonitorChanged();
     }
 
@@ -253,10 +253,10 @@ internal sealed partial class MainWindowViewModel : ObservableObject, IMainWindo
         var keepSettings = SelectedNavItem == SettingsItem && NavItems.Count > 0;
         NavItems = Monitor is { } monitor
             ? [
-                new("Display", "", () => new DisplayPageViewModel(monitor, this, () => _automation.Automation.SunCycle.IsEnabled)),
-                new("Profiles & automation", "", () => new AutomationPageViewModel(monitor, _automation, _location, this)),
-                new("OLED care", "", () => new OledCarePageViewModel(monitor, this)),
-                new("GamePlus", "", () => new GamePlusPageViewModel(monitor)),
+                new(Strings.Page_Display, "", () => new DisplayPageViewModel(monitor, this, () => _automation.Automation.SunCycle.IsEnabled)),
+                new(Strings.Page_ProfilesAutomation, "", () => new AutomationPageViewModel(monitor, _automation, _location, this)),
+                new(Strings.Page_OledCare, "", () => new OledCarePageViewModel(monitor, this)),
+                new(Strings.Page_GamePlus, "", () => new GamePlusPageViewModel(monitor)),
             ]
             : [];
 

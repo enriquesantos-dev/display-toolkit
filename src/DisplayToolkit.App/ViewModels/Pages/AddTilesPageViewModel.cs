@@ -17,7 +17,7 @@ public sealed class AddTilesPageViewModel : PageViewModel
     private readonly Action<TileDefinition> _add;
 
     public AddTilesPageViewModel(Func<IReadOnlyList<TileDefinition>> available, Action<TileDefinition> add)
-        : base("Add to quick settings")
+        : base(Strings.Pages_AddToQuickSettings)
     {
         _available = available;
         _add = add;

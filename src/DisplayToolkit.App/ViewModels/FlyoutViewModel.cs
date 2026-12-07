@@ -83,7 +83,7 @@ internal sealed partial class FlyoutViewModel : ObservableObject
     public partial string AutomationStatus { get; private set; } = string.Empty;
 
     /// <summary>"Display Toolkit 1.1.0 is available", until dismissed.</summary>
-    public string? UpdateReminder => _updates.ShouldRemind ? $"Display Toolkit {_updates.Available!.Version.ToString(3)} is available" : null;
+    public string? UpdateReminder => _updates.ShouldRemind ? Loc.Format(Strings.Flyout_UpdateReminder, _updates.Available!.Version.ToString(3)) : null;
 
     /// <summary>"Night applied, except Color temperature."</summary>
     [ObservableProperty]
@@ -357,7 +357,7 @@ internal sealed partial class FlyoutViewModel : ObservableObject
 
         AutomationStatus = AutomationText.Status(_automation.Engine, _automation.Automation);
         ProfileFailure = _automation.LastFailure is { } failure
-            ? $"{failure.Profile.Name} applied, except {string.Join(", ", failure.Failed.Select(setting => setting.Name))}."
+            ? Loc.Format(Strings.Flyout_ProfileAppliedExcept, failure.Profile.Name, string.Join(", ", failure.Failed.Select(setting => setting.DisplayName)))
             : null;
     }
 
