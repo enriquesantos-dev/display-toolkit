@@ -55,24 +55,7 @@ public sealed class ProfileApplierTests
     }
 
     [Fact]
-    public void Settings_skipped_in_hdr_are_held_back_for_sdr()
-    {
-        var profile = Profile(
-            (FeatureCatalog.PictureMode.Id, 4),
-            (FeatureCatalog.Brightness.Id, 70),
-            (FeatureCatalog.Contrast.Id, 80));
-
-        var held = ProfileApplier.HeldBackInHdr(profile, isHdrActive: true);
-
-        Assert.NotNull(held);
-        Assert.Equal(profile.Id, held.Id);
-        Assert.Equal(
-            new Dictionary<string, uint> { [FeatureCatalog.PictureMode.Id] = 4, [FeatureCatalog.Brightness.Id] = 70 },
-            held.Settings);
-    }
-
-    [Fact]
-    public async Task What_is_held_back_in_hdr_is_exactly_what_applying_skips()
+    public async Task Settings_skipped_in_hdr_are_held_back_for_sdr()
     {
         var profile = Profile(
             (FeatureCatalog.PictureMode.Id, 4),
@@ -80,22 +63,39 @@ public sealed class ProfileApplierTests
             (FeatureCatalog.Contrast.Id, 80));
         _target.IsHdrActive = true;
 
-        await ProfileApplier.ApplyAsync(profile, _target);
-        var held = ProfileApplier.HeldBackInHdr(profile, isHdrActive: true)!;
+        var result = await ProfileApplier.ApplyAsync(profile, _target);
 
-        var written = _target.Log.Select(entry => entry.Split('=')[0]);
-        Assert.Equal(profile.Settings.Keys.Order(), written.Concat(held.Settings.Keys).Order());
+        Assert.True(result.Succeeded);
+        Assert.Equal(["contrast=80"], _target.Log);
+        Assert.Equal(
+            new Dictionary<string, uint> { [FeatureCatalog.PictureMode.Id] = 4, [FeatureCatalog.Brightness.Id] = 70 },
+            result.HeldBackInHdr);
     }
 
     [Fact]
-    public void Nothing_is_held_back_in_sdr_without_locked_settings_or_when_the_profile_turns_hdr_off()
+    public async Task Nothing_is_held_back_in_sdr_or_for_settings_the_monitor_lacks()
     {
-        var picture = Profile((FeatureCatalog.PictureMode.Id, 4), (FeatureCatalog.Brightness.Id, 70));
+        var profile = Profile((FeatureCatalog.PictureMode.Id, 4), (FeatureCatalog.Brightness.Id, 70));
 
-        Assert.Null(ProfileApplier.HeldBackInHdr(picture, isHdrActive: false));
-        Assert.Null(ProfileApplier.HeldBackInHdr(Profile((FeatureCatalog.Contrast.Id, 80)), isHdrActive: true));
-        Assert.Null(ProfileApplier.HeldBackInHdr(
-            Profile((ProfileSettings.WindowsHdrId, 0), (FeatureCatalog.PictureMode.Id, 4)), isHdrActive: true));
+        Assert.Empty((await ProfileApplier.ApplyAsync(profile, _target)).HeldBackInHdr);
+
+        _target.IsHdrActive = true;
+        _target.Unsupported.Add(FeatureCatalog.PictureMode);
+        Assert.Equal([FeatureCatalog.Brightness.Id], (await ProfileApplier.ApplyAsync(profile, _target)).HeldBackInHdr.Keys);
+    }
+
+    [Fact]
+    public async Task What_is_held_back_follows_the_hdr_the_profile_itself_switches()
+    {
+        // Turning HDR on from SDR: the picture mode can't be written any more, so it's held back.
+        var on = await ProfileApplier.ApplyAsync(Profile((ProfileSettings.WindowsHdrId, 1), (FeatureCatalog.PictureMode.Id, 4)), _target);
+        Assert.Equal([FeatureCatalog.PictureMode.Id], on.HeldBackInHdr.Keys);
+
+        // Turning HDR off from HDR: the picture mode is written, nothing is held back.
+        _target.Log.Clear();
+        var off = await ProfileApplier.ApplyAsync(Profile((ProfileSettings.WindowsHdrId, 0), (FeatureCatalog.PictureMode.Id, 4)), _target);
+        Assert.Empty(off.HeldBackInHdr);
+        Assert.Contains("picture-mode=4", _target.Log);
     }
 
     [Fact]

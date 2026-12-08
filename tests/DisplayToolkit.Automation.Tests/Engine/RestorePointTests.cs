@@ -149,6 +149,65 @@ public sealed class RestorePointTests
         Assert.Empty(_restore.Values);
     }
 
+    [Fact]
+    public void What_was_on_the_monitor_wins_over_the_values_stored_in_the_profile()
+    {
+        _monitor[Brightness] = 50; // Changed by hand after picking Desktop (70).
+
+        TakeOver(new AutomationState(Desktop.Id, AutomationReason.Manual), Game);
+        var back = _restore.End(Profiles, isSunCycleOn: false);
+
+        Assert.Equal(Desktop.Id, back?.ProfileId);
+        Assert.Equal(50u, back?.Settings[Brightness]);
+        Assert.Equal(80u, back?.Settings[Contrast]); // Not changed by the rule: the profile's value.
+    }
+
+    [Fact]
+    public void A_rule_taking_over_again_before_the_restore_is_written_starts_from_the_same_point()
+    {
+        TakeOver(new AutomationState(Desktop.Id, AutomationReason.Manual), Game);
+        var back = _restore.End(Profiles, isSunCycleOn: false);
+
+        // The game starts again at once: the monitor still shows the game's settings.
+        TakeOver(AutomationState.Idle, Game);
+        _restore.Written(back!); // The first restore lands late: it no longer counts.
+        var again = _restore.End(Profiles, isSunCycleOn: false);
+
+        Assert.Equal(Desktop.Id, again?.ProfileId);
+        Assert.Equal(70u, again?.Settings[Brightness]);
+        Assert.Equal(4u, again?.Settings[PictureMode]);
+    }
+
+    [Fact]
+    public void A_rule_taking_over_after_the_restore_is_written_reads_the_monitor_again()
+    {
+        TakeOver(new AutomationState(Desktop.Id, AutomationReason.Manual), Game);
+        var back = _restore.End(Profiles, isSunCycleOn: false);
+        Write(back!.Settings);
+        _restore.Written(back);
+
+        _monitor[Contrast] = 50; // Desktop no longer matches.
+        TakeOver(AutomationState.Idle, Game);
+
+        Assert.Null(_restore.End(Profiles, isSunCycleOn: false)?.ProfileId);
+    }
+
+    [Fact]
+    public void Discarding_forgets_everything_including_an_unwritten_restore()
+    {
+        TakeOver(new AutomationState(Desktop.Id, AutomationReason.Manual), Game);
+        _ = _restore.End(Profiles, isSunCycleOn: false);
+
+        _restore.Discard();
+        Assert.False(_restore.IsActive);
+
+        // Back to Desktop's values except contrast: no profile matches.
+        Write(Desktop);
+        _monitor[Contrast] = 50;
+        TakeOver(AutomationState.Idle, Game);
+        Assert.Null(_restore.End(Profiles, isSunCycleOn: false)?.ProfileId);
+    }
+
     /// <summary>
     /// The way the app uses it, with the engine, for the case that left the monitor in the game's settings: the user
     /// picks another profile while the game runs, and the game closes.
@@ -194,9 +253,11 @@ public sealed class RestorePointTests
         Write(profile);
     }
 
-    private void Write(Profile profile)
+    private void Write(Profile profile) => Write(profile.Settings);
+
+    private void Write(IReadOnlyDictionary<string, uint> settings)
     {
-        foreach (var (id, value) in profile.Settings)
+        foreach (var (id, value) in settings)
         {
             _monitor[id] = value;
         }
