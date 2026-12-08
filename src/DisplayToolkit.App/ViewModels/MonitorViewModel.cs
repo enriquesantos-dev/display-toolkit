@@ -100,6 +100,12 @@ public sealed partial class MonitorViewModel : ObservableObject, IDisposable
         await RestorePictureModeAfterHdrAsync();
     }
 
+    /// <summary>
+    /// Sets the picture mode to come back to after HDR, for a profile applied while the mode was locked in HDR.
+    /// Otherwise the mode in use before HDR would come back and undo the profile.
+    /// </summary>
+    public void SetSdrPictureMode(uint mode) => _lastSdrPictureMode = mode;
+
     public void Dispose()
     {
         Session.ValueChanged -= OnValueChanged;

@@ -51,6 +51,24 @@ public static class ProfileApplier
     }
 
     /// <summary>
+    /// The part of <paramref name="profile"/> that <see cref="ApplyAsync"/> skips because HDR is on (picture mode,
+    /// brightness...), to write once the monitor is back in SDR. Null in SDR, when nothing is skipped, or when the
+    /// profile turns Windows HDR off itself.
+    /// </summary>
+    public static Profile? HeldBackInHdr(Profile profile, bool isHdrActive)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        if (!isHdrActive || (profile.Settings.TryGetValue(ProfileSettings.WindowsHdrId, out var hdr) && hdr == 0))
+        {
+            return null;
+        }
+        var held = profile.Settings
+            .Where(setting => ProfileSettings.Find(setting.Key)?.Feature is { AvailableInHdr: false })
+            .ToDictionary();
+        return held.Count > 0 ? profile with { Settings = held } : null;
+    }
+
+    /// <summary>
     /// Settings this monitor doesn't have, or that don't apply to the current signal (picture settings in HDR, the HDR
     /// mode in SDR), are skipped rather than reported as failures.
     /// </summary>

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows.Input;
 using System.Windows.Threading;
 using DisplayToolkit.App.ViewModels;
@@ -26,6 +27,9 @@ internal sealed class MonitorAutomationRunner : IDisposable
 
     /// <summary>The clock is checked at least this often, so sleep, resume and clock changes are noticed.</summary>
     private static readonly TimeSpan MaximumWakeInterval = TimeSpan.FromMinutes(1);
+
+    /// <summary>How long after leaving HDR before settings held back in HDR are written.</summary>
+    private static readonly TimeSpan SdrSettleTime = TimeSpan.FromSeconds(4);
 
     /// <summary>The most profile shortcuts one monitor can register; each runner gets its own block of hotkey ids.</summary>
     public const int HotkeyIdsPerMonitor = 100;
@@ -60,17 +64,24 @@ internal sealed class MonitorAutomationRunner : IDisposable
     /// <summary>The profile written last, by automation or by the user. Automation doesn't write it again.</summary>
     private Guid? _appliedProfileId;
 
-    /// <summary>
-    /// The values automation replaced, captured before it first applied a profile. Put back when no rule applies any
-    /// more (the app closed and there's no schedule), so a rule like "while VLC is open" undoes itself.
-    /// </summary>
-    private Dictionary<string, uint>? _restorePoint;
+    /// <summary>What comes back when no rule applies any more (the app closed and there's no schedule).</summary>
+    private readonly RestorePoint _restore;
+
+    /// <summary>The engine's state the last time it changed, to know what was in use before a rule took over.</summary>
+    private AutomationState _lastState = AutomationState.Idle;
 
     /// <summary>
     /// The values from before the user's manual choice, for <see cref="ResumeAutomaticAsync"/> when no rule applies.
     /// Dropped when the manual choice ends by itself.
     /// </summary>
     private Dictionary<string, uint>? _manualRestorePoint;
+
+    /// <summary>
+    /// The settings of the last profile written while HDR was on that the monitor locks in HDR (picture mode,
+    /// brightness...). Written once it's back in SDR: a game that turns HDR on often closes before HDR goes off, and
+    /// the settings from before the game would otherwise never come back.
+    /// </summary>
+    private Profile? _pendingSdr;
 
     /// <summary>What the sun cycle last wrote; null while it isn't driving the monitor (so it writes in full next time).</summary>
     private SunCycleTarget? _sunWritten;
@@ -91,7 +102,9 @@ internal sealed class MonitorAutomationRunner : IDisposable
         _hotkeys.Pressed += OnHotkeyPressed;
         _location.Changed += OnLocationChanged;
         _monitor.Session.ValueChanged += OnSessionValueChanged;
+        _monitor.PropertyChanged += OnMonitorPropertyChanged;
         Automation = _store.Get(StoreKey);
+        _restore = new RestorePoint(ids => MonitorProfileTarget.Capture(monitor, ids));
     }
 
     /// <summary>Profiles, rules, the state or the applying status changed.</summary>
@@ -233,7 +246,10 @@ internal sealed class MonitorAutomationRunner : IDisposable
             }
         }
 
-        _restorePoint = null;
+        // While a rule is in charge, its restore point stays: when the rule ends (the game closes), the manual choice
+        // ends too and what was in use before the rule comes back. Keep what this profile changes on top.
+        _restore.Keep(profile.Settings.Keys);
+
         _engine.SetManual(profile.Id);
         await ApplyProfileAsync(profile, byAutomation: false);
     }
@@ -249,10 +265,11 @@ internal sealed class MonitorAutomationRunner : IDisposable
             return;
         }
         var previous = _manualRestorePoint;
+        var ruleRestores = _restore.IsActive; // Put back by OnStateChanged when no rule applies.
         _manualRestorePoint = null;
         _appliedProfileId = null; // Apply the rules' profile even if it's the one picked by hand.
         _engine.Resume();
-        if (State.Reason == AutomationReason.None && previous is { Count: > 0 })
+        if (State.Reason == AutomationReason.None && !ruleRestores && previous is { Count: > 0 })
         {
             await ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = Strings.Shortcut_PreviousSettings, Settings = previous }, byAutomation: false);
         }
@@ -292,6 +309,7 @@ internal sealed class MonitorAutomationRunner : IDisposable
         _hotkeys.Pressed -= OnHotkeyPressed;
         _location.Changed -= OnLocationChanged;
         _monitor.Session.ValueChanged -= OnSessionValueChanged;
+        _monitor.PropertyChanged -= OnMonitorPropertyChanged;
         UnregisterShortcuts();
         // A write in flight may still hold the gate; it's never awaited again once this runner is gone.
     }
@@ -396,17 +414,25 @@ internal sealed class MonitorAutomationRunner : IDisposable
         {
             _manualRestorePoint = null;
         }
+        var before = _lastState;
+        _lastState = state;
         if (state.Reason is AutomationReason.Schedule or AutomationReason.Condition
             && state.ProfileId != _appliedProfileId
             && Automation.FindProfile(state.ProfileId!.Value) is { } profile)
         {
+            // Automation takes over: remember what's in use, before anything is written.
+            _restore.Begin(before, Automation.Profiles);
             _ = ApplyProfileAsync(profile, byAutomation: true);
         }
-        else if (state.Reason == AutomationReason.None && _restorePoint is { } restore)
+        else if (state.Reason == AutomationReason.None && _restore.End(Automation.Profiles, Automation.SunCycle.IsEnabled) is { } back)
         {
-            _restorePoint = null;
             _appliedProfileId = null;
-            _ = ApplyProfileAsync(new Profile { Id = Guid.Empty, Name = Strings.Shortcut_PreviousSettings, Settings = restore }, byAutomation: false);
+            var name = back.ProfileId is { } id && Automation.FindProfile(id) is { } previous ? previous.Name : Strings.Shortcut_PreviousSettings;
+            if (back is { IsManualChoice: true, ProfileId: { } manual })
+            {
+                _engine.SetManual(manual); // Shown as the profile in use again, as it was before the rule.
+            }
+            _ = ApplyProfileAsync(new Profile { Id = back.ProfileId ?? Guid.Empty, Name = name, Settings = back.Settings }, byAutomation: false);
         }
         UpdateSunCycle();
         Changed?.Invoke(this, EventArgs.Empty);
@@ -508,17 +534,19 @@ internal sealed class MonitorAutomationRunner : IDisposable
             profile = profile with { Settings = profile.Settings.Where(setting => !skipped.Contains(setting.Key)).ToDictionary() };
         }
 
+        _pendingSdr = ProfileApplier.HeldBackInHdr(profile, _monitor.IsHdrActive);
+        if (_pendingSdr?.Settings.TryGetValue(FeatureCatalog.PictureMode.Id, out var pictureMode) == true)
+        {
+            _monitor.SetSdrPictureMode(pictureMode);
+        }
+
         await _applyGate.WaitAsync();
         try
         {
             if (byAutomation)
             {
                 // Remember what automation is about to change, the first time it changes each setting.
-                _restorePoint ??= [];
-                foreach (var (id, value) in MonitorProfileTarget.Capture(_monitor, profile.Settings.Keys.Where(id => !_restorePoint.ContainsKey(id))))
-                {
-                    _restorePoint[id] = value;
-                }
+                _restore.Keep(profile.Settings.Keys);
             }
 
             _isApplying = true;
@@ -542,6 +570,23 @@ internal sealed class MonitorAutomationRunner : IDisposable
         }
     }
 
+    /// <summary>The monitor left HDR: write what was held back while it was on.</summary>
+    private async void OnMonitorPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(MonitorViewModel.IsHdrActive) || _monitor.IsHdrActive || _pendingSdr is not { } pending)
+        {
+            return;
+        }
+        // The monitor reports stale values right after the signal changes, and puts its SDR picture mode back first.
+        await Task.Delay(SdrSettleTime);
+        if (_isDisposed || _monitor.IsHdrActive || _pendingSdr != pending)
+        {
+            return;
+        }
+        _logger.LogInformation("{Monitor} left HDR: writing what {Profile} couldn't change in HDR", _monitor.Name, pending.Name);
+        await ApplyProfileAsync(pending, byAutomation: false);
+    }
+
     /// <summary>
     /// The user changed a setting that the active profile includes: that's a manual choice, so automation stops
     /// enforcing the profile until the next rule event. Raised on the DDC thread for our own writes too; those are
@@ -560,7 +605,7 @@ internal sealed class MonitorAutomationRunner : IDisposable
                 && State.Reason is AutomationReason.Schedule or AutomationReason.Condition
                 && ActiveProfile is { } profile && profile.Settings.ContainsKey(featureId))
             {
-                _restorePoint = null;
+                // The restore point stays, so the settings from before the rule still come back when it ends.
                 _engine.SetManual(profile.Id);
             }
         });

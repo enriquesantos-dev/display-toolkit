@@ -55,6 +55,50 @@ public sealed class ProfileApplierTests
     }
 
     [Fact]
+    public void Settings_skipped_in_hdr_are_held_back_for_sdr()
+    {
+        var profile = Profile(
+            (FeatureCatalog.PictureMode.Id, 4),
+            (FeatureCatalog.Brightness.Id, 70),
+            (FeatureCatalog.Contrast.Id, 80));
+
+        var held = ProfileApplier.HeldBackInHdr(profile, isHdrActive: true);
+
+        Assert.NotNull(held);
+        Assert.Equal(profile.Id, held.Id);
+        Assert.Equal(
+            new Dictionary<string, uint> { [FeatureCatalog.PictureMode.Id] = 4, [FeatureCatalog.Brightness.Id] = 70 },
+            held.Settings);
+    }
+
+    [Fact]
+    public async Task What_is_held_back_in_hdr_is_exactly_what_applying_skips()
+    {
+        var profile = Profile(
+            (FeatureCatalog.PictureMode.Id, 4),
+            (FeatureCatalog.Brightness.Id, 70),
+            (FeatureCatalog.Contrast.Id, 80));
+        _target.IsHdrActive = true;
+
+        await ProfileApplier.ApplyAsync(profile, _target);
+        var held = ProfileApplier.HeldBackInHdr(profile, isHdrActive: true)!;
+
+        var written = _target.Log.Select(entry => entry.Split('=')[0]);
+        Assert.Equal(profile.Settings.Keys.Order(), written.Concat(held.Settings.Keys).Order());
+    }
+
+    [Fact]
+    public void Nothing_is_held_back_in_sdr_without_locked_settings_or_when_the_profile_turns_hdr_off()
+    {
+        var picture = Profile((FeatureCatalog.PictureMode.Id, 4), (FeatureCatalog.Brightness.Id, 70));
+
+        Assert.Null(ProfileApplier.HeldBackInHdr(picture, isHdrActive: false));
+        Assert.Null(ProfileApplier.HeldBackInHdr(Profile((FeatureCatalog.Contrast.Id, 80)), isHdrActive: true));
+        Assert.Null(ProfileApplier.HeldBackInHdr(
+            Profile((ProfileSettings.WindowsHdrId, 0), (FeatureCatalog.PictureMode.Id, 4)), isHdrActive: true));
+    }
+
+    [Fact]
     public async Task Failures_are_reported_per_setting()
     {
         _target.Failing.Add(FeatureCatalog.ColorTemperature);
