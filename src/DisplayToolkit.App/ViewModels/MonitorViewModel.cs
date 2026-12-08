@@ -100,6 +100,12 @@ public sealed partial class MonitorViewModel : ObservableObject, IDisposable
         await RestorePictureModeAfterHdrAsync();
     }
 
+    /// <summary>
+    /// The picture mode to come back to after HDR instead of the one in use before it, while a profile written in HDR
+    /// wants another (the mode is locked in HDR). Null to come back to the mode from before HDR.
+    /// </summary>
+    public uint? PictureModeAfterHdr { get; set; }
+
     public void Dispose()
     {
         Session.ValueChanged -= OnValueChanged;
@@ -129,7 +135,8 @@ public sealed partial class MonitorViewModel : ObservableObject, IDisposable
         }
         _leftHdr = false;
 
-        if (this[FeatureCatalog.PictureMode] is { } pictureMode && _lastSdrPictureMode is { } previous && pictureMode.Value != previous)
+        if (this[FeatureCatalog.PictureMode] is { } pictureMode && (PictureModeAfterHdr ?? _lastSdrPictureMode) is { } previous
+            && pictureMode.Value != previous)
         {
             // Give the monitor a moment: it reports stale modes right after the signal changes.
             await Task.Delay(HdrSettleTime);
